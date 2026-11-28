@@ -50,6 +50,24 @@ export const asksFileSchema = z.object({
   asks: z.array(askSchema).min(1),
 })
 
+// AI vendor addendum check (SPRINT3 task 3): same shape as the Art. 28 rules, plus kind.
+// "core" only where the rule restates Art. 28 text; everything else is good practice.
+export const aiVendorRuleSchema = ruleSchema
+  .extend({
+    id: z.string().regex(/^AIV-[A-Z]+$/),
+    kind: z.enum(['core', 'good practice']),
+  })
+  .refine((r) => (r.kind === 'core') === (r.class === 'core'), 'kind and class must agree')
+
+export const aiVendorFileSchema = z.object({
+  owner: z.string().min(1),
+  note: z.string().min(1),
+  source: z.url(),
+  lastVerified: isoDate,
+  reviewedByLawyer: z.boolean(),
+  rules: z.array(aiVendorRuleSchema).min(1),
+})
+
 export const topicsFileSchema = z.object({
   owner: z.string().min(1),
   source: z.string().min(1),
@@ -138,3 +156,4 @@ export type AiQuestion = z.infer<typeof aiQuestionsFileSchema>['questions'][numb
 export type AiFlag = z.infer<typeof aiQuestionsFileSchema>['flags'][number]
 export type ActDate = z.infer<typeof datesFileSchema>['dates'][number]
 export type Ask = z.infer<typeof askSchema>
+export type AiVendorRule = z.infer<typeof aiVendorRuleSchema>

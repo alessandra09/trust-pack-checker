@@ -1,6 +1,6 @@
 {
-  "source": "npm run eval (no-AI mode, synthetic packs A to I, N2 and N3). The eval fails if these numbers or the list of misses differ from what it measures.",
-  "measured": "2026-11-27",
+  "source": "npm run eval (no-AI mode, synthetic packs A to I, N2 and N3; AI vendor pack v1 with the AI vendor rules). The eval fails if these numbers or the list of misses differ from what it measures.",
+  "measured": "2026-11-28",
   "packs": [
     {
       "id": "pack-a",
@@ -56,6 +56,11 @@
       "id": "pack-n3",
       "heldOut": true,
       "about": "DPA in a US SaaS drafting style with 3 missing clauses, keyed before any run and measured before and after the v1.5 rule-hint changes"
+    },
+    {
+      "id": "aivendor-v1",
+      "heldOut": true,
+      "about": "Three fictional AI vendors' terms (writing assistant, call transcription, enterprise search), keyed before any run, for the optional AI vendor addendum check"
     }
   ],
   "noAi": [
@@ -187,6 +192,40 @@
       "total": 15,
       "missed": [],
       "packs": 3
+    },
+    {
+      "id": "aiVendorMissing",
+      "group": "new",
+      "value": 7,
+      "total": 9,
+      "packs": 1,
+      "missed": [
+        {
+          "ref": "aivendor-v1 lumen AIV-HUMAN",
+          "why": "No clause on human review, but \"abuse monitoring\" in the retention clause was taken as a possible passage."
+        },
+        {
+          "ref": "aivendor-v1 mosscap AIV-TRAIN",
+          "why": "No clause on training, but \"fine-tuned models\" in the deletion clause was taken as a possible passage. The staff \"security awareness training\" decoy was ignored as intended."
+        }
+      ]
+    },
+    {
+      "id": "aiVendorPresentKept",
+      "group": "new",
+      "value": 16,
+      "total": 18,
+      "packs": 1,
+      "missed": [
+        {
+          "ref": "aivendor-v1 quillon AIV-HUMAN",
+          "why": "\"Authorised Quillon staff may listen to a small sample of calls for quality review\": none of the words the check looks for, such as \"human review\" or \"manual review\", so a present clause was reported missing."
+        },
+        {
+          "ref": "aivendor-v1 mosscap AIV-LOCATION",
+          "why": "\"stored and processed in the United Kingdom and the European Economic Area\": the check looks for words like \"region\" or a transfer mechanism, so a plain list of places was reported missing."
+        }
+      ]
     }
   ],
   "ai": null,
@@ -215,6 +254,11 @@
       "version": "v1.5",
       "date": "2026-11-27",
       "text": "Owner-approved hint changes for the two N2 misses (A28-3-d: wording for engaging subcontracted processors; A28-3-f: a plain breach notice no longer counts as assistance with Articles 32 to 36; requirement text and severity unchanged). N2 shaped them, so it moved to the training packs; its first-run result stays above. On new pack N3 (one pack, small sample), keyed before any run: missing clauses 2/3 before, 3/3 after; present clauses wrongly reported missing 2/9 before, 1/9 after. Caveat: N3 was written after the fix was decided, by the same author. No pack got more false flags."
+    },
+    {
+      "version": "v1.6",
+      "date": "2026-11-28",
+      "text": "New optional AI vendor addendum check (9 checks, 4 restating Art. 28, 5 good practice). On a new pack of three fictional AI vendors' terms, keyed before any run and not tuned afterwards (one pack, small sample): missing items found 7 of 9; items that are there wrongly reported missing 2 of 18. Caveat: the pack was written by the author of the checks, right after writing them. The Art. 28 results above are unchanged."
     }
   ]
 }

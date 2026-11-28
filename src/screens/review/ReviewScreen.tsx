@@ -9,6 +9,8 @@ import { EvidencePanel } from './EvidencePanel.tsx'
 import { ExportMenu } from './ExportMenu.tsx'
 import { GapsView } from './GapsView.tsx'
 import { AiActView } from './AiActView.tsx'
+import { AiVendorView } from './AiVendorView.tsx'
+import type { RuleResult } from '../../core/rules/engine.ts'
 import { EMPTY_ANSWERS, type AiAnswers } from '../../core/aiact/flags.ts'
 import { filterItems, itemsFor, statusCounts } from './items.ts'
 import { RulePanel } from './RulePanel.tsx'
@@ -20,7 +22,7 @@ import { VendorPanel } from './VendorPanel.tsx'
 const STATUSES: Status[] = ['FOUND', 'PARTIAL', 'NOT_FOUND', 'CONFLICT', 'NEEDS_HUMAN']
 const TABS: Record<'company' | 'client', Tab[]> = {
   company: ['questions', 'rules', 'gaps', 'ai'],
-  client: ['vendor', 'rules', 'gaps'],
+  client: ['vendor', 'rules', 'gaps', 'aivendor'],
 }
 // Decorative segment colours; the labelled filter chips below carry the meaning (SPEC 11.4).
 const SEGMENT: Record<Status, string> = {
@@ -44,6 +46,7 @@ export function ReviewScreen({
   const [editRequest, setEditRequest] = useState(0)
   const [aiAnswers, setAiAnswers] = useState<AiAnswers>(EMPTY_ANSWERS)
   const [notice, setNotice] = useState('')
+  const [aiVendorResults, setAiVendorResults] = useState<RuleResult[] | null>(null)
   const all = useMemo(() => itemsFor(state), [state])
   const items = useMemo(
     () => filterItems(all, state.statusFilter, state.search),
@@ -71,7 +74,7 @@ export function ReviewScreen({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      {state.tab !== 'gaps' && state.tab !== 'ai' ? (
+      {!['gaps', 'ai', 'aivendor'].includes(state.tab) ? (
         <section
           className="enter grid gap-4 border-b border-[var(--border)] px-6 py-4 md:grid-cols-[auto_auto_1fr]"
           aria-label={t('overview.distribution')}
@@ -133,7 +136,7 @@ export function ReviewScreen({
           ))}
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          {state.tab !== 'gaps' && state.tab !== 'ai' ? (
+          {!['gaps', 'ai', 'aivendor'].includes(state.tab) ? (
             <span className="text-[14px] text-[var(--muted)]" aria-live="polite">
               {reviewed} / {all.length} {t('review.progress')}
             </span>
@@ -146,7 +149,11 @@ export function ReviewScreen({
       </p>
       {notice ? <p className="px-6 pt-2 text-[14px] text-[var(--muted)]">{notice}</p> : null}
 
-      {state.tab === 'ai' ? (
+      {state.tab === 'aivendor' ? (
+        <div className="px-6 py-6">
+          <AiVendorView analysis={analysis} results={aiVendorResults} onRun={setAiVendorResults} />
+        </div>
+      ) : state.tab === 'ai' ? (
         <div className="px-6 py-6">
           <AiActView answers={aiAnswers} onChange={setAiAnswers} />
         </div>

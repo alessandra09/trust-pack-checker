@@ -266,6 +266,8 @@
   "results.presentKeptBuilt": "Clauses that are there, not reported missing",
   "results.decoysBuilt": "Look-alike clauses wrongly accepted (lower is better)",
   "results.vendorCleanBuilt": "Consistent vendor answers left alone",
+  "results.aiVendorMissing": "AI vendor terms: missing items found",
+  "results.aiVendorPresentKept": "AI vendor terms: items that are there, not reported missing",
   "pilot.privacy": "Please remove personal data and confidential commercial terms before sending. I delete files after the review.",
   "pilot.response": "I reply within 3 working days.",
   "results.summary": "On packs the checks had not seen: {missing} missing clauses found ({missingPacks}), {vendor} vendor contradictions found ({vendorPacks}), {clean} clean vendor answers left alone ({cleanPacks}).",
@@ -479,5 +481,13 @@
   "batch.evidence.passages": "Possible passages, please read them",
   "batch.evidence.none": "No passage in this document matched this check.",
   "batch.evidence.close": "Close",
-  "batch.evidence.hint": "Select a cell in the table to see the passages behind it."
+  "batch.evidence.hint": "Select a cell in the table to see the passages behind it.",
+  "review.tab.aivendor": "AI vendor addendum (optional)",
+  "aiv.kicker": "Optional extra check",
+  "aiv.title": "AI vendor addendum check",
+  "aiv.intro": "For vendors that provide AI services: checks the vendor's DPA for training on your data, model and hosting sub-processors, retention of prompts, outputs, logs and embeddings, data location, human review, incident notice, audits, opt-out and deletion at the end.",
+  "aiv.note": "Off until you run it. Four checks restate Art. 28 requirements; five are good practice, not legal requirements. Checked without AI: a matching passage shows as Partly found until you read it. Measured on one small synthetic pack only.",
+  "aiv.run": "Run the AI vendor addendum check",
+  "aiv.kind.core": "Art. 28 requirement",
+  "aiv.kind.practice": "Good practice, not a legal requirement"
 }

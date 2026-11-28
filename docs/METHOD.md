@@ -43,3 +43,10 @@ Caveat: the packs, the rule hints and the client-mode checks were written by the
 npm install
 npm run eval
 ```
+
+## AI vendor addendum check (v1.6, 2026-11-28)
+
+- Nine checks in `src/data/aivendor.rules.json`: four restate Art. 28 text already sourced for the Art. 28 rules (sub-processors 28(2), incident notice 28(3)(f) with 33(2), audits 28(3)(h), deletion at the end 28(3)(g)); five are good practice (training on customer data, retention of prompts, outputs, logs and embeddings, location and transfers, human review, opt-out). Same engine as the Art. 28 check, without AI.
+- Order of work, each step committed before the next: rules and hints; answer key for pack `eval/aivendor/pack-v1` (3 fictional AI vendors); the three documents; one run. Nothing was tuned after the run.
+- Result (one pack, small sample): missing items found 7 of 9; items that are there wrongly reported missing 2 of 18. Every miss is published under "How it was tested". `npm run eval` fails if these numbers change.
+- Caveat: the same author wrote the rules and the pack, one after the other, which is optimistic.
