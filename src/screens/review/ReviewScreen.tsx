@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Status } from '../../core/types.ts'
-import { t } from '../../i18n/t.ts'
+import { t, tf } from '../../i18n/t.ts'
+import { seconds } from '../../core/timing/timing.ts'
 import { ScoreRing } from '../../components/ScoreRing.tsx'
 import { StatusChip } from '../../components/StatusChip.tsx'
 import type { Action } from '../../app/store.ts'
@@ -119,6 +120,11 @@ export function ReviewScreen({
             </div>
           </div>
         </section>
+      ) : null}
+      {analysis.runMs !== undefined ? (
+        <p className="px-6 pt-3 text-[13px] text-[var(--muted)]">
+          {tf('run.measured', { s: seconds(analysis.runMs) })}
+        </p>
       ) : null}
       <div className="flex flex-wrap items-center gap-3 border-b border-[var(--border)] px-6 py-3">
         <div role="tablist" aria-label="Views" className="tabs">

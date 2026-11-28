@@ -14,6 +14,7 @@ import { useApiKey } from './useApiKey.ts'
 import { AiPanel } from '../components/AiPanel.tsx'
 import { BatchScreen } from '../screens/batch/BatchScreen.tsx'
 import { AUTHOR } from './config.ts'
+import { timed } from '../core/timing/timing.ts'
 import { RunProgress } from '../components/RunProgress.tsx'
 import { ConsentDialog } from '../components/ConsentDialog.tsx'
 import { Icon } from '../components/Icon.tsx'
@@ -71,6 +72,7 @@ export function App() {
     setRunning(true)
     // Let the busy state paint before the synchronous analysis runs.
     setTimeout(() => {
+      const t0 = performance.now()
       const docs = DOC_SLOTS.flatMap((s) =>
         state.files[s.id]?.doc ? [state.files[s.id]?.doc as Doc] : [],
       )
@@ -79,11 +81,13 @@ export function App() {
       dispatch({ type: 'mapping', mapping })
       if (state.mode === 'client') {
         const analysis = clientAnalysis(state.files, mapping)
-        if (analysis) dispatch({ type: 'analysis', analysis })
+        if (analysis)
+          dispatch({ type: 'analysis', analysis: { ...analysis, runMs: performance.now() - t0 } })
         setRunning(false)
         return
       }
-      ai.start(analyzeCompany({ docs, table, mapping }), docs)
+      const noAi = analyzeCompany({ docs, table, mapping })
+      ai.start({ ...noAi, runMs: performance.now() - t0 }, docs)
     }, 0)
   }
 
@@ -92,9 +96,11 @@ export function App() {
     const table = files.questionnaire?.table ?? null
     const mapping = table ? detectTable(table) : null
     const docs = DOC_SLOTS.flatMap((s) => (files[s.id]?.doc ? [files[s.id]?.doc as Doc] : []))
-    const analysis =
-      mode === 'client' ? clientAnalysis(files, mapping) : analyzeCompany({ docs, table, mapping })
-    if (analysis) dispatch({ type: 'sample', mode, files, mapping, analysis })
+    const { result: analysis, ms } = timed(() =>
+      mode === 'client' ? clientAnalysis(files, mapping) : analyzeCompany({ docs, table, mapping }),
+    )
+    if (analysis)
+      dispatch({ type: 'sample', mode, files, mapping, analysis: { ...analysis, runMs: ms } })
   }
 
   return (

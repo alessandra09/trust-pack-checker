@@ -17,6 +17,8 @@ const COLUMNS = [
   ['Quote permission', 12],
   ['Follow-up date', 14],
   ['Status', 16],
+  ['Tool time (s)', 12],
+  ['Owner review time (min)', 14],
 ] as const
 
 const LISTS: Record<string, string[]> = {
@@ -106,6 +108,15 @@ async function main() {
       allowBlank: true,
       formulae: [0, 40],
     }
+  // Measured run time from the tool's own report, and the owner's own review time (SPRINT3 task 5).
+  for (let r = 2; r <= 500; r++)
+    for (const col of ['P', 'Q'])
+      ws.getCell(`${col}${r}`).dataValidation = {
+        type: 'decimal',
+        operator: 'greaterThanOrEqual',
+        allowBlank: true,
+        formulae: [0],
+      }
 
   const s = wb.addWorksheet('Summary')
   s.columns = [{ width: 34 }, { width: 14 }]
@@ -120,6 +131,8 @@ async function main() {
     ['Would pay: N', 'COUNTIF(Tracker!K2:K500,"N")', 1],
     ['Average hours per pilot', 'IFERROR(AVERAGE(Tracker!H2:H500),0)', 1.5],
     ['Quote permissions', 'COUNTIF(Tracker!M2:M500,"Y")', 1],
+    ['Average tool time (s)', 'IFERROR(AVERAGE(Tracker!P2:P500),0)', 0],
+    ['Average owner review time (min)', 'IFERROR(AVERAGE(Tracker!Q2:Q500),0)', 0],
   ]
   s.getRow(1).values = ['Measure', 'Value']
   s.getRow(1).font = { bold: true }

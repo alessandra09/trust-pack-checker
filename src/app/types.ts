@@ -47,6 +47,8 @@ export type Analysis = {
   /** Client mode only: findings from comparing the vendor's answers with its DPA. */
   consistency: ReviewConsistency[]
   vendorRows: VendorRow[]
+  /** Measured analysis time on this device in ms (SPRINT3 task 5); kept only in the session and exports. */
+  runMs?: number
 }
 
 export type Tab = 'questions' | 'vendor' | 'rules' | 'gaps' | 'ai' | 'aivendor'

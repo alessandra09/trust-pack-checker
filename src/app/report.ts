@@ -2,6 +2,7 @@ import type { Evidence, Status } from '../core/types.ts'
 import { PROMPT_VERSION } from '../core/llm/prompts.ts'
 import { art28, askFor, consistency } from '../data/load.ts'
 import { needsAsk } from '../core/asks/asks.ts'
+import { seconds } from '../core/timing/timing.ts'
 import { t, tf, type MessageKey } from '../i18n/t.ts'
 import { TOOL_VERSION } from './config.ts'
 import type { Analysis, Mode } from './types.ts'
@@ -139,7 +140,7 @@ export function buildReport({ analysis: a, mode, documents, date, sample }: Repo
 ${banner}
 <header><h1>${tx('report.title')}</h1>
 <p class="muted">${tx('report.date')}: ${esc(date)} · ${tx('report.mode')}: ${tx(vendor ? 'report.mode.client' : 'report.mode.company')}</p>
-<p class="muted">${tx('report.documents')}: ${documents.map(esc).join(', ')}</p>
+<p class="muted">${tx('report.documents')}: ${documents.map(esc).join(', ')}</p>${a.runMs !== undefined ? `\n<p class="muted">${esc(tf('run.measured', { s: seconds(a.runMs) }))}</p>` : ''}
 <p class="muted">${esc(tf('report.version', { tool: TOOL_VERSION, prompt: PROMPT_VERSION }))}</p>
 <p class="note">${tx('report.disclaimer')} ${tx('report.method')}</p></header>
 ${parts.filter(Boolean).join('\n')}
