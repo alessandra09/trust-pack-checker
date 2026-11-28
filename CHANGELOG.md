@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (Sprint 3)
+
+- Task 1: "What to ask for" under every Art. 28 finding that is partly found, not found or in conflict: why it matters, what to ask, draft wording and a fallback, labelled "Draft wording for discussion. Not legal advice. Not yet reviewed by a lawyer." It has a Copy button and also appears in the vendor questions list and the HTML report. Data in `src/data/art28.asks.json`.
+
 ## Design pass, DESIGN2 (2026-11-27, not deployed yet)
 
 - Light "paper" theme by default (warm off-white, ink-blue accent); the dark theme follows the system setting and the toggle. All colours, spacing, radius, shadow, type and motion come from `src/styles/tokens.css`.

@@ -30,6 +30,26 @@ export const rulesFileSchema = z.object({
   rules: z.array(ruleSchema).min(1),
 })
 
+// "What to ask for" (SPRINT3 task 1): plain-English drafts per Art. 28 rule, never legal advice.
+export const askSchema = z.object({
+  id: z.string().min(1),
+  why: z.string().min(20),
+  ask: z.string().min(10),
+  draftWording: z.string().min(40),
+  fallback: z.string().startsWith('Business choice:'),
+  source: z.url(),
+  lastVerified: isoDate,
+})
+
+export const asksFileSchema = z.object({
+  owner: z.string().min(1),
+  note: z.string().min(1),
+  source: z.url(),
+  lastVerified: isoDate,
+  reviewedByLawyer: z.boolean(),
+  asks: z.array(askSchema).min(1),
+})
+
 export const topicsFileSchema = z.object({
   owner: z.string().min(1),
   source: z.string().min(1),
@@ -117,3 +137,4 @@ export type ConsistencyRule = z.infer<typeof consistencyFileSchema>['rules'][num
 export type AiQuestion = z.infer<typeof aiQuestionsFileSchema>['questions'][number]
 export type AiFlag = z.infer<typeof aiQuestionsFileSchema>['flags'][number]
 export type ActDate = z.infer<typeof datesFileSchema>['dates'][number]
+export type Ask = z.infer<typeof askSchema>

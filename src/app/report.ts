@@ -1,6 +1,7 @@
 import type { Evidence, Status } from '../core/types.ts'
 import { PROMPT_VERSION } from '../core/llm/prompts.ts'
-import { art28, consistency } from '../data/load.ts'
+import { art28, askFor, consistency } from '../data/load.ts'
+import { needsAsk } from '../core/asks/asks.ts'
 import { t, tf, type MessageKey } from '../i18n/t.ts'
 import { TOOL_VERSION } from './config.ts'
 import type { Analysis, Mode } from './types.ts'
@@ -63,9 +64,20 @@ function rulesSection(a: Analysis): string {
       f.status !== 'FOUND' && f.suggestedAsk
         ? `<p class="ask"><strong>${tx('vendor.ask')}:</strong> ${esc(f.suggestedAsk)}</p>`
         : ''
-    return `<tr><td>${esc(ruleTitle(f.ruleId))}</td><td>${chip(f.status)}</td><td>${ev}${ask}</td></tr>`
+    return `<tr><td>${esc(ruleTitle(f.ruleId))}</td><td>${chip(f.status)}</td><td>${ev}${ask}${whatToAsk(f.ruleId, f.status)}</td></tr>`
   })
   return `<table><thead><tr><th>${tx('report.col.element')}</th><th>${tx('report.col.result')}</th><th>${tx('report.col.evidence')}</th></tr></thead><tbody>${rows.join('\n')}</tbody></table>`
+}
+
+/** "What to ask for" in the report (SPRINT3 task 1): only for findings with something to fix. */
+export function whatToAsk(ruleId: string, status: Status): string {
+  const a = askFor(ruleId)
+  if (!a || !needsAsk(status)) return ''
+  const fallback = a.fallback.replace(/^Business choice:\s*/, '')
+  return `<details class="wta" open><summary>${tx('asks.title')}</summary>
+<p class="muted">${tx('asks.disclaimer')}</p>
+<p><strong>${tx('asks.draft')}:</strong> ${esc(a.draftWording)}</p>
+<p><strong>${tx('asks.fallback')}:</strong> ${esc(fallback)}</p></details>`
 }
 
 function answersSection(a: Analysis): string {
@@ -148,6 +160,6 @@ cite{display:block;font-size:12px;color:#555;font-style:normal}
 .chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#eee;font-weight:500}
 .FOUND{background:#e3f4e8}.PARTIAL{background:#fff3d6}.NOT_FOUND,.CONFLICT{background:#fde4e1}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.diff{font-weight:500}
-.counts{list-style:none;padding:0;display:flex;gap:16px;flex-wrap:wrap}.ask{margin:4px 0;font-size:13px}
+.counts{list-style:none;padding:0;display:flex;gap:16px;flex-wrap:wrap}.ask{margin:4px 0;font-size:13px}.wta{margin:6px 0;font-size:13px}.wta summary{font-weight:600}
 article{border-bottom:1px solid #eee;padding-bottom:8px}footer{margin-top:32px;font-size:12px}
 @media print{body{margin:0;max-width:none}.banner a{display:none}article,tr,blockquote{break-inside:avoid}h2{break-after:avoid}}`

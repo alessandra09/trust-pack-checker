@@ -8,6 +8,8 @@ import type { Action } from '../../app/store.ts'
 import type { Analysis } from '../../app/types.ts'
 import { Passage, readSelection } from './Passage.tsx'
 import { ReviewActions } from './ReviewActions.tsx'
+import { WhatToAsk } from '../../components/WhatToAsk.tsx'
+import { needsAsk } from '../../core/asks/asks.ts'
 
 export function RulePanel({
   analysis,
@@ -49,9 +51,8 @@ export function RulePanel({
         <dd>{rule.requirement}</dd>
         <dt className="font-semibold">{t('evidence.whyItMatters')}</dt>
         <dd>{rule.whyItMatters}</dd>
-        <dt className="font-semibold">{t('evidence.ask')}</dt>
-        <dd>{rule.suggestedAsk}</dd>
       </dl>
+      {needsAsk(f.status) ? <WhatToAsk ruleId={rule.id} heading={rule.title} /> : null}
       {f.incorporatedByReference ? (
         <p className="text-[14px] text-[var(--partial-fg)]">{t('evidence.incorporated')}</p>
       ) : null}
