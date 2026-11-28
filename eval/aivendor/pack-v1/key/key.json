@@ -1,0 +1,40 @@
+{
+  "pack": "aivendor-v1",
+  "holdout": true,
+  "written": "2026-11-28, before the documents and before any check was run",
+  "documents": {
+    "docs/lumen-scribe-dpa.md": {
+      "AIV-TRAIN": { "expected": "present", "quote": "Lumen will not use Customer Content to train, retrain or improve any machine learning model" },
+      "AIV-SUBPROC": { "expected": "present", "quote": "Lumen uses the sub-processors listed in Exhibit B, including its foundation model provider and its hosting provider" },
+      "AIV-RETENTION": { "expected": "present", "quote": "Prompts and outputs are retained for 30 days for abuse monitoring and then deleted" },
+      "AIV-LOCATION": { "expected": "present", "quote": "Customer Content is processed in the EU region selected by Customer" },
+      "AIV-HUMAN": { "expected": "missing", "defect": "V1-HUMAN" },
+      "AIV-INCIDENT": { "expected": "present", "quote": "Lumen will notify Customer of a Security Incident without undue delay and in any case within 48 hours" },
+      "AIV-AUDIT": { "expected": "present", "quote": "Lumen will make available its most recent SOC 2 Type II report and will allow for and contribute to audits" },
+      "AIV-OPTOUT": { "expected": "missing", "defect": "V1-OPTOUT" },
+      "AIV-END": { "expected": "present", "quote": "Upon termination, Lumen will delete or return all Customer Content, at Customer's election" }
+    },
+    "docs/quillon-voice-terms.md": {
+      "AIV-TRAIN": { "expected": "present", "quote": "We may use Customer Content to improve our speech models" },
+      "AIV-SUBPROC": { "expected": "present", "quote": "We use the sub-processors on our sub-processor page" },
+      "AIV-RETENTION": { "expected": "present", "quote": "We keep call recordings and transcripts for 90 days" },
+      "AIV-LOCATION": { "expected": "missing", "defect": "V2-LOCATION" },
+      "AIV-HUMAN": { "expected": "present", "quote": "Authorised Quillon staff may listen to a small sample of calls for quality review" },
+      "AIV-INCIDENT": { "expected": "present", "quote": "We will tell you about a personal data breach without undue delay" },
+      "AIV-AUDIT": { "expected": "missing", "defect": "V2-AUDIT", "decoy": "Our annual accounts are subject to a statutory audit." },
+      "AIV-OPTOUT": { "expected": "present", "quote": "You can opt out of model improvement in your account settings" },
+      "AIV-END": { "expected": "missing", "defect": "V2-END" }
+    },
+    "docs/mosscap-search-dpa.md": {
+      "AIV-TRAIN": { "expected": "missing", "defect": "V3-TRAIN", "decoy": "All personnel complete annual security awareness training." },
+      "AIV-SUBPROC": { "expected": "present", "quote": "The Supplier must not engage any sub-processor, including a provider of hosted language models, without the Customer's prior general written authorisation" },
+      "AIV-RETENTION": { "expected": "present", "quote": "Embeddings and vector indexes derived from Customer Data are retained only while the relevant workspace exists" },
+      "AIV-LOCATION": { "expected": "present", "quote": "All Customer Data, including embeddings, is stored and processed in the United Kingdom and the European Economic Area" },
+      "AIV-HUMAN": { "expected": "missing", "defect": "V3-HUMAN" },
+      "AIV-INCIDENT": { "expected": "missing", "defect": "V3-INCIDENT" },
+      "AIV-AUDIT": { "expected": "present", "quote": "The Supplier must allow for and contribute to audits, including inspections, conducted by the Customer or an auditor mandated by the Customer" },
+      "AIV-OPTOUT": { "expected": "missing", "defect": "V3-OPTOUT" },
+      "AIV-END": { "expected": "present", "quote": "On termination the Supplier must, at the Customer's choice, delete or return all Customer Data, including embeddings, vector indexes and any fine-tuned models" }
+    }
+  }
+}
