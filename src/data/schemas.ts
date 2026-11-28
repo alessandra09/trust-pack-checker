@@ -68,6 +68,21 @@ export const aiVendorFileSchema = z.object({
   rules: z.array(aiVendorRuleSchema).min(1),
 })
 
+// "On the web" (SPRINT3 task 4): real quotes only, each with the date written permission was given.
+export const onWebFileSchema = z.object({
+  owner: z.string().min(1),
+  note: z.string().min(1),
+  quotes: z.array(
+    z.object({
+      quote: z.string().min(10),
+      name: z.string().min(1),
+      role: z.string().min(1),
+      permissionDate: isoDate,
+      link: z.url().optional(),
+    }),
+  ),
+})
+
 export const topicsFileSchema = z.object({
   owner: z.string().min(1),
   source: z.string().min(1),

@@ -1,5 +1,6 @@
 import aiRaw from './ai.questions.json'
 import aiVendorRaw from './aivendor.rules.json'
+import onWebRaw from './onweb.json'
 import art28AsksRaw from './art28.asks.json'
 import art28Raw from './art28.rules.json'
 import consistencyRaw from './consistency.rules.json'
@@ -7,6 +8,7 @@ import datesRaw from './dates.json'
 import {
   aiQuestionsFileSchema,
   aiVendorFileSchema,
+  onWebFileSchema,
   asksFileSchema,
   consistencyFileSchema,
   datesFileSchema,
@@ -18,6 +20,7 @@ import topicsRaw from './topics.json'
 // Parsed once at import; a malformed data file fails loudly at startup and in tests.
 export const art28 = rulesFileSchema.parse(art28Raw)
 export const aiVendor = aiVendorFileSchema.parse(aiVendorRaw)
+export const onWeb = onWebFileSchema.parse(onWebRaw)
 export const art28Asks = asksFileSchema.parse(art28AsksRaw)
 export const topics = topicsFileSchema.parse(topicsRaw)
 export const consistency = consistencyFileSchema.parse(consistencyRaw)

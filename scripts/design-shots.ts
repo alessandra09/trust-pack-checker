@@ -6,7 +6,7 @@ import { chromium, type Page } from '@playwright/test'
 
 const label = process.argv[2] ?? 'after'
 const base = process.argv[3] ?? 'http://localhost:4173/trust-pack-checker/'
-const WIDTHS = [360, 390, 768, 1280, 1600]
+const WIDTHS = (process.env.WIDTHS ?? '360,390,768,1280,1600').split(',').map(Number)
 const exec = process.env.PW_CHROMIUM_PATH
 const out = `docs/design/${label}`
 mkdirSync(out, { recursive: true })

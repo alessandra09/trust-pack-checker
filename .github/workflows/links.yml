@@ -1,0 +1,25 @@
+name: External links
+
+# Weekly check of external links (SPRINT3 task 4). It never blocks a merge: a failure here only
+# shows in the Actions tab. Internal links are checked on every build by `npm run verify`.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx tsx scripts/check-links.ts --external
