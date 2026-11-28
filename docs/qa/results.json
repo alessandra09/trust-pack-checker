@@ -5,7 +5,7 @@
     "expect": "1 of 20 Art. 28 elements not found, same as the .md text",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.8
+    "seconds": 0.6
   },
   {
     "id": "dpa-complete-txt",
@@ -13,7 +13,7 @@
     "expect": "1 of 20 Art. 28 elements not found, same as the .md text",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.7
+    "seconds": 0.5
   },
   {
     "id": "dpa-complete-pdf",
@@ -21,7 +21,7 @@
     "expect": "1 of 20 Art. 28 elements not found, same as the .md text",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.9
+    "seconds": 0.8
   },
   {
     "id": "dpa-complete-docx",
@@ -29,7 +29,7 @@
     "expect": "1 of 20 Art. 28 elements not found, same as the .md text",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.8
+    "seconds": 0.7
   },
   {
     "id": "dpa-defects-pdf",
@@ -37,7 +37,7 @@
     "expect": "2 of 20 Art. 28 elements not found, same as the .md text (confidentiality and deletion removed)",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.9
+    "seconds": 0.8
   },
   {
     "id": "dpa-defects-docx",
@@ -45,7 +45,7 @@
     "expect": "2 of 20 Art. 28 elements not found, same as the .md text (confidentiality and deletion removed)",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.8
+    "seconds": 0.7
   },
   {
     "id": "dpa-by-reference-docx",
@@ -53,7 +53,7 @@
     "expect": "1 of 20 Art. 28 elements not found, same as the .md text",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.9
+    "seconds": 0.7
   },
   {
     "id": "dpa-decoy-audit-pdf",
@@ -61,7 +61,7 @@
     "expect": "2 of 20 Art. 28 elements not found, same as the .md text",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.9
+    "seconds": 0.7
   },
   {
     "id": "dpa-non-english-docx",
@@ -69,7 +69,7 @@
     "expect": "1 of 20 Art. 28 elements not found, same as the .md text",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.8
+    "seconds": 0.6
   },
   {
     "id": "dpa-300-pages-pdf",
@@ -77,7 +77,7 @@
     "expect": "1 of 20 Art. 28 elements not found, same as the .md text (300 pages, at the limit)",
     "actual": "as expected",
     "pass": true,
-    "seconds": 1.1
+    "seconds": 1.3
   },
   {
     "id": "questionnaire-20-xlsx",
@@ -85,7 +85,7 @@
     "expect": "18 questions found; export keeps every original cell outside the answer column",
     "actual": "as expected; export: original cells unchanged; 18 rows got a status in new columns",
     "pass": true,
-    "seconds": 1
+    "seconds": 0.8
   },
   {
     "id": "questionnaire-60-xlsx",
@@ -93,7 +93,7 @@
     "expect": "58 questions found; export keeps every original cell outside the answer column",
     "actual": "as expected; export: original cells unchanged; 58 rows got a status in new columns",
     "pass": true,
-    "seconds": 1
+    "seconds": 0.9
   },
   {
     "id": "questionnaire-500-xlsx",
@@ -109,7 +109,7 @@
     "expect": "60 questions found; export keeps every original cell outside the answer column",
     "actual": "as expected; export: XLSX copy created from CSV",
     "pass": true,
-    "seconds": 0.8
+    "seconds": 0.7
   },
   {
     "id": "questionnaire-60-semicolon-csv",
@@ -117,7 +117,7 @@
     "expect": "60 questions found; export keeps every original cell outside the answer column",
     "actual": "as expected; export: XLSX copy created from CSV",
     "pass": true,
-    "seconds": 0.8
+    "seconds": 0.7
   },
   {
     "id": "questionnaire-1999-csv",
@@ -133,7 +133,7 @@
     "expect": "10 contradictions, as on the .md and .csv sample",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.9
+    "seconds": 0.7
   },
   {
     "id": "vendor-pdf-xlsx",
@@ -141,7 +141,7 @@
     "expect": "10 contradictions, as on the .md and .csv sample",
     "actual": "as expected",
     "pass": true,
-    "seconds": 0.8
+    "seconds": 0.7
   },
   {
     "id": "edge-scanned",
@@ -149,7 +149,7 @@
     "expect": "message: \"This PDF looks scanned. v1 cannot read scanned PDFs. Export a text version or paste the text.\"",
     "actual": "message shown, no crash",
     "pass": true,
-    "seconds": 0.7
+    "seconds": 0.5
   },
   {
     "id": "edge-password",
@@ -157,62 +157,62 @@
     "expect": "message: \"is password-protected. Remove the password and try again.\"",
     "actual": "message shown, no crash",
     "pass": true,
-    "seconds": 0.7
+    "seconds": 0.5
   },
   {
     "id": "edge-corrupt",
     "files": "edge-corrupt.docx",
-    "expect": "message: \"could not be read. The file may be damaged.\"",
+    "expect": "message: \"could not be read. The file may be damaged. Open it, save a fresh copy and add it again.\"",
     "actual": "message shown, no crash",
     "pass": true,
-    "seconds": 0.5
+    "seconds": 0.4
   },
   {
     "id": "edge-empty",
     "files": "edge-empty.pdf",
-    "expect": "message: \"contains no text.\"",
+    "expect": "message: \"contains no text. If it is a scan, export a text version or paste the text into a TXT file.\"",
     "actual": "message shown, no crash",
     "pass": true,
-    "seconds": 0.6
+    "seconds": 0.4
   },
   {
     "id": "edge-301-pages",
     "files": "edge-301-pages.pdf",
-    "expect": "message: \"has more than 300 pages.\"",
+    "expect": "message: \"has more than 300 pages. Add only the part you need, for example the DPA and its annexes.\"",
     "actual": "message shown, no crash",
     "pass": true,
-    "seconds": 0.7
+    "seconds": 0.5
   },
   {
     "id": "edge-26mb",
     "files": "edge-26mb.txt",
-    "expect": "message: \"is larger than 25 MB.\"",
+    "expect": "message: \"is larger than 25 MB. Remove images or split it, then add it again.\"",
     "actual": "message shown, no crash",
     "pass": true,
-    "seconds": 0.6
+    "seconds": 0.5
   },
   {
     "id": "edge-old",
     "files": "edge-old.doc",
-    "expect": "message: \"is not a supported file type.\"",
+    "expect": "message: \"is not a supported file type. Use PDF (text), DOCX, TXT or MD for documents, and XLSX or CSV for questionnaires.\"",
     "actual": "message shown, no crash",
     "pass": true,
-    "seconds": 0.6
+    "seconds": 0.3
   },
   {
     "id": "edge-file",
     "files": "edge-file.pages",
-    "expect": "message: \"is not a supported file type.\"",
+    "expect": "message: \"is not a supported file type. Use PDF (text), DOCX, TXT or MD for documents, and XLSX or CSV for questionnaires.\"",
     "actual": "message shown, no crash",
     "pass": true,
-    "seconds": 0.5
+    "seconds": 0.3
   },
   {
     "id": "questionnaire-2000",
     "files": "questionnaire-2000.csv",
-    "expect": "message: \"has more than 2,000 rows.\"",
+    "expect": "message: \"has more than 2,000 rows. Split the questionnaire into smaller files.\"",
     "actual": "message shown, no crash",
     "pass": true,
-    "seconds": 0.5
+    "seconds": 0.3
   }
 ]

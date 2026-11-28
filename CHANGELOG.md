@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (Sprint 3)
+## v1.6, Sprint 3 (2026-11-28, not deployed yet)
 
 - Task 1: "What to ask for" under every Art. 28 finding that is partly found, not found or in conflict: why it matters, what to ask, draft wording and a fallback, labelled "Draft wording for discussion. Not legal advice. Not yet reviewed by a lawyer." It has a Copy button and also appears in the vendor questions list and the HTML report. Data in `src/data/art28.asks.json`.
 - Task 2: "Review several DPAs": up to 50 files at once, checked in your browser by 2 to 4 workers, with per-file progress, a Stop button and plain errors for unreadable files. One table (documents × 20 checks) with totals, sorting, a filter for documents with gaps, evidence per cell, and XLSX and HTML exports. The screen shows the measured time ("Analysed N documents in M seconds on this device"). QA on 35 synthetic DPAs and a 50-file stress run in `docs/BATCH_QA.md`.
@@ -8,6 +8,7 @@
 - Task 4: trust fixes from NN/g's trustworthy-design guidance: "What it costs" block (tool free, pilots free for feedback, paid reviews priced per document on request), "Who is behind this" with an optional photo slot (shows only if `public/owner.jpg` exists), an "On the web" section that stays hidden until a real quote with written permission exists, contact email in the header and footer, internal link check on every build and a weekly external link check that never blocks. Removed one time-saving claim from the questionnaire guide.
 - Task 5: measured run time. After each check the results screen says "Analysed in N seconds on this device. A human review is still needed." The same line goes into the HTML report. The time covers reading, checking and AI drafting, not the time spent on the consent screen. The pilot tracker has two new columns, "Tool time (s)" and "Owner review time (min)", with averages on the Summary sheet. No time-saved claims.
 - Task 6: Word export of the report (.docx) with the same text as the HTML report and Word comments on the verified quotes (mismatch details, questions to send, "What to ask for" draft wording). Opens in LibreOffice; limits listed in the README. Uses the `docx` library (pinned 9.16.2), loaded only when you click the export.
+- Task 7: tool version 1.6 (shown in reports), README, METHOD and QA report updated. The pilot kit is unchanged until these features are live.
 
 ## Design pass, DESIGN2 (2026-11-27, not deployed yet)
 
