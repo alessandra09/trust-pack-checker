@@ -574,6 +574,64 @@ body {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+  @media (min-width: 1024px) {
+    .bento-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  /* Batch table: scrolls sideways inside its own box, never the page. */
+  .batch-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .batch-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+  }
+  .batch-table th,
+  .batch-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.375rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .batch-table thead th {
+    min-width: 8.5rem;
+    font-weight: 600;
+    background: var(--surface-2);
+  }
+  .batch-table tbody th,
+  .batch-table tfoot th,
+  .batch-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    max-width: 14rem;
+    min-width: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: var(--surface);
+    font-weight: 500;
+  }
+  .batch-table tfoot td,
+  .batch-table tfoot th {
+    background: var(--surface-2);
+  }
+  .batch-cell {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border-radius: 9999px;
+    cursor: pointer;
+  }
+  .batch-cell[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
   .tile {
     position: relative;
     display: flex;

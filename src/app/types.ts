@@ -6,7 +6,7 @@ import type { ConsistencyFinding } from '../core/consistency/types.ts'
 import type { Chunk, Doc, DocKind, Table } from '../core/types.ts'
 
 export type Mode = 'company' | 'client'
-export type Step = 'mode' | 'upload' | 'review'
+export type Step = 'mode' | 'upload' | 'review' | 'batch'
 export type DocSlotId = 'dpa' | 'privacy' | 'security' | 'ropa'
 export type SlotId = DocSlotId | 'questionnaire'
 

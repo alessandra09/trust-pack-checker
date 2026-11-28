@@ -45,9 +45,11 @@ function QuoteCard() {
 export function ModeScreen({
   onMode,
   onSample,
+  onBatch,
 }: {
   onMode: (m: Mode) => void
   onSample: (m: Mode) => void
+  onBatch: () => void
 }) {
   return (
     <div className="flex flex-col">
@@ -125,11 +127,11 @@ export function ModeScreen({
         <h2 id="mode-title" className="h2 mb-8">
           {t('mode.title')}
         </h2>
-        <div className="bento">
-          {(['company', 'client'] as const).map((m) => (
+        <div className="bento bento-3">
+          {(['company', 'client', 'batch'] as const).map((m) => (
             <div key={m} className="tile glass gap-3">
               <span className="card-icon">
-                <Icon name={m === 'company' ? 'answer' : 'review'} />
+                <Icon name={m === 'company' ? 'answer' : m === 'client' ? 'review' : 'file'} />
               </span>
               <h3 className="text-[20px] font-semibold tracking-tight">{t(`mode.${m}.title`)}</h3>
               <p className="text-[var(--muted)]">{t(`mode.${m}.body`)}</p>
@@ -138,7 +140,7 @@ export function ModeScreen({
                   type="button"
                   className="btn-secondary"
                   aria-label={`${t('mode.start')}: ${t(`mode.${m}.title`)}`}
-                  onClick={() => onMode(m)}
+                  onClick={() => (m === 'batch' ? onBatch() : onMode(m))}
                 >
                   {t('mode.start')} <span aria-hidden="true">→</span>
                 </button>
