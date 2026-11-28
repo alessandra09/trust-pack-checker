@@ -50,3 +50,9 @@ npm run eval
 - Order of work, each step committed before the next: rules and hints; answer key for pack `eval/aivendor/pack-v1` (3 fictional AI vendors); the three documents; one run. Nothing was tuned after the run.
 - Result (one pack, small sample): missing items found 7 of 9; items that are there wrongly reported missing 2 of 18. Every miss is published under "How it was tested". `npm run eval` fails if these numbers change.
 - Caveat: the same author wrote the rules and the pack, one after the other, which is optimistic.
+
+## Batch mode and measured run time (Sprint 3, 2026-11-28)
+
+- Batch mode runs the same Art. 28 engine without AI, so a matching passage shows as "Partly found", never "Found in text". Its accuracy on 35 synthetic DPAs is in `docs/BATCH_QA.md`; those files were written with the rules in view, so it is a flow test, not a held-out result.
+- Run time is measured from the click on Check to the results, including AI drafting and excluding the consent screen, and shown with one decimal. It describes one run on one device; the tool makes no time-saved claim. The pilot tracker records tool time and the owner's review time separately.
+- The Word report has the same text as the HTML report (unit test); comments are anchored only to verified quotes.

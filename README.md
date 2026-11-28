@@ -2,7 +2,7 @@
 
 Check a DPA against GDPR Article 28 and draft security questionnaire answers, each backed by a verbatim quote that code has verified in your own documents. Runs entirely in the browser. Not legal advice.
 
-> Status: company mode (questionnaire answers, Art. 28 check, exports) and client mode (vendor DPA vs vendor answers) work without AI. The AI drafting pilot and the AI Act module are not done yet. See [SPEC.md](SPEC.md) for the plan.
+> Status: company mode (questionnaire answers, Art. 28 check, exports), client mode (vendor DPA vs vendor answers), batch review of up to 50 DPAs and the optional AI vendor addendum check work without AI. AI drafting uses your own Anthropic key. See [SPEC.md](SPEC.md) for the plan.
 
 ## How it works
 
@@ -55,6 +55,13 @@ All packs are synthetic and small, so these are early results.
 History: v1 found 7 of 11 vendor contradictions on then-new packs F and G; v1.1 fixed those misses and found 3 of 6 on new pack H. v1.2 (owner-approved hint changes to A28-3-a2 and A28-3-b) on new pack I: missing clauses 2/3 before, 3/3 after; present clauses wrongly reported missing 1/9 before, 0/9 after.
 
 Every miss is named, with its reason, on the landing page ("How it was tested") and in `src/data/eval-summary.json`; the eval fails if that list differs from what it measures. AI results will be added after the AI evaluation run.
+
+Also in Sprint 3 (not yet on the live site):
+
+- **What to ask for**: under each Art. 28 element that is partly found, not found or in conflict: why it matters, what to ask, draft wording and a fallback. Labelled "Draft wording for discussion. Not legal advice. Not yet reviewed by a lawyer."
+- **Review several DPAs**: up to 50 files checked in the browser, one table of documents × 20 checks, XLSX and HTML export. QA in [docs/BATCH_QA.md](docs/BATCH_QA.md).
+- **AI vendor addendum check**: a fourth tab in vendor mode, 9 checks (4 restating Art. 28, 5 good practice).
+- **Measured run time**: each run shows how long the check took on your device. No time-saved claims.
 
 ## Word report (.docx)
 

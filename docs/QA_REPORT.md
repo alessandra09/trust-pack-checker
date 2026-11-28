@@ -92,3 +92,21 @@ Every date shown in the AI use tab has a source and a "last verified on" date (`
 | High-risk, Annex I                                                 | 2 Aug 2028                                                                                           | FPF, Gibson Dunn                                                           |
 
 To do before relying on this: read Art. 4, Art. 111(4) and Art. 113 in the EUR-Lex text of Regulation (EU) 2026/1744 (the automated fetch returned only the record page). Not shown in the tool: the new Art. 5(1)(ba)/(bb) prohibitions (intimate imagery without consent, child sexual abuse material, from 2 Dec 2026), because no question in SPEC 10.2 covers them.
+
+## Sprint 3, tasks 1 to 5 (2026-11-28)
+
+Run on the production build in headless Chromium. All files synthetic.
+
+| Task                        | What was checked                                                                                                                                                                                                            | Result                                                                                                          |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 1. What to ask for          | 20 asks load with source and date (schema test); the panel shows only for partly found, not found and conflict; Copy gives plain text; the HTML report prints it open with the disclaimer; axe clean                        | PASS (unit and e2e)                                                                                             |
+| 2. Batch mode               | 35 synthetic DPAs and a 50-file stress run through the real UI: 32 rows plus 3 unreadable files with plain errors in about 1 s, 50 files in 1.2 s, JS heap 18 to 22 MB, no requests outside the site; XLSX and HTML exports | PASS; accuracy on these flow files: missing clauses 24/31, false alarms 11/609 (see [BATCH_QA.md](BATCH_QA.md)) |
+| 3. AI vendor addendum check | Held-out pack of 3 fictional AI vendors, keyed before the run                                                                                                                                                               | Missing items found 7/9; present items wrongly reported missing 2/18; every miss published                      |
+| 4. Trust fixes              | Costs block, "Who is behind this" without a photo, "On the web" hidden with no quotes, email link in header and footer, internal link check on every build, no time-saving claims (test)                                    | PASS                                                                                                            |
+| 5. Measured run time        | Results screen and HTML report show "Analysed in N seconds on this device"; times of 0 show as 0.1 s; consent wait not counted                                                                                              | PASS (unit and e2e)                                                                                             |
+
+Regression: the 27 scenarios above were run again on the Sprint 3 build: 27 of 27 pass. Screenshots in `docs/qa/` were refreshed. Full e2e suite: 42 of 42 pass.
+
+Lighthouse (mobile, production build, 2026-11-28): landing 96 / 100 / 96 / 100, /pilot/ 99 / 100 / 96 / 100, the Art. 28 guide 99 / 100 / 96 / 100 (performance, accessibility, best practices, SEO); layout shift 0 on all three.
+
+Open: task 4.6 spellcheck waits for the owner's choice between adding cspell (dev only) and a word list in the repo.
