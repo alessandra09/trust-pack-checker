@@ -109,4 +109,4 @@ Regression: the 27 scenarios above were run again on the Sprint 3 build: 27 of 2
 
 Lighthouse (mobile, production build, 2026-11-28): landing 96 / 100 / 96 / 100, /pilot/ 99 / 100 / 96 / 100, the Art. 28 guide 99 / 100 / 96 / 100 (performance, accessibility, best practices, SEO); layout shift 0 on all three.
 
-Open: task 4.6 spellcheck waits for the owner's choice between adding cspell (dev only) and a word list in the repo.
+Spellcheck (task 4.6, added after owner approval): cspell over en.json, data files, static pages and the sample report runs in `npm run verify`; no typos found; a planted typo in en.json fails the run.
