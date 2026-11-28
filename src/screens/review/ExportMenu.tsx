@@ -3,6 +3,7 @@ import { t } from '../../i18n/t.ts'
 import {
   exportAcceptedLibrary,
   exportAudit,
+  exportDocx,
   exportQuestionnaire,
   exportReport,
   matchLibrary,
@@ -34,6 +35,9 @@ export function ExportMenu({
           ) : null}
           <button type="button" onClick={() => exportReport(state)}>
             {t('review.export.report')}
+          </button>
+          <button type="button" onClick={() => void exportDocx(state)}>
+            {t('review.export.docx')}
           </button>
           <button type="button" onClick={() => exportAudit(state)}>
             {t('review.export.json')}

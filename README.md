@@ -56,6 +56,15 @@ History: v1 found 7 of 11 vendor contradictions on then-new packs F and G; v1.1 
 
 Every miss is named, with its reason, on the landing page ("How it was tested") and in `src/data/eval-summary.json`; the eval fails if that list differs from what it measures. AI results will be added after the AI evaluation run.
 
+## Word report (.docx)
+
+Export, then "Report (Word, with comments)", gives the same report as the HTML export in Word format: summary, answers versus DPA, the Art. 28 table with quotes and "What to ask for", gaps, questions to send, and what was not checked. Limits:
+
+- Word comments sit only on verified quotes: the vendor's answer in each mismatch, and the first quote of a partly found, missing or conflicting Art. 28 element. Without AI most Art. 28 elements have no verified quote, so their "What to ask for" text stays in the table, not in a comment.
+- Comments are anchored to the quote as printed in the report, not to the vendor's original file. The tool does not edit or comment the vendor's own DOCX.
+- Status colours from the HTML report are not carried over; the status is written as text.
+- Checked by opening the file in LibreOffice 24.2 (comments shown in the margin) and with python-docx. It was not opened in Microsoft Word in the build environment.
+
 ## Limits and privacy
 
 See [docs/LIMITATIONS.md](docs/LIMITATIONS.md), [docs/PRIVACY.md](docs/PRIVACY.md) and [docs/METHOD.md](docs/METHOD.md).

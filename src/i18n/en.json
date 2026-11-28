@@ -501,5 +501,7 @@
   "owner.linkedin": "LinkedIn profile",
   "onweb.title": "On the web",
   "nav.email": "Email",
-  "run.measured": "Analysed in {s} seconds on this device. A human review is still needed."
+  "run.measured": "Analysed in {s} seconds on this device. A human review is still needed.",
+  "review.export.docx": "Report (Word, with comments)",
+  "docx.commentAuthor": "Trust Pack Checker"
 }
