@@ -23,6 +23,7 @@ export function useAiRun(apiKey: string, onResult: (analysis: Analysis) => void)
     setProgress({ done: 0, total: 0 })
     const { createAnthropicProvider } = await import('../core/llm/anthropic.ts')
     const provider = createAnthropicProvider({ apiKey, model: AI_MODEL })
+    const t0 = performance.now()
     const res = await draftWithAi(analysis, docs, provider, {
       signal: ctrl.signal,
       onProgress: (done, total) => setProgress({ done, total }),
@@ -32,7 +33,8 @@ export function useAiRun(apiKey: string, onResult: (analysis: Analysis) => void)
     setNotice(
       res.authError ? 'authError' : res.failed > 0 && !ctrl.signal.aborted ? 'failed' : null,
     )
-    onResult(res.analysis)
+    // The AI drafting time is added to the no-AI time; waiting for consent is not counted.
+    onResult({ ...res.analysis, runMs: (analysis.runMs ?? 0) + performance.now() - t0 })
   }
 
   /** Called with the no-AI analysis. Either finishes at once, asks for consent, or runs the model. */

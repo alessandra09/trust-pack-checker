@@ -220,3 +220,13 @@ test('landing discloses costs and the person behind it, with no placeholder quot
   ).toHaveAttribute('href', 'mailto:oleksandrahordieieva+pilot@gmail.com')
   await expect(page.getByRole('link', { name: /^Email: oleksandrahordieieva/ })).toBeVisible()
 })
+
+test('the results screen shows the measured analysis time as a fact', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Try with sample data' }).first().click()
+  await expect(
+    page.getByText(
+      /^Analysed in \d+\.\d seconds on this device\. A human review is still needed\.$/,
+    ),
+  ).toBeVisible()
+})

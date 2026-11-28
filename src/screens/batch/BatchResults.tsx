@@ -12,7 +12,7 @@ import { StatusChip } from '../../components/StatusChip.tsx'
 import { art28 } from '../../data/load.ts'
 import { t, tf, type MessageKey } from '../../i18n/t.ts'
 import { BatchEvidence } from './BatchEvidence.tsx'
-import { exportBatchHtml, exportBatchXlsx } from '../../app/batchExport.ts'
+import { exportBatchHtml, exportBatchXlsx, measuredText } from '../../app/batchExport.ts'
 
 const RULES = art28.rules
 const IDS = RULES.map((r) => r.id)
@@ -30,8 +30,7 @@ export function BatchResults({ rows, ms }: { rows: BatchRow[]; ms: number }) {
     [readable, only, selected, sort],
   )
   const sum = totals(readable, IDS)
-  const seconds = (ms / 1000).toFixed(1)
-  const measured = tf('batch.measured', { n: String(readable.length), s: seconds })
+  const measured = measuredText(rows, ms)
   const open = cell ? rows.find((r) => r.index === cell.row) : undefined
 
   return (

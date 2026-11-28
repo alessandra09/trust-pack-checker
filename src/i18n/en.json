@@ -500,5 +500,6 @@
   "owner.body": "My role there grew from billing reconciliation to leading the company's GDPR compliance work.",
   "owner.linkedin": "LinkedIn profile",
   "onweb.title": "On the web",
-  "nav.email": "Email"
+  "nav.email": "Email",
+  "run.measured": "Analysed in {s} seconds on this device. A human review is still needed."
 }

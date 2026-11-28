@@ -1,13 +1,14 @@
 import type { BatchRow } from '../core/batch/batch.ts'
 import { art28 } from '../data/load.ts'
 import { tf } from '../i18n/t.ts'
+import { seconds } from '../core/timing/timing.ts'
 import { buildBatchReport } from './batchReport.ts'
 import { download } from './files.ts'
 
 export const measuredText = (rows: BatchRow[], ms: number) =>
   tf('batch.measured', {
     n: String(rows.filter((r) => r.result).length),
-    s: (ms / 1000).toFixed(1),
+    s: seconds(ms),
   })
 
 const today = () => new Date().toISOString().slice(0, 10)
