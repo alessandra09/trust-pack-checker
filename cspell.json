@@ -1,0 +1,45 @@
+{
+  "version": "0.2",
+  "language": "en-GB,en",
+  "files": [
+    "src/i18n/en.json",
+    "src/data/*.json",
+    "src/pages/*.tsx",
+    "index.html",
+    "public/**/*.html"
+  ],
+  "ignorePaths": ["node_modules", "dist"],
+  "dictionaries": ["en-gb", "en_US", "softwareTerms", "companies", "misc"],
+  "ignoreRegExpList": ["Email", "Urls", "/[a-z0-9.+-]+@[a-z0-9.-]+/gi"],
+  "words": [
+    "BYOK",
+    "deployers",
+    "DPIA",
+    "DSAR",
+    "EDPB",
+    "Hordieieva",
+    "Oleksandra",
+    "pentest",
+    "prerendered",
+    "ROPA",
+    "SIEM",
+    "subprocessor"
+  ],
+  "ignoreWords": [
+    "aiact",
+    "aivendor",
+    "Brightpath",
+    "euai",
+    "EUREP",
+    "Harbourline",
+    "mosscap",
+    "Northwind",
+    "onweb",
+    "OPTOUT",
+    "Ridgeway",
+    "subline",
+    "SUBPROC",
+    "yesnounknown"
+  ],
+  "//": "words: real terms and names. ignoreWords: ids, i18n keys and fictional sample company names."
+}
