@@ -98,3 +98,20 @@ export function exportReport(s: AppState): void {
   const html = buildReport({ analysis: a, mode: s.mode ?? 'company', documents, date: today() })
   download(`report-${today()}.html`, html, 'text/html')
 }
+
+const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+
+/** Word version of the report (SPRINT3 task 6); the docx library loads only on click. */
+export async function exportDocx(s: AppState): Promise<void> {
+  const a = s.analysis
+  if (!a) return
+  const documents = Object.values(s.files).flatMap((f) => (f?.name ? [f.name] : []))
+  const { docxBytes } = await import('./docxReport.ts')
+  const bytes = await docxBytes({
+    analysis: a,
+    mode: s.mode ?? 'company',
+    documents,
+    date: today(),
+  })
+  download(`report-${today()}.docx`, bytes, DOCX)
+}
