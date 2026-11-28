@@ -687,6 +687,20 @@ body {
     border-radius: 9999px;
     background: var(--found-fg);
   }
+  .ask-panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 0 var(--space-4) var(--space-3);
+  }
+  .ask-summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+  }
   .run-dot {
     width: 0.625rem;
     height: 0.625rem;

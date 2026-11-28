@@ -1,0 +1,189 @@
+{
+  "owner": "Oleksandra Hordieieva",
+  "note": "Plain-English paraphrase of the requirement, written for this tool; not taken from other firms' templates. Fallbacks are business choices, not legal positions.",
+  "source": "https://gdpr-info.eu/art-28/",
+  "lastVerified": "2026-11-28",
+  "reviewedByLawyer": false,
+  "asks": [
+    {
+      "id": "A28-3-intro",
+      "why": "It fixes what the processor may do with the data, so neither side can stretch the scope later.",
+      "ask": "Please add a description of the processing: subject-matter, duration, nature and purpose, types of personal data and categories of data subjects.",
+      "draftWording": "Annex 1 describes the processing under this agreement: its subject-matter and duration, its nature and purpose, the types of personal data and the categories of data subjects. The controller's obligations and rights are as set out in this agreement. The parties will update Annex 1 when the processing changes.",
+      "fallback": "Business choice: accept the description in an order form or statement of work, if the DPA refers to it and it covers every item.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-3-a",
+      "why": "Without it the processor could use the data for its own purposes or move it abroad on its own decision.",
+      "ask": "Please add that you process personal data only on our documented instructions, including for transfers outside the EEA, and that you will tell us first if the law requires you to do otherwise.",
+      "draftWording": "The processor processes personal data only on the controller's documented instructions, including with regard to transfers to a third country or an international organisation. If Union or Member State law requires other processing, the processor informs the controller of that requirement before processing, unless that law prohibits it. This agreement and the controller's use of the service settings are the controller's documented instructions.",
+      "fallback": "Business choice: accept that the agreement itself and the product settings count as the documented instructions, if further written instructions remain possible.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-3-a2",
+      "why": "It gives you the chance to correct an instruction before the processor acts on it.",
+      "ask": "Please add that you will tell us immediately if you think one of our instructions infringes data protection law.",
+      "draftWording": "The processor immediately informs the controller if, in its opinion, an instruction infringes the GDPR or other Union or Member State data protection provisions.",
+      "fallback": "Business choice: accept notice \"promptly\" instead of \"immediately\" if the vendor will not move, and record why.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-3-b",
+      "why": "It makes sure everyone at the vendor who sees the data is bound to keep it confidential.",
+      "ask": "Please add that everyone you authorise to process our personal data is bound by a confidentiality commitment or a statutory duty of confidentiality.",
+      "draftWording": "The processor ensures that every person authorised to process the personal data has committed to confidentiality or is under an appropriate statutory obligation of confidentiality.",
+      "fallback": "Business choice: accept a reference to employment contracts or a staff confidentiality policy, if the DPA states that it covers everyone with access.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-3-c",
+      "why": "It ties the vendor to the security measures of Art. 32, which you will rely on if something goes wrong.",
+      "ask": "Please add your commitment to the security measures required by Art. 32 GDPR and attach a description of your technical and organisational measures.",
+      "draftWording": "The processor takes all measures required under Article 32 GDPR. Annex 2 describes the technical and organisational measures in place. The processor will not reduce the overall level of protection described there during the term.",
+      "fallback": "Business choice: accept a link to a published security page instead of an annex, if the DPA says changes may not reduce the level of protection.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-2",
+      "why": "It keeps you in control of who else gets your data, and lets you object to a new sub-processor.",
+      "ask": "Please state how sub-processors are authorised, how you tell us about intended changes, and how we can object.",
+      "draftWording": "The processor does not engage another processor without the controller's prior specific or general written authorisation. Under a general authorisation, the processor informs the controller of any intended addition or replacement of other processors in advance, giving the controller the opportunity to object. The parties agree in writing how notice is given and how an objection is handled.",
+      "fallback": "Business choice: accept notice by email or a subscription page with a fixed notice period, if you can still object before the change takes effect.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-3-d",
+      "why": "It makes the sub-processor rules part of the vendor's own promises, not just a statement of the law.",
+      "ask": "Please add that you will engage sub-processors only under the conditions of Art. 28(2) and 28(4) GDPR.",
+      "draftWording": "The processor respects the conditions of Article 28(2) and 28(4) GDPR for engaging another processor. In particular, it engages sub-processors only with the controller's authorisation and under a written contract with the same data protection obligations.",
+      "fallback": "Business choice: accept a single sub-processor clause that covers authorisation and flow-down together, if both points are there.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-4",
+      "why": "It keeps the same protection down the chain and makes the vendor answer for its sub-processors.",
+      "ask": "Please add that your sub-processors are bound by contract to the same data protection obligations and that you remain fully liable to us for their performance.",
+      "draftWording": "Where the processor engages another processor, it imposes on that processor by contract the same data protection obligations as in this agreement. If that other processor fails to fulfil its obligations, the processor remains fully liable to the controller for the performance of that other processor's obligations.",
+      "fallback": "Business choice: accept \"obligations no less protective\" instead of \"the same\", if full liability for sub-processors stays in.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-3-e",
+      "why": "You have legal deadlines for access and deletion requests and often cannot meet them without the vendor.",
+      "ask": "Please add how you will help us answer data subject requests, and in what time.",
+      "draftWording": "Taking into account the nature of the processing, the processor assists the controller by appropriate technical and organisational measures, insofar as possible, to respond to requests from data subjects exercising their rights under Chapter III GDPR. The processor forwards any such request it receives to the controller without undue delay.",
+      "fallback": "Business choice: accept self-service tools in the product as the main form of assistance, if the vendor still helps where the tools are not enough.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-3-f",
+      "why": "You rely on the vendor for security, breach notification and impact assessments, and need its help in writing.",
+      "ask": "Please add that you will assist us with security, personal data breach notification, DPIAs and prior consultation (Art. 32 to 36 GDPR).",
+      "draftWording": "Taking into account the nature of the processing and the information available to it, the processor assists the controller in meeting its obligations under Articles 32 to 36 GDPR: security of processing, notification and communication of personal data breaches, data protection impact assessments and prior consultation of the supervisory authority.",
+      "fallback": "Business choice: accept that reasonable costs for extensive DPIA support are charged, if breach-related assistance stays free.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-3-g",
+      "why": "It decides what happens to your data when the contract ends; without it the data may stay with the vendor.",
+      "ask": "Please add that at the end of the services you will, at our choice, delete or return all personal data and delete existing copies, unless the law requires you to keep them.",
+      "draftWording": "After the end of the services, the processor, at the controller's choice, deletes or returns all personal data to the controller and deletes existing copies, unless Union or Member State law requires storage of the personal data. On request, the processor confirms the deletion in writing.",
+      "fallback": "Business choice: accept deletion only (no return) if you can export the data yourself before the end.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "A28-3-h",
+      "why": "It is how you can check that the vendor does what the contract says.",
+      "ask": "Please add that you will provide the information we need to check your obligations under Art. 28 and allow audits, including inspections, by us or an auditor we mandate.",
+      "draftWording": "The processor makes available to the controller all information necessary to demonstrate that the obligations of Article 28 GDPR are met. It allows for and contributes to audits, including inspections, conducted by the controller or another auditor mandated by the controller.",
+      "fallback": "Business choice: accept recent independent audit reports (for example ISO 27001 or SOC 2) as the first step, if an on-site audit stays possible when there is a concrete reason.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "P-BREACH-TIME",
+      "why": "You have 72 hours to notify the authority, so a vague vendor deadline can leave you too little time.",
+      "ask": "Please state the maximum number of hours within which you will notify us of a personal data breach.",
+      "draftWording": "Good practice, not a legal requirement: the processor notifies the controller of a personal data breach without undue delay and in any case within [24] hours of becoming aware of it. The notice includes the information available at that time, and the processor sends further information as it becomes available.",
+      "fallback": "Business choice: accept 48 hours, or \"without undue delay\" with a commitment to send what is known within the first day.",
+      "source": "https://gdpr-info.eu/art-33/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "P-TRANSFER",
+      "why": "Transfers outside the EEA need a legal basis, and you need to know which one applies.",
+      "ask": "Please tell us whether personal data leaves the EEA and which transfer mechanism applies.",
+      "draftWording": "Good practice, not a legal requirement in this form: the processor transfers personal data outside the EEA only under a transfer mechanism recognised in Chapter V GDPR, such as an adequacy decision or the Standard Contractual Clauses. Annex 3 lists each transfer and the mechanism used.",
+      "fallback": "Business choice: accept a general statement plus the sub-processor list with locations, if each transfer can be matched to a mechanism.",
+      "source": "https://gdpr-info.eu/chapter-5/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "P-SUBLIST",
+      "why": "A list with purpose and location lets you judge each sub-processor and spot transfers.",
+      "ask": "Please send your current sub-processor list with each entity's purpose and processing location.",
+      "draftWording": "Good practice: Annex 4 lists the processor's sub-processors with their name, the processing they carry out and the country where they process personal data. The processor keeps this list current.",
+      "fallback": "Business choice: accept a public web page with the list, if it shows purpose and location and changes are announced.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "P-RETENTION",
+      "why": "A fixed period makes the deletion promise checkable, including for backups.",
+      "ask": "Please state within how many days after the end of the services personal data, including backups, is deleted or returned.",
+      "draftWording": "Good practice: the processor completes the deletion or return of personal data within [30] days after the end of the services. Backups are deleted within [90] days, and until then they are kept protected and not used for any other purpose.",
+      "fallback": "Business choice: accept a longer period for backups if it is fixed and the backups are not restored except for the controller.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "P-LIABILITY",
+      "why": "Liability terms decide who pays when a data protection failure happens.",
+      "ask": "Please tell us how liability for data protection breaches is allocated between us.",
+      "draftWording": "Good practice, not a legal requirement: each party is liable for damage caused by its own breach of this agreement or of the GDPR, as provided in Article 82 GDPR. The general liability cap does not limit [liability for data protection breaches / a separate cap of ...].",
+      "fallback": "Business choice: accept a separate, higher cap for data protection instead of unlimited liability.",
+      "source": "https://gdpr-info.eu/art-82/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "P-AI-TRAIN",
+      "why": "Training models on your data is a separate purpose that you need to know about and decide on.",
+      "ask": "Please confirm whether our personal data is used to train or improve any AI or machine learning model, yours or a provider's.",
+      "draftWording": "Good practice: the processor does not use the controller's personal data, or content containing it, to train or improve any AI or machine learning model, whether its own or a third party's, unless the controller has agreed to it in writing.",
+      "fallback": "Business choice: accept use of de-identified usage metrics only, if the DPA defines them and excludes content.",
+      "source": "https://gdpr-info.eu/art-28/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "P-DPO",
+      "why": "A named contact speeds up rights requests, incidents and audits.",
+      "ask": "Please name your data protection officer or privacy contact.",
+      "draftWording": "Good practice: the processor's data protection officer or privacy contact is [name, email]. The processor tells the controller of any change.",
+      "fallback": "Business choice: accept a shared privacy mailbox instead of a named person, if it is monitored.",
+      "source": "https://gdpr-info.eu/art-37/",
+      "lastVerified": "2026-11-28"
+    },
+    {
+      "id": "P-EUREP",
+      "why": "A processor outside the EU that falls under the GDPR generally has to name an EU representative.",
+      "ask": "If you are not established in the EU, please name your EU representative.",
+      "draftWording": "Good practice: where the processor is not established in the EU and Article 27 GDPR applies to it, its EU representative is [name, address]. The processor tells the controller of any change.",
+      "fallback": "Business choice: accept a reference to the representative named in the privacy notice, if the notice is current.",
+      "source": "https://gdpr-info.eu/art-27/",
+      "lastVerified": "2026-11-28"
+    }
+  ]
+}

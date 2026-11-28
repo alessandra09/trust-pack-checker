@@ -142,7 +142,6 @@
   "evidence.goodPractice": "Good practice, not required by Art. 28",
   "evidence.requirement": "Requirement",
   "evidence.whyItMatters": "Why it matters",
-  "evidence.ask": "Question to send",
   "evidence.library": "Accepted earlier",
   "evidence.libraryOutdated": "Earlier answer may be outdated: its quote is not in the current documents.",
   "evidence.libraryUse": "Use this answer as the draft",
@@ -432,5 +431,13 @@
   "page.questionnaire.mistakes2": "Answering \"yes\" to a question with two parts when the documents support only one of them, for example encryption at rest but not in transit.",
   "page.questionnaire.mistakes3": "Giving a breach notice period or a retention period that differs from the one in your DPA. Customers often compare the two.",
   "page.questionnaire.mistakes4": "Naming fewer sub-processors than your published list, or naming one that is not on it.",
-  "page.questionnaire.mistakes5": "Answering \"we meet all GDPR requirements\". That is a legal conclusion, not a fact your documents can show; describe what you actually do instead, and where it is written down."
+  "page.questionnaire.mistakes5": "Answering \"we meet all GDPR requirements\". That is a legal conclusion, not a fact your documents can show; describe what you actually do instead, and where it is written down.",
+  "asks.title": "What to ask for",
+  "asks.why": "Why it matters",
+  "asks.ask": "Ask the other side",
+  "asks.draft": "Draft wording",
+  "asks.fallback": "Fallback (a business choice, not a legal position)",
+  "asks.disclaimer": "Draft wording for discussion. Not legal advice. Not yet reviewed by a lawyer.",
+  "asks.copy": "Copy as text",
+  "asks.copied": "Copied"
 }

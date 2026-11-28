@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { art28, consistency } from '../../data/load.ts'
 import { t } from '../../i18n/t.ts'
 import type { Analysis } from '../../app/types.ts'
+import { WhatToAsk } from '../../components/WhatToAsk.tsx'
 
-type Ask = { key: string; ref: string; text: string }
+type Ask = { key: string; ref: string; text: string; ruleId?: string; title?: string }
 
 /** Client mode gaps tab (SPEC 11.2): questions to send the vendor, from the rules' suggestedAsk. */
 export function vendorAsks(analysis: Analysis): { answers: Ask[]; contract: Ask[] } {
@@ -23,6 +24,8 @@ export function vendorAsks(analysis: Analysis): { answers: Ask[]; contract: Ask[
       key: r.id,
       ref: r.article === 'n/a' ? r.title : r.article,
       text: r.suggestedAsk,
+      ruleId: r.id,
+      title: r.title,
     }))
   return { answers, contract }
 }
@@ -36,6 +39,11 @@ function AskList({ title, asks }: { title: string; asks: Ask[] }) {
           {asks.map((a) => (
             <li key={a.key}>
               {a.text} <span className="font-mono text-[13px] text-[var(--muted)]">({a.ref})</span>
+              {a.ruleId ? (
+                <div className="mt-2">
+                  <WhatToAsk ruleId={a.ruleId} heading={a.title ?? a.ref} />
+                </div>
+              ) : null}
             </li>
           ))}
         </ol>
