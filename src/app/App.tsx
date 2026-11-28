@@ -13,6 +13,7 @@ import { useAiRun } from './useAiRun.ts'
 import { useApiKey } from './useApiKey.ts'
 import { AiPanel } from '../components/AiPanel.tsx'
 import { BatchScreen } from '../screens/batch/BatchScreen.tsx'
+import { AUTHOR } from './config.ts'
 import { RunProgress } from '../components/RunProgress.tsx'
 import { ConsentDialog } from '../components/ConsentDialog.tsx'
 import { Icon } from '../components/Icon.tsx'
@@ -123,6 +124,14 @@ export function App() {
               >
                 {t('nav.sample')}
               </a>
+              {AUTHOR.email ? (
+                <a
+                  href={`mailto:${AUTHOR.email}`}
+                  className="text-[var(--muted)] hover:text-[var(--text)]"
+                >
+                  {t('nav.email')}
+                </a>
+              ) : null}
             </nav>
           ) : null}
           {state.step !== 'mode' ? (

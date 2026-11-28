@@ -67,7 +67,7 @@ test('pilot page works without JavaScript and shows the email address', async ({
   await page.goto('/pilot/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free pilot review')
   await expect(
-    page.getByRole('link', { name: 'oleksandrahordieieva+pilot@gmail.com' }),
+    page.getByRole('link', { name: 'oleksandrahordieieva+pilot@gmail.com', exact: true }),
   ).toHaveAttribute('href', 'mailto:oleksandrahordieieva+pilot@gmail.com')
   await expect(page.getByText('Within 3 working days.')).toBeVisible()
   await ctx.close()

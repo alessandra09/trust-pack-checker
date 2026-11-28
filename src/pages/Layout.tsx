@@ -1,3 +1,4 @@
+import { AUTHOR } from '../app/config.ts'
 import type { ReactNode } from 'react'
 import { Icon } from '../components/Icon.tsx'
 import { t } from '../i18n/t.ts'
@@ -14,6 +15,9 @@ export function SiteFooterLinks() {
     [href(PAGE_PATH.about), t('nav.about')],
     [href(PAGE_PATH.privacy), t('nav.privacy')],
     [href(PAGE_PATH.terms), t('nav.terms')],
+    ...(AUTHOR.email
+      ? ([[`mailto:${AUTHOR.email}`, `${t('nav.email')}: ${AUTHOR.email}`]] as [string, string][])
+      : []),
   ]
   return (
     <nav aria-label={t('nav.footer')} className="flex flex-wrap gap-x-4 gap-y-1">
@@ -47,6 +51,14 @@ export function Layout({ children }: { children: ReactNode }) {
           </span>
           {t('app.name')}
         </a>
+        {AUTHOR.email ? (
+          <a
+            href={`mailto:${AUTHOR.email}`}
+            className="ml-auto inline-flex min-h-11 items-center text-[14px] text-[var(--muted)] hover:text-[var(--text)]"
+          >
+            {t('nav.email')}
+          </a>
+        ) : null}
       </header>
       <main id="main" className="flex-1">
         <article className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-6 py-12 leading-relaxed">

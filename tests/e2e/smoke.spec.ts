@@ -198,3 +198,25 @@ test('landing and review have no axe violations in the dark theme', async ({ pag
   await page.locator('[data-item-id]').first().click()
   await axeClean(page)
 })
+
+// SPRINT3 task 4: upfront costs, the person behind the tool, contact in header and footer, no fake quotes.
+test('landing discloses costs and the person behind it, with no placeholder quotes', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'What it costs' })).toBeVisible()
+  await expect(page.getByText('The tool is free.', { exact: false })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Who is behind this' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'LinkedIn profile' })).toHaveAttribute(
+    'href',
+    /linkedin\.com\/in\//,
+  )
+  await expect(page.getByRole('heading', { name: 'On the web' })).toHaveCount(0)
+  await expect(page.locator('img[src$="owner.jpg"]')).toHaveCount(0)
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Site', exact: true })
+      .getByRole('link', { name: 'Email', exact: true }),
+  ).toHaveAttribute('href', 'mailto:oleksandrahordieieva+pilot@gmail.com')
+  await expect(page.getByRole('link', { name: /^Email: oleksandrahordieieva/ })).toBeVisible()
+})

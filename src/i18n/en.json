@@ -423,7 +423,7 @@
   "page.questionnaire.s5.title": "5. Get sign-off before you send",
   "page.questionnaire.s5.body": "A questionnaire is a written statement to a customer and can become part of the contract. Before it goes out, have the owner of each topic check the answers in their area, and keep a record of who signed off what and on which documents each answer rests. The record makes the next questionnaire faster, because most questions will come back in a different form.",
   "page.questionnaire.whyTitle": "Why evidence first",
-  "page.questionnaire.why": "Answers that are quoted from your own documents can be checked by anyone, including the customer. They stay consistent across questionnaires, and they show where your documents need work. Guessing saves time once; evidence saves time every time the same questions return.",
+  "page.questionnaire.why": "Answers that are quoted from your own documents can be checked by anyone, including the customer. They stay consistent across questionnaires, and they show where your documents need work. Evidence can be reused when the same questions come back.",
   "page.questionnaire.ctaTitle": "Try the evidence-first approach",
   "page.questionnaire.cta": "Trust Pack Checker maps each question to your own documents in your browser, drafts an answer only when it finds a supporting quote, and lists the gaps. Try it with the synthetic sample questionnaire first.",
   "page.home.description": "Check a DPA against GDPR Article 28 and draft security questionnaire answers from your own documents, with the exact quote behind every answer. Free, runs in your browser.",
@@ -489,5 +489,16 @@
   "aiv.note": "Off until you run it. Four checks restate Art. 28 requirements; five are good practice, not legal requirements. Checked without AI: a matching passage shows as Partly found until you read it. Measured on one small synthetic pack only.",
   "aiv.run": "Run the AI vendor addendum check",
   "aiv.kind.core": "Art. 28 requirement",
-  "aiv.kind.practice": "Good practice, not a legal requirement"
+  "aiv.kind.practice": "Good practice, not a legal requirement",
+  "costs.kicker": "Upfront",
+  "costs.title": "What it costs",
+  "costs.tool": "The tool is free. It runs in your browser and needs no account.",
+  "costs.pilot": "Pilot reviews are free, in exchange for honest feedback.",
+  "costs.paid": "Paid reviews will be priced per document. Ask me for a quote by email.",
+  "owner.title": "Who is behind this",
+  "owner.role": "Leads GDPR compliance at a 35-person telecom company",
+  "owner.body": "My role there grew from billing reconciliation to leading the company's GDPR compliance work.",
+  "owner.linkedin": "LinkedIn profile",
+  "onweb.title": "On the web",
+  "nav.email": "Email"
 }

@@ -3,9 +3,10 @@ import type { Mode } from '../app/types.ts'
 import { AUTHOR } from '../app/config.ts'
 import { Icon, type IconName } from '../components/Icon.tsx'
 import { StatusChip } from '../components/StatusChip.tsx'
-import { art28 } from '../data/load.ts'
+import { art28, onWeb } from '../data/load.ts'
 import { EvalResults } from '../components/EvalResults.tsx'
 import { PilotOffer } from '../components/PilotOffer.tsx'
+import { CostsBlock, OnWebBlock, OwnerBlock } from '../components/TrustBlocks.tsx'
 import { href, PAGE_PATH } from '../pages/paths.ts'
 
 // Landing (DESIGN2 section 4): hero with the quote card, proof strip, how it works, use cases,
@@ -159,8 +160,19 @@ export function ModeScreen({
         <EvalResults />
       </div>
       <div className="section page-wrap">
+        <CostsBlock />
+      </div>
+      <div className="section page-wrap">
         <PilotOffer />
       </div>
+      <div className="section page-wrap">
+        <OwnerBlock />
+      </div>
+      {onWeb.quotes.length ? (
+        <div className="section page-wrap">
+          <OnWebBlock />
+        </div>
+      ) : null}
     </div>
   )
 }
