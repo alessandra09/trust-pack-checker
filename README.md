@@ -70,7 +70,7 @@ Export, then "Report (Word, with comments)", gives the same report as the HTML e
 - Word comments sit only on verified quotes: the vendor's answer in each mismatch, and the first quote of a partly found, missing or conflicting Art. 28 element. Without AI most Art. 28 elements have no verified quote, so their "What to ask for" text stays in the table, not in a comment.
 - Comments are anchored to the quote as printed in the report, not to the vendor's original file. The tool does not edit or comment the vendor's own DOCX.
 - Status colours from the HTML report are not carried over; the status is written as text.
-- Checked by opening the file in LibreOffice 24.2 (comments shown in the margin) and with python-docx. It was not opened in Microsoft Word in the build environment.
+- Checked on 2026-11-28: the file passes validation against the Office Open XML schemas (ISO/IEC 29500 plus Microsoft's Word 2010 and 2012 extensions); every comment has a matching start, end and reference; it reopens in python-docx and in LibreOffice 24.2 with all comments, including comments inside table cells, and survives a LibreOffice save. It has not yet been opened in Microsoft Word itself.
 
 ## Limits and privacy
 
