@@ -18,6 +18,7 @@ export const initialState: AppState = {
 type Reviewed = 'accepted' | 'edited' | 'rejected'
 export type Action =
   | { type: 'start'; mode: Mode }
+  | { type: 'batch' }
   | {
       type: 'sample'
       mode: Mode
@@ -86,6 +87,8 @@ export function reducer(s: AppState, action: Action): AppState {
   switch (action.type) {
     case 'start':
       return { ...initialState, step: 'upload', mode: action.mode }
+    case 'batch':
+      return { ...initialState, step: 'batch' }
     case 'sample':
       return {
         ...initialState,

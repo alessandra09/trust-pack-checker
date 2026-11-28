@@ -12,6 +12,7 @@ import { initialState, reducer } from './store.ts'
 import { useAiRun } from './useAiRun.ts'
 import { useApiKey } from './useApiKey.ts'
 import { AiPanel } from '../components/AiPanel.tsx'
+import { BatchScreen } from '../screens/batch/BatchScreen.tsx'
 import { RunProgress } from '../components/RunProgress.tsx'
 import { ConsentDialog } from '../components/ConsentDialog.tsx'
 import { Icon } from '../components/Icon.tsx'
@@ -149,7 +150,11 @@ export function App() {
         className={`flex min-h-0 flex-1 flex-col ${state.step === 'mode' ? '' : 'md:overflow-y-auto'}`}
       >
         {state.step === 'mode' ? (
-          <ModeScreen onMode={(mode) => dispatch({ type: 'start', mode })} onSample={sample} />
+          <ModeScreen
+            onMode={(mode) => dispatch({ type: 'start', mode })}
+            onSample={sample}
+            onBatch={() => dispatch({ type: 'batch' })}
+          />
         ) : null}
         {state.step === 'upload' ? (
           <UploadScreen
@@ -181,6 +186,7 @@ export function App() {
             {t(ai.notice === 'authError' ? 'ai.authError' : 'ai.failed')}
           </p>
         ) : null}
+        {state.step === 'batch' ? <BatchScreen onBack={() => dispatch({ type: 'reset' })} /> : null}
         {state.step === 'review' ? <ReviewScreen state={state} dispatch={dispatch} /> : null}
         {ai.pending ? (
           <ConsentDialog estimate={ai.pending.estimate} onSend={ai.accept} onNoAi={ai.decline} />
