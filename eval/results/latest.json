@@ -2,6 +2,26 @@
   "mode": "no-ai",
   "noAi": [
     {
+      "id": "aiVendorMissing",
+      "value": 7,
+      "total": 9,
+      "packs": 1,
+      "missed": [
+        "aivendor-v1 lumen AIV-HUMAN",
+        "aivendor-v1 mosscap AIV-TRAIN"
+      ]
+    },
+    {
+      "id": "aiVendorPresentKept",
+      "value": 16,
+      "total": 18,
+      "packs": 1,
+      "missed": [
+        "aivendor-v1 mosscap AIV-LOCATION",
+        "aivendor-v1 quillon AIV-HUMAN"
+      ]
+    },
+    {
       "id": "conflicts",
       "value": 5,
       "total": 6,

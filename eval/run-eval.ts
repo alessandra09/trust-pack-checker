@@ -10,6 +10,7 @@ import { PACKS_DIR, isQuestionnairePack, listPacks, loadPack, type LoadedPack } 
 import { evalQuestionnairePack } from './eval-questionnaire.ts'
 import { evalClientPack, isClientPack } from './eval-client.ts'
 import { publishedMismatches, record, writeLatest } from './published.ts'
+import { evalAiVendor } from './run-aivendor.ts'
 
 type Gate = { name: string; passed: boolean; detail: string }
 const gates: Gate[] = []
@@ -145,6 +146,11 @@ for (const name of packs) {
     })
   }
 }
+
+// AI vendor addendum check (SPRINT3 task 3): held-out pack, measured with the AI vendor rules.
+const aiv = evalAiVendor('pack-v1')
+record('aiVendorMissing', aiv.detected, aiv.missing, aiv.misses)
+record('aiVendorPresentKept', aiv.present - aiv.falseAlarms, aiv.present, aiv.alarms)
 
 writeLatest()
 const mismatches = publishedMismatches()

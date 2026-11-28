@@ -13,11 +13,7 @@
       "topic": "T18",
       "title": "Use of customer data for training",
       "requirement": "The terms say whether customer data, including prompts, outputs and files, is used to train or improve the vendor's or a third party's models, and exclude it unless the customer agrees.",
-      "elements": [
-        "training on customer data",
-        "model improvement",
-        "customer consent"
-      ],
+      "elements": ["training on customer data", "model improvement", "customer consent"],
       "hints": [
         "train",
         "training",
@@ -28,11 +24,7 @@
         "model improvement",
         "machine learning models"
       ],
-      "negativeHints": [
-        "security awareness training",
-        "staff training",
-        "employee training"
-      ],
+      "negativeHints": ["security awareness training", "staff training", "employee training"],
       "severityIfMissing": "HIGH",
       "whyItMatters": "Training on customer content is a purpose of the vendor's own; under Art. 28(3)(a) a processor acts only on the customer's documented instructions.",
       "suggestedAsk": "Please confirm in the DPA that our prompts, outputs, files and other content are not used to train or improve any model unless we agree in writing.",
@@ -78,12 +70,7 @@
       "topic": "T08",
       "title": "Retention of prompts, outputs, logs and embeddings",
       "requirement": "The terms state how long prompts, outputs, logs and embeddings or vector indexes are kept during the service, and when they are deleted.",
-      "elements": [
-        "prompts",
-        "outputs",
-        "logs",
-        "embeddings"
-      ],
+      "elements": ["prompts", "outputs", "logs", "embeddings"],
       "hints": [
         "prompts",
         "outputs",
@@ -110,11 +97,7 @@
       "topic": "T04",
       "title": "Data location and transfers",
       "requirement": "The terms say where content is processed, including by model providers, and which transfer mechanism applies when it leaves the EEA.",
-      "elements": [
-        "processing location",
-        "model provider location",
-        "transfer mechanism"
-      ],
+      "elements": ["processing location", "model provider location", "transfer mechanism"],
       "hints": [
         "data residency",
         "processing location",
@@ -140,11 +123,7 @@
       "topic": "T10",
       "title": "Human review of customer content",
       "requirement": "The terms say whether the vendor's staff or contractors may read customer content (for example for abuse monitoring or quality review), when, and under what confidentiality.",
-      "elements": [
-        "whether humans review content",
-        "purpose",
-        "confidentiality"
-      ],
+      "elements": ["whether humans review content", "purpose", "confidentiality"],
       "hints": [
         "human review",
         "human reviewers",
@@ -169,11 +148,7 @@
       "topic": "T06",
       "title": "Security incident notice",
       "requirement": "The processor notifies the controller of a personal data breach without undue delay after becoming aware of it and assists the controller with its breach obligations.",
-      "elements": [
-        "breach notice to customer",
-        "without undue delay",
-        "assistance"
-      ],
+      "elements": ["breach notice to customer", "without undue delay", "assistance"],
       "hints": [
         "personal data breach",
         "security incident",
@@ -197,11 +172,7 @@
       "topic": "T09",
       "title": "Audit and information rights",
       "requirement": "The processor makes available all information necessary to demonstrate that it meets Art. 28 and allows for and contributes to audits, including inspections, by the controller or an auditor it mandates.",
-      "elements": [
-        "information",
-        "audits",
-        "inspections"
-      ],
+      "elements": ["information", "audits", "inspections"],
       "hints": [
         "audit",
         "audits",
@@ -212,11 +183,7 @@
         "soc 2",
         "iso 27001"
       ],
-      "negativeHints": [
-        "financial audit",
-        "statutory audit",
-        "annual accounts"
-      ],
+      "negativeHints": ["financial audit", "statutory audit", "annual accounts"],
       "severityIfMissing": "HIGH",
       "whyItMatters": "The customer must be able to check what the vendor does with its content, including at the model provider.",
       "suggestedAsk": "Please confirm our audit and information rights, including how they cover your model providers.",
@@ -231,10 +198,7 @@
       "topic": "T18",
       "title": "Customer opt-out controls",
       "requirement": "The customer can switch off optional data uses, such as training, product analytics on content or human review, by a setting or written request.",
-      "elements": [
-        "opt-out",
-        "setting or request"
-      ],
+      "elements": ["opt-out", "setting or request"],
       "hints": [
         "opt out",
         "opt-out",
