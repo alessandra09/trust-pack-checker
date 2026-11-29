@@ -2,6 +2,8 @@
 
 ## v1.6, Sprint 3 (2026-11-28, not deployed yet)
 
+- Privacy, Terms and About approved by the owner (2026-11-29): the "Draft" banner is removed from Privacy and Terms. Privacy now links to the About page for contact details and names the provider (sole proprietor, Ukraine), the legal basis for email, Google as the email provider, where data is processed, and retention (emails up to 12 months, pilot files deleted within 7 days after the report). Terms: "to the extent permitted by law" added to the liability sentence. The footer "Rules not yet reviewed by a lawyer." stays.
+
 - Task 1: "What to ask for" under every Art. 28 finding that is partly found, not found or in conflict: why it matters, what to ask, draft wording and a fallback, labelled "Draft wording for discussion. Not legal advice. Not yet reviewed by a lawyer." It has a Copy button and also appears in the vendor questions list and the HTML report. Data in `src/data/art28.asks.json`.
 - Task 2: "Review several DPAs": up to 50 files at once, checked in your browser by 2 to 4 workers, with per-file progress, a Stop button and plain errors for unreadable files. One table (documents × 20 checks) with totals, sorting, a filter for documents with gaps, evidence per cell, and XLSX and HTML exports. The screen shows the measured time ("Analysed N documents in M seconds on this device"). QA on 35 synthetic DPAs and a 50-file stress run in `docs/BATCH_QA.md`.
 - Task 3: optional "AI vendor addendum check" tab in vendor mode (off until you run it): 9 checks, 4 restating Art. 28 and 5 marked good practice. Held-out pack of three fictional AI vendors: missing items found 7 of 9, present items wrongly reported missing 2 of 18 (v1.6 in the results history, misses published).
