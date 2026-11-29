@@ -81,9 +81,14 @@ test('static pages have their own title and description and link from the footer
   await expect(page).toHaveURL(/\/privacy\/$/)
   await expect(page).toHaveTitle('Privacy · Trust Pack Checker')
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /browser/)
+  await expect(page.getByText('The site owner has not yet reviewed this text.')).toHaveCount(0)
   await expect(
-    page.getByText('Draft. The site owner has not yet reviewed this text.'),
+    page.getByText('Provider: Oleksandra Hordieieva, sole proprietor (FOP), Ukraine.'),
   ).toBeVisible()
+  await expect(page.getByText('Rules not yet reviewed by a lawyer.')).toBeVisible()
+  await page.getByRole('link', { name: 'About page' }).click()
+  await expect(page).toHaveURL(/\/about\/$/)
+  await page.goBack()
   await page.getByRole('link', { name: 'Terms', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Terms of use')
   await page.getByRole('link', { name: 'About', exact: true }).click()

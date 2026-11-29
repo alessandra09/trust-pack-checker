@@ -2,16 +2,18 @@ import { AUTHOR } from '../app/config.ts'
 import { EmailLine } from '../components/EmailLine.tsx'
 import { t, type MessageKey } from '../i18n/t.ts'
 import { H2, PageTitle } from './Layout.tsx'
+import { href, PAGE_PATH } from './paths.ts'
 
-// Privacy, terms and about: paragraphs from en.json; keys with ".h." are headings.
-const UPDATED = '2026-11-27'
+// Privacy, terms and about: paragraphs from en.json; keys with ".h." are headings;
+// "{about}" in a paragraph becomes a link to the About page.
 
 export const TEXT_PAGES = {
   privacy: {
     title: 'trust.privacy.title',
-    draft: true,
+    updated: '2026-11-29',
     parts: [
       'trust.privacy.p1',
+      'trust.privacy.provider',
       'trust.privacy.h.tool',
       'trust.privacy.p2',
       'trust.privacy.p3',
@@ -19,12 +21,15 @@ export const TEXT_PAGES = {
       'trust.privacy.p5',
       'trust.privacy.h.pilot',
       'trust.privacy.p6',
+      'trust.privacy.basis',
+      'trust.privacy.recipients',
+      'trust.privacy.retention',
       'trust.privacy.p7',
     ],
   },
   terms: {
     title: 'trust.terms.title',
-    draft: true,
+    updated: '2026-11-29',
     parts: [
       'trust.terms.p1',
       'trust.terms.p2',
@@ -35,7 +40,7 @@ export const TEXT_PAGES = {
   },
   about: {
     title: 'page.about.title',
-    draft: false,
+    updated: '2026-11-27',
     parts: [
       'page.about.p1',
       'page.about.p2',
@@ -45,7 +50,21 @@ export const TEXT_PAGES = {
       'trust.contact.p2',
     ],
   },
-} satisfies Record<string, { title: MessageKey; draft: boolean; parts: MessageKey[] }>
+} satisfies Record<string, { title: MessageKey; updated: string; parts: MessageKey[] }>
+
+function Para({ text }: { text: string }) {
+  const [before, after] = text.split('{about}')
+  if (after === undefined) return <p>{text}</p>
+  return (
+    <p>
+      {before}
+      <a href={href(PAGE_PATH.about)} className="underline">
+        {t('trust.privacy.aboutLink')}
+      </a>
+      {after}
+    </p>
+  )
+}
 
 export function TextPage({ id }: { id: keyof typeof TEXT_PAGES }) {
   const page = TEXT_PAGES[id]
@@ -53,15 +72,10 @@ export function TextPage({ id }: { id: keyof typeof TEXT_PAGES }) {
     <>
       <PageTitle>{t(page.title)}</PageTitle>
       <p className="text-[14px] text-[var(--muted)]">
-        {t('trust.updated')}: {UPDATED}
+        {t('trust.updated')}: {page.updated}
       </p>
-      {page.draft ? (
-        <p role="note" className="diff-line font-medium">
-          {t('trust.draft')}
-        </p>
-      ) : null}
       {page.parts.map((k: MessageKey) =>
-        k.includes('.h.') ? <H2 key={k}>{t(k)}</H2> : <p key={k}>{t(k)}</p>,
+        k.includes('.h.') ? <H2 key={k}>{t(k)}</H2> : <Para key={k} text={t(k)} />,
       )}
       {id === 'about' ? (
         <>
