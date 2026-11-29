@@ -1,5 +1,15 @@
 # Changelog
 
+## Purposeful motion (2026-11-29, not deployed yet)
+
+- Landing and results only; Privacy, Terms, About and the guides stay plain. Following NN/g's guidance that motion should give feedback or show state, and stay between 100 and 400 ms.
+- The example quote card: the marker sweeps over the quoted words in 400 ms the first time the card is on screen.
+- Results: rows arrive one by one, 100 ms apart (capped at 6 steps, so a long list waits at most 0.6 s), and each status chip lights up briefly. Only on first show, not on every filter change.
+- Landing sections fade up once in 250 ms as they scroll into view.
+- Skeleton rows shaped like results while a check runs. The looping shimmer is gone, and the score ring and status bar now animate in 400 ms (were 900 and 700 ms).
+- `prefers-reduced-motion` turns all of it off and shows every section at once. No gradients, parallax, 3D or autoplay.
+- New tests: no CSS animation or transition is longer than 400 ms and nothing loops (unit), and the browser runs no animation longer than 400 ms on the landing page or results, none at all under reduced motion (e2e). Lighthouse mobile on the landing page: 96 / 100 / 96 / 100, layout shift 0.
+
 ## v1.6, Sprint 3 (2026-11-28, not deployed yet)
 
 - Privacy, Terms and About approved by the owner (2026-11-29): the "Draft" banner is removed from Privacy and Terms. Privacy now links to the About page for contact details and names the provider (sole proprietor, Ukraine), the legal basis for email, Google as the email provider, where data is processed, and retention (emails up to 12 months, pilot files deleted within 7 days after the report). Terms: "to the extent permitted by law" added to the liability sentence. The footer "Rules not yet reviewed by a lawyer." stays.

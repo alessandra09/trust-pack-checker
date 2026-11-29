@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { settled } from './settle.ts'
 
 test('landing page shows the headline and disclaimers', async ({ page }) => {
   await page.goto('/')
@@ -27,18 +28,6 @@ test('no network requests leave the origin', async ({ page, baseURL }) => {
   await page.waitForLoadState('networkidle')
   expect(external).toEqual([])
 })
-
-// Entrance animations fade content in; axe must check the settled page, not a half-faded frame.
-async function settled(page: import('@playwright/test').Page) {
-  // Looping background animations never finish; only one-off entrance animations are awaited.
-  await page.waitForFunction(() =>
-    document
-      .getAnimations()
-      .every(
-        (a) => a.playState === 'finished' || a.effect?.getComputedTiming().iterations === Infinity,
-      ),
-  )
-}
 
 test('landing page has no axe violations', async ({ page }) => {
   await page.goto('/')

@@ -19,6 +19,7 @@ import { ShortcutsDialog } from './ShortcutsDialog.tsx'
 import { useReviewKeys } from './useReviewKeys.ts'
 import { VendorAsksView } from './VendorAsksView.tsx'
 import { VendorPanel } from './VendorPanel.tsx'
+import { staggerStyle, useFirstShow } from '../../app/useReveal.ts'
 
 const STATUSES: Status[] = ['FOUND', 'PARTIAL', 'NOT_FOUND', 'CONFLICT', 'NEEDS_HUMAN']
 const TABS: Record<'company' | 'client', Tab[]> = {
@@ -47,6 +48,7 @@ export function ReviewScreen({
   const [editRequest, setEditRequest] = useState(0)
   const [aiAnswers, setAiAnswers] = useState<AiAnswers>(EMPTY_ANSWERS)
   const [notice, setNotice] = useState('')
+  const firstShow = useFirstShow()
   const [aiVendorResults, setAiVendorResults] = useState<RuleResult[] | null>(null)
   const all = useMemo(() => itemsFor(state), [state])
   const items = useMemo(
@@ -204,8 +206,12 @@ export function ReviewScreen({
               />
             </div>
             <ul className="min-h-0 flex-1 overflow-y-auto" aria-label={tabLabel(state.tab)}>
-              {items.map((i) => (
-                <li key={i.id}>
+              {items.map((i, n) => (
+                <li
+                  key={i.id}
+                  className={firstShow ? 'row-in' : undefined}
+                  style={firstShow ? staggerStyle(n) : undefined}
+                >
                   <button
                     type="button"
                     data-item-id={i.id}

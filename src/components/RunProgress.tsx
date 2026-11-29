@@ -1,4 +1,5 @@
 import { t } from '../i18n/t.ts'
+import { staggerStyle } from '../app/useReveal.ts'
 
 type Step = 'match' | 'verify' | 'ai'
 
@@ -49,9 +50,13 @@ export function RunProgress({
           </button>
         </div>
       ) : null}
-      <div aria-hidden="true" className="flex flex-col gap-2">
-        {[92, 78, 85].map((w) => (
-          <span key={w} className="skeleton block h-4" style={{ width: `${w}%` }} />
+      <div aria-hidden="true" className="flex flex-col gap-3">
+        {[78, 64, 86, 70].map((w, i) => (
+          <span key={w} className="skeleton-row" style={staggerStyle(i)}>
+            <span className="skeleton block h-3.5" />
+            <span className="skeleton block h-3.5" style={{ width: `${w}%` }} />
+            <span className="skeleton skeleton-chip block" />
+          </span>
         ))}
       </div>
     </div>

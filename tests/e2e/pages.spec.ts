@@ -1,17 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { settled } from './settle.ts'
 
 const WIDTHS = [360, 390, 768, 1280]
-
-async function settled(page: Page) {
-  await page.waitForFunction(() =>
-    document
-      .getAnimations()
-      .every(
-        (a) => a.playState === 'finished' || a.effect?.getComputedTiming().iterations === Infinity,
-      ),
-  )
-}
 
 async function noOverflowAndAxeClean(page: Page) {
   await settled(page)

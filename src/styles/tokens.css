@@ -64,7 +64,9 @@
   /* Motion */
   --dur-fast: 150ms;
   --dur: 220ms;
-  --dur-slow: 700ms;
+  --dur-slow: 400ms; /* the ceiling: no animation runs longer (NN/g: 100 to 400 ms) */
+  --dur-reveal: 250ms;
+  --stagger: 100ms;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   color-scheme: light;
