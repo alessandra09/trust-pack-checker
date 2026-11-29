@@ -453,6 +453,10 @@ body {
     transition: none !important;
     animation: none !important;
   }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @keyframes ring-in {
@@ -714,14 +718,14 @@ body {
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
     color: inherit;
-    animation: marker-sweep var(--dur-slow) var(--ease) 300ms both;
+    animation: marker-sweep var(--dur-slow) var(--ease) 150ms both;
   }
   .ring-track {
     stroke: var(--surface-3);
   }
   .ring-value {
     stroke-linecap: round;
-    animation: ring-in 900ms var(--ease) both;
+    animation: ring-in var(--dur-slow) var(--ease) both;
   }
   .stat {
     border-radius: var(--radius-lg);
@@ -734,7 +738,7 @@ body {
     overflow: hidden;
     background: var(--surface-3);
     transform-origin: left;
-    animation: bar-in 700ms var(--ease) both;
+    animation: bar-in var(--dur-slow) var(--ease) both;
   }
   .dist > span {
     height: 100%;
@@ -771,15 +775,59 @@ body {
   .run-dot-active {
     border: 2px solid var(--accent);
   }
+  /* Static placeholders shaped like result rows: no looping shimmer, so nothing moves for longer
+     than the 400 ms ceiling. They fade in once. */
   .skeleton {
     border-radius: var(--radius-sm);
-    background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2));
-    background-size: 200% 100%;
-    animation: shimmer 1.4s linear infinite;
+    background: var(--surface-3);
+  }
+  .skeleton-row {
+    display: grid;
+    grid-template-columns: 3rem 1fr 6.5rem;
+    align-items: center;
+    gap: var(--space-4);
+    animation: enter var(--dur-reveal) var(--ease) calc(var(--i, 0) * var(--stagger)) both;
+  }
+  .skeleton-chip {
+    height: 1.375rem;
+    border-radius: 9999px;
+  }
+
+  /* Landing: sections fade up once when they first scroll into view (useReveal adds .is-visible).
+     Content is hidden only when JS has armed the observer and the reader has not asked for less motion. */
+  .motion-armed .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity var(--dur-reveal) var(--ease),
+      transform var(--dur-reveal) var(--ease);
+  }
+  .motion-armed .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  /* The example quote card: the marker sweeps over the quoted words on first view, not before. */
+  .motion-armed [data-sweep]:not(.is-visible) .quote-hl {
+    animation-play-state: paused;
+  }
+
+  /* Results: rows arrive one by one, then the status chip lights up briefly. Only on first show;
+     the index is capped so a long list never waits more than about 0.6 s. */
+  .row-in {
+    animation: enter var(--dur-reveal) var(--ease) calc(var(--i, 0) * var(--stagger)) both;
+  }
+  .row-in .status-chip {
+    animation: chip-flash 300ms var(--ease) calc(var(--i, 0) * var(--stagger) + 150ms) both;
   }
 }
-@keyframes shimmer {
-  to {
-    background-position: -200% 0;
+@keyframes chip-flash {
+  0% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  40% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 30%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
   }
 }

@@ -14,7 +14,7 @@ export function StatusChip({ status, count }: { status: Status; count?: number }
   const s = STYLE[status]
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[14px] font-medium whitespace-nowrap ${s.cls}`}
+      className={`status-chip inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[14px] font-medium whitespace-nowrap ${s.cls}`}
     >
       <span aria-hidden="true">{s.icon}</span>
       {t(`status.${status}`)}

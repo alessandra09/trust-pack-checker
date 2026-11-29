@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { t, tf } from '../i18n/t.ts'
+import { useReveal } from '../app/useReveal.ts'
 import type { Mode } from '../app/types.ts'
 import { AUTHOR } from '../app/config.ts'
 import { Icon, type IconName } from '../components/Icon.tsx'
@@ -24,7 +26,7 @@ const STEPS: { icon: IconName; n: 1 | 2 | 3 }[] = [
 
 function QuoteCard() {
   return (
-    <figure className="evidence-card enter-2 flex flex-col gap-4">
+    <figure data-sweep className="evidence-card enter-2 flex flex-col gap-4">
       <div className="doc-meta">
         <span>{t('bento.evidence.source')}</span>
         <span className="kicker">{t('bento.evidence.example')}</span>
@@ -52,8 +54,10 @@ export function ModeScreen({
   onSample: (m: Mode) => void
   onBatch: () => void
 }) {
+  const root = useRef<HTMLDivElement>(null)
+  useReveal(root)
   return (
-    <div className="flex flex-col">
+    <div ref={root} className="flex flex-col">
       <section className="page-wrap pt-12 pb-16 md:pt-24 md:pb-24" aria-labelledby="hero-title">
         <div className="hero-grid">
           <div className="flex max-w-[640px] flex-col items-start gap-6">
@@ -93,7 +97,7 @@ export function ModeScreen({
         </div>
       </section>
 
-      <section className="border-y border-[var(--border)] bg-[var(--surface)] py-8">
+      <section className="reveal border-y border-[var(--border)] bg-[var(--surface)] py-8">
         <ul className="page-wrap proof-strip">
           {PROOF.map((p) => (
             <li key={p.icon} className="proof">
@@ -106,7 +110,7 @@ export function ModeScreen({
         </ul>
       </section>
 
-      <section className="page-wrap py-[var(--section)]" aria-labelledby="steps-title">
+      <section className="reveal page-wrap py-[var(--section)]" aria-labelledby="steps-title">
         <h2 id="steps-title" className="h2 mb-10">
           {t('steps.title')}
         </h2>
@@ -124,7 +128,7 @@ export function ModeScreen({
         </ol>
       </section>
 
-      <section className="section page-wrap" aria-labelledby="mode-title">
+      <section className="reveal section page-wrap" aria-labelledby="mode-title">
         <h2 id="mode-title" className="h2 mb-8">
           {t('mode.title')}
         </h2>
@@ -156,20 +160,20 @@ export function ModeScreen({
         </div>
       </section>
 
-      <div className="section page-wrap">
+      <div className="reveal section page-wrap">
         <EvalResults />
       </div>
-      <div className="section page-wrap">
+      <div className="reveal section page-wrap">
         <CostsBlock />
       </div>
-      <div className="section page-wrap">
+      <div className="reveal section page-wrap">
         <PilotOffer />
       </div>
-      <div className="section page-wrap">
+      <div className="reveal section page-wrap">
         <OwnerBlock />
       </div>
       {onWeb.quotes.length ? (
-        <div className="section page-wrap">
+        <div className="reveal section page-wrap">
           <OnWebBlock />
         </div>
       ) : null}
