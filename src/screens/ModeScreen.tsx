@@ -18,7 +18,15 @@ import { href, PAGE_PATH, SAMPLE_REPORT_PATH } from '../pages/paths.ts'
 // cases, measured results, pilot and consultant cards, and a closing call to action.
 const PROOF: { icon: IconName; text: () => string }[] = [
   { icon: 'lock', text: () => t('proof.local') },
-  { icon: 'file', text: () => tf('proof.rules', { n: String(art28.rules.length) }) },
+  // 12 checks come from Art. 28 itself, the rest are good practice: say so rather than "20 Art. 28".
+  {
+    icon: 'file',
+    text: () =>
+      tf('proof.rules', {
+        core: String(art28.rules.filter((r) => r.class === 'core').length),
+        practice: String(art28.rules.filter((r) => r.class !== 'core').length),
+      }),
+  },
   { icon: 'check', text: () => t('proof.verbatim') },
 ]
 const STEPS: { icon: IconName; n: 1 | 2 | 3 }[] = [

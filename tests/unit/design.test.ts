@@ -62,7 +62,11 @@ describe('design tokens', () => {
 
   it('reduced motion turns off every animation and transition', () => {
     const index = readFileSync('src/index.css', 'utf8')
-    const rule = /@media \(prefers-reduced-motion: reduce\)\s*{\s*\*\s*{([^}]*)}/.exec(index)
+    // Pseudo-elements too: the headline marker is a ::before (bug fixed 2026-11-30).
+    const rule =
+      /@media \(prefers-reduced-motion: reduce\)\s*{\s*\*,\s*\*::before,\s*\*::after\s*{([^}]*)}/.exec(
+        index,
+      )
     expect(rule?.[1]).toMatch(/transition:\s*none\s*!important/)
     expect(rule?.[1]).toMatch(/animation:\s*none\s*!important/)
   })

@@ -180,6 +180,9 @@ test('hero loop: muted, paused under reduced motion, with a caption and a pause 
   const video = page.getByTestId('hero-loop')
   await expect(video).toHaveJSProperty('muted', true)
   await expect(video).toHaveAttribute('poster', /\.webp$/)
+  // Bug fix (owner's phone, 2026-11-30): a white box when autoplay is blocked. The poster is a real
+  // image under the video, and the video only covers it once it plays.
+  await expect(page.locator('.hero-loop-frame img')).toHaveAttribute('src', /\.webp$/)
   await expect(page.getByText(/^The real app on synthetic sample documents/)).toBeVisible()
   await expect(video).toHaveJSProperty('paused', false)
   await page.getByRole('button', { name: 'Pause' }).click()
@@ -187,6 +190,8 @@ test('hero loop: muted, paused under reduced motion, with a caption and a pause 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()
   await expect(video).toHaveJSProperty('paused', true)
+  await expect(video).toHaveCSS('opacity', '0')
+  await expect(page.locator('.hero-loop-frame img')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
 })
 

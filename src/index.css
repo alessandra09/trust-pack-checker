@@ -449,7 +449,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }
@@ -465,6 +467,11 @@ body {
   }
 }
 @keyframes bar-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes hl-sweep {
   from {
     transform: scaleX(0);
   }
@@ -725,11 +732,25 @@ body {
     background: var(--surface);
     box-shadow: var(--shadow-lg);
   }
+  /* The poster is a real image under the video, and the video only shows once it plays: iOS Low
+     Power Mode, blocked autoplay and full-page screenshots showed an empty white box before. */
+  .hero-loop-frame {
+    position: relative;
+  }
+  .hero-loop-frame img,
   .hero-loop-frame video {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 1120 / 780;
+  }
+  .hero-loop-frame video {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .hero-loop-frame video.is-playing {
+    opacity: 1;
   }
   .btn-hero {
     min-height: 3rem;
@@ -856,15 +877,14 @@ body {
 
   /* Landing: sections fade up once when they first scroll into view (useReveal adds .is-visible).
      Content is hidden only when JS has armed the observer and the reader has not asked for less motion. */
+  /* Only a small slide, never a fade from invisible: iOS full-page screenshots, print and quick
+     scrolling must never see an empty band where a section has not yet "revealed" (owner's phone
+     screenshot, 2026-11-30). */
   .motion-armed .reveal {
-    opacity: 0;
     transform: translateY(8px);
-    transition:
-      opacity var(--dur-reveal) var(--ease),
-      transform var(--dur-reveal) var(--ease);
+    transition: transform var(--dur-reveal) var(--ease);
   }
   .motion-armed .reveal.is-visible {
-    opacity: 1;
     transform: none;
   }
   /* The example quote card: the marker sweeps over the quoted words on first view, not before. */
@@ -897,19 +917,28 @@ body {
    closing call to action. The marker is the same yellow stroke as quotes inside the app, so the
    landing and the product share one memorable mark. */
 @layer components {
+  /* The stroke is a pseudo-element under the word, not an animated background on <mark>: iOS Safari
+     painted the old gradient as a dark block over the line above (owner's phone, 2026-11-30). */
   .hl {
+    position: relative;
+    z-index: 0;
     color: inherit;
-    background-color: transparent;
-    background-image: linear-gradient(
-      transparent 58%,
-      var(--quote-bg) 58%,
-      var(--quote-bg) 92%,
-      transparent 92%
-    );
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
+    background: none;
+    white-space: nowrap;
     padding-inline: 0.04em;
-    animation: marker-sweep var(--dur-slow) var(--ease) 300ms both;
+  }
+  .hl::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    bottom: 0.06em;
+    height: 0.36em;
+    border-radius: 2px;
+    background-color: var(--quote-bg);
+    transform-origin: left center;
+    animation: hl-sweep var(--dur-slow) var(--ease) 300ms both;
   }
 
   .header-cta {
