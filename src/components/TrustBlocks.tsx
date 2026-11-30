@@ -63,6 +63,17 @@ export function OwnerBlock() {
               {t('owner.linkedin')}
             </a>
           ) : null}
+          {AUTHOR.contact ? (
+            <a
+              className="btn-link self-start"
+              href={AUTHOR.contact}
+              {...(AUTHOR.contact.startsWith('http')
+                ? { target: '_blank', rel: 'noreferrer noopener' }
+                : {})}
+            >
+              {t('about.feedback')}
+            </a>
+          ) : null}
         </div>
       </div>
     </section>

@@ -4,15 +4,16 @@ import { useReveal } from '../app/useReveal.ts'
 import type { Mode } from '../app/types.ts'
 import { AUTHOR } from '../app/config.ts'
 import { Icon, type IconName } from '../components/Icon.tsx'
-import { StatusChip } from '../components/StatusChip.tsx'
 import { art28, onWeb } from '../data/load.ts'
 import { EvalResults } from '../components/EvalResults.tsx'
+import { HeroLoop } from '../components/HeroLoop.tsx'
 import { PilotOffer } from '../components/PilotOffer.tsx'
 import { CostsBlock, OnWebBlock, OwnerBlock } from '../components/TrustBlocks.tsx'
-import { href, PAGE_PATH } from '../pages/paths.ts'
+import { href, PAGE_PATH, SAMPLE_REPORT_PATH } from '../pages/paths.ts'
 
-// Landing (DESIGN2 section 4): hero with the quote card, proof strip, how it works, use cases,
-// measured results, one pilot section. One primary button per screen.
+// Landing (DESIGN2 section 4, owner's conversion pass): hero with a loop of the real app and two
+// equal calls to action (sample report, free pilot), proof strip, how it works, use cases,
+// measured results, pilot and consultant cards.
 const PROOF: { icon: IconName; text: () => string }[] = [
   { icon: 'lock', text: () => t('proof.local') },
   { icon: 'file', text: () => tf('proof.rules', { n: String(art28.rules.length) }) },
@@ -23,27 +24,6 @@ const STEPS: { icon: IconName; n: 1 | 2 | 3 }[] = [
   { icon: 'lock', n: 2 },
   { icon: 'check', n: 3 },
 ]
-
-function QuoteCard() {
-  return (
-    <figure data-sweep className="evidence-card enter-2 flex flex-col gap-4">
-      <div className="doc-meta">
-        <span>{t('bento.evidence.source')}</span>
-        <span className="kicker">{t('bento.evidence.example')}</span>
-      </div>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <span className="font-medium">{t('bento.evidence.question')}</span>
-        <StatusChip status="FOUND" />
-      </div>
-      <blockquote className="quote">
-        “<mark className="quote-hl">{t('bento.evidence.quote')}</mark>”
-      </blockquote>
-      <figcaption className="text-[14px] text-[var(--muted)]">
-        {t('bento.evidence.body')}
-      </figcaption>
-    </figure>
-  )
-}
 
 export function ModeScreen({
   onMode,
@@ -65,19 +45,21 @@ export function ModeScreen({
               {t('hero.headline')}
             </h1>
             <p className="lede enter">{t('hero.subline')}</p>
-            <div className="enter-2 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <button
-                type="button"
-                className="btn-primary btn-hero"
-                onClick={() => onSample('company')}
-              >
-                {t('mode.sample')}
-              </button>
-              <a href={AUTHOR.pilotForm || href(PAGE_PATH.pilot)} className="btn-link">
+            <div className="enter-2 hero-ctas">
+              <a href={href(SAMPLE_REPORT_PATH)} className="btn-secondary btn-hero">
+                {t('pilot.sample')}
+              </a>
+              <a href={AUTHOR.pilotForm || href(PAGE_PATH.pilot)} className="btn-primary btn-hero">
                 {t('consult.cta')}
               </a>
             </div>
-            <p className="enter-2 text-[14px] text-[var(--muted)]">{t('mode.sampleNote')}</p>
+            <p className="enter-2 text-[14px] text-[var(--muted)]">
+              <button type="button" className="btn-link" onClick={() => onSample('company')}>
+                {t('mode.sample')}
+              </button>
+              {' · '}
+              {t('mode.sampleNote')}
+            </p>
             <p className="enter-2 max-w-[560px] text-[15px] text-[var(--muted)]">
               {AUTHOR.linkedin ? (
                 <a
@@ -93,7 +75,7 @@ export function ModeScreen({
               )}
             </p>
           </div>
-          <QuoteCard />
+          <HeroLoop />
         </div>
       </section>
 
@@ -117,10 +99,14 @@ export function ModeScreen({
         <ol className="steps">
           {STEPS.map((s) => (
             <li key={s.n} className="flex flex-col gap-2">
-              <span className="card-icon">
-                <Icon name={s.icon} />
-              </span>
-              <span className="step-num">{s.n}.</span>
+              <div className="step-head">
+                <span className="step-num" aria-hidden="true">
+                  {s.n}
+                </span>
+                <span className="card-icon !mb-0">
+                  <Icon name={s.icon} />
+                </span>
+              </div>
               <h3 className="text-[18px] font-semibold">{t(`steps.${s.n}.title`)}</h3>
               <p className="max-w-[34ch] text-[var(--muted)]">{t(`steps.${s.n}.body`)}</p>
             </li>

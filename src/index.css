@@ -562,11 +562,21 @@ body {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
+  /* Step number and icon on one line, the number large (owner's conversion pass). */
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
   .step-num {
     font-family: var(--font-serif);
-    font-size: 15px;
+    font-size: 44px;
+    line-height: 1;
+    min-width: 1.6ch;
     color: var(--accent);
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
   .bento {
     display: grid;
@@ -669,6 +679,57 @@ body {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
+  }
+  /* Measured results: three short stat lines, the score large. */
+  .stat-lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 720px;
+  }
+  .stat-line {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .stat-score {
+    min-width: 3.2ch;
+    font-family: var(--font-serif);
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+  /* Two calls to action of equal size: sample report and free pilot. */
+  .hero-ctas {
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+  }
+  @media (min-width: 480px) {
+    .hero-ctas {
+      width: max-content;
+      max-width: 100%;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+    }
+  }
+  /* The hero loop: a framed screen recording that keeps its size before the poster loads. */
+  .hero-loop-frame {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-loop-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1120 / 780;
   }
   .btn-hero {
     min-height: 3rem;

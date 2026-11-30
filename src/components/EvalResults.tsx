@@ -18,15 +18,20 @@ const score = (id: string) => {
 export const packsLabel = (n: number | undefined) =>
   n === 1 ? t('results.packsOne') : tf('results.packsMany', { n: String(n ?? '?') })
 
-/** The headline in one sentence: held-out ("new") packs only. */
-export function resultsSummary(): string {
-  return tf('results.summary', {
-    missing: score('missing'),
-    missingPacks: packsLabel(headline('missing')?.packs),
-    vendor: score('vendor'),
-    vendorPacks: packsLabel(headline('vendor')?.packs),
-    clean: score('vendorClean'),
-    cleanPacks: packsLabel(headline('vendorClean')?.packs),
+/** The headline as three short lines: held-out ("new") packs only, numbers from the data file. */
+export const HEADLINE = ['missing', 'vendor', 'vendorClean'] as const
+export function headlineStats(): { id: string; score: string; label: string; packs: string }[] {
+  return HEADLINE.map((id) => {
+    const n = headline(id)?.packs
+    return {
+      id,
+      score: score(id),
+      label: t(`results.stat.${id}`),
+      packs:
+        n === 1
+          ? t('results.stat.packsOne')
+          : tf('results.stat.packsMany', { n: String(n ?? '?') }),
+    }
   })
 }
 
@@ -42,8 +47,17 @@ export function EvalResults() {
           {t('results.note')} {summary.measured}.
         </p>
       </div>
-      <p className="max-w-[720px] text-[20px] leading-snug font-medium">{resultsSummary()}</p>
-      <p className="max-w-[720px] text-[15px] text-[var(--muted)]">{t('results.vendorContext')}</p>
+      <ul className="stat-lines">
+        {headlineStats().map((s) => (
+          <li key={s.id} className="stat-line">
+            <span className="stat-score">{s.score}</span>
+            <span>
+              {s.label} <span className="text-[var(--muted)]">· {s.packs}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="max-w-[720px] text-[15px] text-[var(--muted)]">{t('results.smallSample')}</p>
       <details>
         <summary className="btn-link cursor-pointer">{t('results.details')}</summary>
         <div className="mt-4 flex flex-col gap-6">

@@ -1,17 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { resultsSummary } from '../../src/components/EvalResults.tsx'
+import { headlineStats } from '../../src/components/EvalResults.tsx'
 import summary from '../../src/data/eval-summary.json'
+import en from '../../src/i18n/en.json'
 
-describe('results summary sentence', () => {
-  it('uses the same held-out numbers as the detail tables', () => {
-    const text = resultsSummary()
-    for (const id of ['missing', 'vendor', 'vendorClean']) {
-      const m = summary.noAi.find((x) => x.id === id && x.group === 'new')
+describe('results headline lines', () => {
+  it('uses the same held-out numbers and pack counts as the data file', () => {
+    const lines = headlineStats()
+    expect(lines.map((l) => l.id)).toEqual(['missing', 'vendor', 'vendorClean'])
+    for (const line of lines) {
+      const m = summary.noAi.find((x) => x.id === line.id && x.group === 'new')
       expect(m).toBeDefined()
-      expect(text).toContain(`${m?.value}/${m?.total}`)
-      expect(m?.packs).toBeGreaterThan(0)
+      expect(line.score).toBe(`${m?.value}/${m?.total}`)
+      expect(line.packs).toMatch(new RegExp(`^${m?.packs} packs?$`))
     }
-    expect(text).not.toContain('?')
-    expect(text).toContain('small sample')
+  })
+
+  it('keeps one small-sample note next to the numbers', () => {
+    expect(en['results.smallSample']).toContain('Small sample')
   })
 })

@@ -19,7 +19,7 @@ test('landing: no animation runs longer than 400 ms, sections reveal on scroll',
   page,
 }) => {
   await page.goto('/')
-  await expect(page.locator('[data-sweep]')).toHaveClass(/is-visible/)
+  await expect(page.locator('h1')).toBeVisible()
   expect(await longest(page)).toEqual([])
   const last = page.locator('.reveal').last()
   await expect(last).not.toHaveClass(/is-visible/)
