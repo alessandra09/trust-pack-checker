@@ -1,6 +1,16 @@
 # Changelog
 
-## Conversion pass (2026-11-30, not deployed yet)
+## Fixes for typical AI mistakes (2026-11-30)
+
+- Copy buttons said "Copied" even when the browser refused the copy (plain http, denied permission). They now say so and ask to copy by hand. Shared helper `src/app/clipboard.ts` + `useCopy`, with unit tests.
+- Exports (XLSX, Word, batch XLSX) failed silently when the file could not be made; they now show a notice.
+- Batch check: a crashed worker no longer leaves the run waiting forever.
+- "How it was tested" said "Seven synthetic packs" while it lists 12; the count now comes from `eval-summary.json`.
+- One quotation mark style in UI copy; the tab list label moved to `en.json`.
+- Copy test now also fails on typical AI-writing tells (em dashes, hype words such as "seamless", "leverage", "unlock", "100%"), on stale number words in the test intro, and on curly quotes.
+- This changelog marked four deployed releases as "not deployed yet".
+
+## Conversion pass (2026-11-30, deployed 2026-11-30)
 
 - Hero: a 7.6 s muted loop of the real app on the synthetic sample (add a DPA, the 20 Art. 28 checks, one opened to its passage), recorded with `npm run hero-video` (Playwright + ffmpeg). WebM 0.32 MB and MP4 0.35 MB, WebP poster, visible caption as text alternative, Pause button. It does not play under reduced motion and loads nothing until it plays. The quote card moved out of the hero (the OG image still uses it).
 - Two equal-size top buttons: "See a sample report" and "Request a free pilot review"; "Try with sample data" is now a link below them.
@@ -9,7 +19,7 @@
 - Step numbers are large and sit on one line with their icons. Section copy is about a third shorter; every disclaimer stays.
 - Lighthouse mobile on the landing page: 100 / 100 / 96 / 100, layout shift 0 (was 97 / 100 / 96 / 100).
 
-## Purposeful motion (2026-11-29, not deployed yet)
+## Purposeful motion (2026-11-29, deployed 2026-11-29)
 
 - Landing and results only; Privacy, Terms, About and the guides stay plain. Following NN/g's guidance that motion should give feedback or show state, and stay between 100 and 400 ms.
 - The example quote card: the marker sweeps over the quoted words in 400 ms the first time the card is on screen.
@@ -19,7 +29,7 @@
 - `prefers-reduced-motion` turns all of it off and shows every section at once. No gradients, parallax, 3D or autoplay.
 - New tests: no CSS animation or transition is longer than 400 ms and nothing loops (unit), and the browser runs no animation longer than 400 ms on the landing page or results, none at all under reduced motion (e2e). Lighthouse mobile on the landing page: 96 / 100 / 96 / 100, layout shift 0.
 
-## v1.6, Sprint 3 (2026-11-28, not deployed yet)
+## v1.6, Sprint 3 (2026-11-28, deployed 2026-11-29)
 
 - Privacy, Terms and About approved by the owner (2026-11-29): the "Draft" banner is removed from Privacy and Terms. Privacy now links to the About page for contact details and names the provider (sole proprietor, Ukraine), the legal basis for email, Google as the email provider, where data is processed, and retention (emails up to 12 months, pilot files deleted within 7 days after the report). Terms: "to the extent permitted by law" added to the liability sentence. The footer "Rules not yet reviewed by a lawyer." stays.
 
@@ -32,7 +42,7 @@
 - Task 4.6: spellcheck (cspell 10.6.0, dev only, owner-approved) over `en.json`, the data files, the static pages and the sample report; it runs in `npm run verify`, so a typo fails CI and blocks the deploy. First run found no typos.
 - Task 7: tool version 1.6 (shown in reports), README, METHOD and QA report updated. The pilot kit is unchanged until these features are live.
 
-## Design pass, DESIGN2 (2026-11-27, not deployed yet)
+## Design pass, DESIGN2 (2026-11-27, deployed 2026-11-28)
 
 - Light "paper" theme by default (warm off-white, ink-blue accent); the dark theme follows the system setting and the toggle. All colours, spacing, radius, shadow, type and motion come from `src/styles/tokens.css`.
 - Self-hosted Source Serif 4 (headlines) and Inter (UI), SIL Open Font License. About 100 KB of fonts load on the English pages; JetBrains Mono and the Fontsource packages were removed.

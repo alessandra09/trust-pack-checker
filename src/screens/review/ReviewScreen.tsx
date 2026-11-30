@@ -129,7 +129,7 @@ export function ReviewScreen({
         </p>
       ) : null}
       <div className="flex flex-wrap items-center gap-3 border-b border-[var(--border)] px-6 py-3">
-        <div role="tablist" aria-label="Views" className="tabs">
+        <div role="tablist" aria-label={t('review.tabs.label')} className="tabs">
           {TABS[client ? 'client' : 'company'].map((tab) => (
             <button
               key={tab}

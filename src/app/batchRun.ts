@@ -49,6 +49,11 @@ export function runBatch(
         pending.delete(stop)
         resolve(e.data.result ?? null)
       }
+      // A crashed worker (out of memory, failed load) must not leave the run waiting forever.
+      w.onerror = () => {
+        pending.delete(stop)
+        resolve(null)
+      }
       w.postMessage({ id: 0, doc })
     })
 

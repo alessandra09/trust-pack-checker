@@ -29,14 +29,22 @@ export function ExportMenu({
         <summary className="btn-primary">{t('review.export')}</summary>
         <div className="menu-panel">
           {company ? (
-            <button type="button" onClick={() => void exportQuestionnaire(state)}>
+            <button
+              type="button"
+              onClick={() =>
+                void exportQuestionnaire(state).catch(() => onNotice(t('export.failed')))
+              }
+            >
               {t('review.export.xlsx')}
             </button>
           ) : null}
           <button type="button" onClick={() => exportReport(state)}>
             {t('review.export.report')}
           </button>
-          <button type="button" onClick={() => void exportDocx(state)}>
+          <button
+            type="button"
+            onClick={() => void exportDocx(state).catch(() => onNotice(t('export.failed')))}
+          >
             {t('review.export.docx')}
           </button>
           <button type="button" onClick={() => exportAudit(state)}>

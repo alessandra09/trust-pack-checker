@@ -1,5 +1,5 @@
 import summary from '../data/eval-summary.json'
-import { t, type MessageKey } from '../i18n/t.ts'
+import { t, tf, type MessageKey } from '../i18n/t.ts'
 
 // Every miss the eval measured, by name, with the reason. The eval fails if this list drifts.
 export function HowTested() {
@@ -10,7 +10,9 @@ export function HowTested() {
         <h2 id="tested-title" className="text-[22px] font-semibold tracking-tight">
           {t('tested.title')}
         </h2>
-        <p className="max-w-3xl text-[14px] text-[var(--muted)]">{t('tested.intro')}</p>
+        <p className="max-w-3xl text-[14px] text-[var(--muted)]">
+          {tf('tested.intro', { n: String(summary.packs.length) })}
+        </p>
       </div>
       <div className="mt-4 grid gap-6 lg:grid-cols-[2fr_3fr]">
         <div>
