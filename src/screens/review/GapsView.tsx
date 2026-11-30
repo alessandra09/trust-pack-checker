@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { copyLabel, useCopy } from '../../app/useCopy.ts'
 import { art28 } from '../../data/load.ts'
 import { t } from '../../i18n/t.ts'
 import type { Analysis } from '../../app/types.ts'
 
 export function GapsView({ analysis }: { analysis: Analysis }) {
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopy()
   const questions = analysis.questions.filter(
     (q) => analysis.answers[q.qid]?.status === 'NOT_FOUND',
   )
@@ -52,15 +52,8 @@ export function GapsView({ analysis }: { analysis: Analysis }) {
         )}
       </section>
       <div>
-        <button
-          type="button"
-          className="btn-secondary"
-          onClick={() => {
-            void navigator.clipboard.writeText(text)
-            setCopied(true)
-          }}
-        >
-          {copied ? t('action.copied') : t('action.copy')}
+        <button type="button" className="btn-secondary" onClick={() => copy(text)}>
+          {copyLabel(copied, t('action.copy'), t('action.copied'))}
         </button>
       </div>
     </div>

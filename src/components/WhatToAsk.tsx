@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { copyLabel, useCopy } from '../app/useCopy.ts'
 import { askPlainText, type AskLabels } from '../core/asks/asks.ts'
 import { askFor } from '../data/load.ts'
 import { t } from '../i18n/t.ts'
@@ -15,7 +15,7 @@ export const askLabels = (): AskLabels => ({
 // Collapsed "What to ask for" panel (SPRINT3 task 1). The caller decides when to show it (never FOUND).
 // A native <details> keeps it keyboard accessible with no extra code.
 export function WhatToAsk({ ruleId, heading }: { ruleId: string; heading: string }) {
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopy()
   const a = askFor(ruleId)
   if (!a) return null
   const fallback = a.fallback.replace(/^Business choice:\s*/, '')
@@ -38,15 +38,12 @@ export function WhatToAsk({ ruleId, heading }: { ruleId: string; heading: string
           <button
             type="button"
             className="btn-secondary"
-            onClick={() => {
-              void navigator.clipboard.writeText(askPlainText(heading, a, askLabels()))
-              setCopied(true)
-            }}
+            onClick={() => copy(askPlainText(heading, a, askLabels()))}
           >
             {t('asks.copy')}
           </button>
           <span role="status" className="text-[14px] text-[var(--muted)]">
-            {copied ? t('asks.copied') : ''}
+            {copyLabel(copied, '', t('asks.copied'))}
           </span>
         </div>
       </div>

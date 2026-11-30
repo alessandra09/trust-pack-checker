@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { copyLabel, useCopy } from '../../app/useCopy.ts'
 import { buildDisclosure } from '../../core/aiact/disclosure.ts'
 import {
   screeningFlags,
@@ -50,7 +50,7 @@ function Choice<K extends keyof AiAnswers>({
 }
 
 export function AiActView({ answers, onChange }: Props) {
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopy()
   const flags = screeningFlags(answers, aiQuestions.flags, dates.dates)
   const text = buildDisclosure(answers)
   const yn = ['yes', 'no']
@@ -163,15 +163,8 @@ export function AiActView({ answers, onChange }: Props) {
               >
                 {text}
               </p>
-              <button
-                type="button"
-                className="btn-secondary mt-2"
-                onClick={() => {
-                  void navigator.clipboard.writeText(text)
-                  setCopied(true)
-                }}
-              >
-                {copied ? t('action.copied') : t('action.copy')}
+              <button type="button" className="btn-secondary mt-2" onClick={() => copy(text)}>
+                {copyLabel(copied, t('action.copy'), t('action.copied'))}
               </button>
             </>
           ) : (

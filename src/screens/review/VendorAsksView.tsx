@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { copyLabel, useCopy } from '../../app/useCopy.ts'
 import { art28, consistency } from '../../data/load.ts'
 import { t } from '../../i18n/t.ts'
 import type { Analysis } from '../../app/types.ts'
@@ -55,7 +55,7 @@ function AskList({ title, asks }: { title: string; asks: Ask[] }) {
 }
 
 export function VendorAsksView({ analysis }: { analysis: Analysis }) {
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopy()
   const { answers, contract } = vendorAsks(analysis)
   const text = [...answers, ...contract].map((a, i) => `${i + 1}. ${a.text}`).join('\n')
   return (
@@ -68,12 +68,9 @@ export function VendorAsksView({ analysis }: { analysis: Analysis }) {
           type="button"
           className="btn-secondary"
           disabled={text === ''}
-          onClick={() => {
-            void navigator.clipboard.writeText(text)
-            setCopied(true)
-          }}
+          onClick={() => copy(text)}
         >
-          {copied ? t('action.copied') : t('action.copy')}
+          {copyLabel(copied, t('action.copy'), t('action.copied'))}
         </button>
       </div>
     </div>
