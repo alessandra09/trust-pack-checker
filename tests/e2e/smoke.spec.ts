@@ -164,9 +164,7 @@ test('landing offers a free pilot review and lists every measured miss', async (
 test('hero offers a sample report and a free pilot as equal buttons', async ({ page }) => {
   await page.goto('/')
   const report = page.locator('.hero-ctas').getByRole('link', { name: 'See a sample report' })
-  const pilot = page
-    .locator('.hero-ctas')
-    .getByRole('link', { name: 'Request a free pilot review' })
+  const pilot = page.locator('.hero-ctas').getByRole('link', { name: 'Get my free review' })
   await expect(report).toHaveAttribute('href', /sample-report\/$/)
   await expect(pilot).toHaveAttribute('href', /pilot\/$/)
   const [a, b] = await Promise.all([report.boundingBox(), pilot.boundingBox()])
@@ -193,14 +191,15 @@ test('hero loop: muted, paused under reduced motion, with a caption and a pause 
 })
 
 // DESIGN2 section 6, as changed by the owner's conversion pass: the hero has one primary button, and
-// no screen shows more than the two pilot cards' primary buttons side by side.
+// no screen shows more than the two pilot cards' primary buttons side by side. The sticky header
+// button is left out here: it only shows once the hero buttons are off screen (tested below).
 for (const width of [390, 1280]) {
   test(`landing shows few primary buttons per screen at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 900 })
     await page.goto('/')
     const counts = await page.evaluate(() => {
       const h = window.innerHeight
-      const primaries = [...document.querySelectorAll('.btn-primary')].map((el) => {
+      const primaries = [...document.querySelectorAll('main .btn-primary')].map((el) => {
         const r = el.getBoundingClientRect()
         return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY }
       })
@@ -253,4 +252,29 @@ test('the results screen shows the measured analysis time as a fact', async ({ p
       /^Analysed in \d+\.\d seconds on this device\. A human review is still needed\.$/,
     ),
   ).toBeVisible()
+})
+
+// Redesign 2026-11-30: AI Act timeline from dates.json, header button once the hero buttons
+// scroll away, closing call to action.
+test('landing shows the AI Act timeline, a sticky header button and a closing call to action', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const timeline = page.locator('.timeline')
+  await expect(timeline.locator('li')).toHaveCount(4)
+  await expect(timeline.locator('time').first()).toHaveAttribute('datetime', '2025-02-02')
+  const headerCta = page.locator('header .header-cta')
+  await expect(headerCta).toBeHidden()
+  await page.locator('#final-cta-title').scrollIntoViewIfNeeded()
+  await expect(headerCta).toBeVisible()
+  await expect(headerCta).toHaveAttribute('href', /pilot\/$/)
+  const final = page.locator('.final-ctas')
+  await expect(final.getByRole('link', { name: 'Get my free review' })).toHaveAttribute(
+    'href',
+    /pilot\/$/,
+  )
+  await expect(final.getByRole('link', { name: 'See a sample report' })).toHaveAttribute(
+    'href',
+    /sample-report\/$/,
+  )
 })

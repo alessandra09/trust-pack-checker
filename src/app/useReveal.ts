@@ -46,3 +46,23 @@ export const STAGGER_CAP = 6
 export function staggerStyle(i: number): CSSProperties {
   return { '--i': Math.min(i, STAGGER_CAP) } as CSSProperties
 }
+
+/**
+ * Sticky call to action (redesign 2026-11-30): while the hero buttons are off screen, the root
+ * element gets `data-cta="on"` and the header shows its "Free review" button. Removed on unmount.
+ */
+export function useHeaderCta(target: RefObject<HTMLElement | null>): void {
+  useEffect(() => {
+    const el = target.current
+    const html = document.documentElement
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => {
+      if (e) html.dataset.cta = e.isIntersecting || e.boundingClientRect.top > 0 ? 'off' : 'on'
+    })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      delete html.dataset.cta
+    }
+  }, [target])
+}
