@@ -23,6 +23,12 @@ test('landing: no animation runs longer than 400 ms, sections reveal on scroll',
   expect(await longest(page)).toEqual([])
   const last = page.locator('.reveal').last()
   await expect(last).not.toHaveClass(/is-visible/)
+  // Bug fix (owner's phone, 2026-11-30): sections below the fold were opacity 0 until scrolled to,
+  // so an iOS full-page screenshot showed a huge empty gap. They must be visible before revealing.
+  const faded = await page
+    .locator('.reveal')
+    .evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length)
+  expect(faded).toBe(0)
   await last.scrollIntoViewIfNeeded()
   await expect(last).toHaveClass(/is-visible/)
   expect(await longest(page)).toEqual([])
