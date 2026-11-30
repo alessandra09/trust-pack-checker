@@ -1,5 +1,14 @@
 # Changelog
 
+## Conversion pass (2026-11-30, not deployed yet)
+
+- Hero: a 7.6 s muted loop of the real app on the synthetic sample (add a DPA, the 20 Art. 28 checks, one opened to its passage), recorded with `npm run hero-video` (Playwright + ffmpeg). WebM 0.32 MB and MP4 0.35 MB, WebP poster, visible caption as text alternative, Pause button. It does not play under reduced motion and loads nothing until it plays. The quote card moved out of the hero (the OG image still uses it).
+- Two equal-size top buttons: "See a sample report" and "Request a free pilot review"; "Try with sample data" is now a link below them.
+- Measured results: three short stat lines from `eval-summary.json` with one small-sample note, instead of one long sentence.
+- Free pilot: two cards (companies, DPO consultants), one primary button each; shared terms below. "Tell me what's missing" moved to "Who is behind this".
+- Step numbers are large and sit on one line with their icons. Section copy is about a third shorter; every disclaimer stays.
+- Lighthouse mobile on the landing page: 100 / 100 / 96 / 100, layout shift 0 (was 97 / 100 / 96 / 100).
+
 ## Purposeful motion (2026-11-29, not deployed yet)
 
 - Landing and results only; Privacy, Terms, About and the guides stay plain. Following NN/g's guidance that motion should give feedback or show state, and stay between 100 and 400 ms.

@@ -23,7 +23,8 @@
     "sample-report": "tsx scripts/make-sample-report.ts",
     "og": "npm run build && tsx --tsconfig tsconfig.prerender.json scripts/og.tsx",
     "check-links": "tsx scripts/check-links.ts",
-    "spellcheck": "cspell --no-progress --no-summary"
+    "spellcheck": "cspell --no-progress --no-summary",
+    "hero-video": "tsx --tsconfig tsconfig.prerender.json scripts/record-hero.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",

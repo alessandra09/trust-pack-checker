@@ -140,27 +140,62 @@ test('landing offers a free pilot review and lists every measured miss', async (
   await expect(
     page.getByText('Completeness check and draft, not legal advice.', { exact: false }),
   ).toBeVisible()
-  await expect(page.getByText(/^On packs the checks had not seen/).first()).toBeVisible()
+  await expect(page.getByText(/^Small sample: packs the checks had not seen/)).toBeVisible()
+  await expect(page.locator('.stat-line')).toHaveCount(3)
   await expect(page.getByText('pack-h H06')).toBeHidden()
   await page.getByText('See all packs, misses and version history').click()
   await expect(
     page.getByRole('heading', { name: 'Where it works and where it misses' }),
   ).toBeVisible()
   await expect(page.getByText('pack-h H06')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'See a sample report' })).toHaveAttribute(
-    'href',
-    /sample-report\/$/,
-  )
   await expect(
-    page.getByRole('heading', {
-      name: 'Work with clients on their data protection? Try it on a real DPA.',
-    }),
+    page.locator('#pilot').getByRole('link', { name: 'See a sample report' }),
+  ).toHaveAttribute('href', /sample-report\/$/)
+  await expect(
+    page.getByRole('heading', { name: 'Advise clients on data protection?' }),
   ).toBeVisible()
+  // Two cards, companies and consultants, one primary button each.
+  await expect(page.locator('#pilot .tile')).toHaveCount(2)
+  for (const card of await page.locator('#pilot .tile').all())
+    await expect(card.locator('.btn-primary')).toHaveCount(1)
 })
 
-// DESIGN2 section 6: one primary button per viewport on the landing page, at phone and desktop sizes.
+// Owner's conversion pass: two equal top buttons (sample report, free pilot), sample data third.
+test('hero offers a sample report and a free pilot as equal buttons', async ({ page }) => {
+  await page.goto('/')
+  const report = page.locator('.hero-ctas').getByRole('link', { name: 'See a sample report' })
+  const pilot = page
+    .locator('.hero-ctas')
+    .getByRole('link', { name: 'Request a free pilot review' })
+  await expect(report).toHaveAttribute('href', /sample-report\/$/)
+  await expect(pilot).toHaveAttribute('href', /pilot\/$/)
+  const [a, b] = await Promise.all([report.boundingBox(), pilot.boundingBox()])
+  expect(Math.round(a?.height ?? 0)).toBe(Math.round(b?.height ?? 1))
+  expect(Math.round(a?.width ?? 0)).toBe(Math.round(b?.width ?? 1))
+  await expect(page.getByRole('button', { name: 'Try with sample data' })).toHaveClass(/btn-link/)
+})
+
+test('hero loop: muted, paused under reduced motion, with a caption and a pause button', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const video = page.getByTestId('hero-loop')
+  await expect(video).toHaveJSProperty('muted', true)
+  await expect(video).toHaveAttribute('poster', /\.webp$/)
+  await expect(page.getByText(/^The real app on synthetic sample documents/)).toBeVisible()
+  await expect(video).toHaveJSProperty('paused', false)
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await expect(video).toHaveJSProperty('paused', true)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  await expect(video).toHaveJSProperty('paused', true)
+  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+})
+
+// DESIGN2 section 6, as changed by the owner's conversion pass: the hero has one primary button, and
+// no screen shows more than the two pilot cards' primary buttons side by side.
 for (const width of [390, 1280]) {
-  test(`landing shows at most one primary button per screen at ${width}px`, async ({ page }) => {
+  test(`landing shows few primary buttons per screen at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 900 })
     await page.goto('/')
     const counts = await page.evaluate(() => {
@@ -175,7 +210,7 @@ for (const width of [390, 1280]) {
       return out
     })
     expect(counts[0]).toBe(1)
-    expect(Math.max(...counts)).toBeLessThanOrEqual(1)
+    expect(Math.max(...counts)).toBeLessThanOrEqual(2)
   })
 }
 
