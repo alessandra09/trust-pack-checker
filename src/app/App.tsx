@@ -19,7 +19,7 @@ import { RunProgress } from '../components/RunProgress.tsx'
 import { ConsentDialog } from '../components/ConsentDialog.tsx'
 import { Icon } from '../components/Icon.tsx'
 import { SiteFooterLinks } from '../pages/Layout.tsx'
-import { href, SAMPLE_REPORT_PATH } from '../pages/paths.ts'
+import { href, PAGE_PATH, SAMPLE_REPORT_PATH } from '../pages/paths.ts'
 import { DOC_SLOTS, type AppState, type Mode } from './types.ts'
 
 // Client mode makes no model calls: every check is code (SPEC 9.3).
@@ -115,7 +115,7 @@ export function App() {
           </span>
           {t('app.name')}
         </span>
-        <div className="ml-auto flex items-center gap-4">
+        <div className="ml-auto flex items-center gap-2 sm:gap-4">
           {state.step === 'mode' ? (
             <nav
               aria-label={t('nav.site')}
@@ -139,6 +139,11 @@ export function App() {
                 </a>
               ) : null}
             </nav>
+          ) : null}
+          {state.step === 'mode' && AUTHOR.email ? (
+            <a href={AUTHOR.pilotForm || href(PAGE_PATH.pilot)} className="btn-primary header-cta">
+              {t('header.cta')}
+            </a>
           ) : null}
           {state.step !== 'mode' ? (
             <button type="button" className="btn-link" onClick={() => dispatch({ type: 'reset' })}>

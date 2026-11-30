@@ -1,19 +1,21 @@
 import { useRef } from 'react'
 import { t, tf } from '../i18n/t.ts'
-import { useReveal } from '../app/useReveal.ts'
+import { useHeaderCta, useReveal } from '../app/useReveal.ts'
 import type { Mode } from '../app/types.ts'
 import { AUTHOR } from '../app/config.ts'
 import { Icon, type IconName } from '../components/Icon.tsx'
 import { art28, onWeb } from '../data/load.ts'
 import { EvalResults } from '../components/EvalResults.tsx'
 import { HeroLoop } from '../components/HeroLoop.tsx'
+import { FinalCta } from '../components/FinalCta.tsx'
 import { PilotOffer } from '../components/PilotOffer.tsx'
+import { WhyNow } from '../components/WhyNow.tsx'
 import { CostsBlock, OnWebBlock, OwnerBlock } from '../components/TrustBlocks.tsx'
 import { href, PAGE_PATH, SAMPLE_REPORT_PATH } from '../pages/paths.ts'
 
-// Landing (DESIGN2 section 4, owner's conversion pass): hero with a loop of the real app and two
-// equal calls to action (sample report, free pilot), proof strip, how it works, use cases,
-// measured results, pilot and consultant cards.
+// Landing (DESIGN2 section 4, owner's conversion pass, redesign 2026-11-30): hero with a loop of the
+// real app and two equal calls to action, proof strip, how it works, why now (AI Act dates), use
+// cases, measured results, pilot and consultant cards, and a closing call to action.
 const PROOF: { icon: IconName; text: () => string }[] = [
   { icon: 'lock', text: () => t('proof.local') },
   { icon: 'file', text: () => tf('proof.rules', { n: String(art28.rules.length) }) },
@@ -35,17 +37,19 @@ export function ModeScreen({
   onBatch: () => void
 }) {
   const root = useRef<HTMLDivElement>(null)
+  const ctas = useRef<HTMLDivElement>(null)
   useReveal(root)
+  useHeaderCta(ctas)
   return (
     <div ref={root} className="flex flex-col">
       <section className="page-wrap pt-12 pb-16 md:pt-24 md:pb-24" aria-labelledby="hero-title">
         <div className="hero-grid">
           <div className="flex max-w-[640px] flex-col items-start gap-6">
             <h1 id="hero-title" className="display enter">
-              {t('hero.headline')}
+              {t('hero.headlineLead')} <mark className="hl">{t('hero.headlineMark')}</mark>
             </h1>
             <p className="lede enter">{t('hero.subline')}</p>
-            <div className="enter-2 hero-ctas">
+            <div ref={ctas} className="enter-2 hero-ctas">
               <a href={href(SAMPLE_REPORT_PATH)} className="btn-secondary btn-hero">
                 {t('pilot.sample')}
               </a>
@@ -114,6 +118,10 @@ export function ModeScreen({
         </ol>
       </section>
 
+      <div className="reveal section page-wrap">
+        <WhyNow />
+      </div>
+
       <section className="reveal section page-wrap" aria-labelledby="mode-title">
         <h2 id="mode-title" className="h2 mb-8">
           {t('mode.title')}
@@ -163,6 +171,7 @@ export function ModeScreen({
           <OnWebBlock />
         </div>
       ) : null}
+      <FinalCta />
     </div>
   )
 }

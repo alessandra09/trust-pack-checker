@@ -892,3 +892,181 @@ body {
     box-shadow: 0 0 0 0 transparent;
   }
 }
+
+/* Redesign 2026-11-30: signature marker in the headline, sticky header button, "Why now" timeline,
+   closing call to action. The marker is the same yellow stroke as quotes inside the app, so the
+   landing and the product share one memorable mark. */
+@layer components {
+  .hl {
+    color: inherit;
+    background-color: transparent;
+    background-image: linear-gradient(
+      transparent 58%,
+      var(--quote-bg) 58%,
+      var(--quote-bg) 92%,
+      transparent 92%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding-inline: 0.04em;
+    animation: marker-sweep var(--dur-slow) var(--ease) 300ms both;
+  }
+
+  .header-cta {
+    min-height: 2.5rem;
+    padding: 0.375rem 0.875rem;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur) var(--ease),
+      visibility 0s linear var(--dur);
+  }
+  @media (max-width: 419px) {
+    .app-header {
+      padding-inline: var(--space-4);
+    }
+    .header-cta {
+      padding-inline: 0.625rem;
+      font-size: 13px;
+    }
+  }
+  :root[data-cta='on'] .header-cta {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .timeline {
+    display: grid;
+    gap: var(--space-6);
+    position: relative;
+    padding-left: var(--space-6);
+    border-left: 2px solid var(--border-strong);
+  }
+  .timeline-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .timeline-dot {
+    position: absolute;
+    left: calc(-1 * var(--space-6) - 7px);
+    top: 0.3rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--surface);
+    border: 2px solid var(--border-strong);
+  }
+  .timeline-item.is-past .timeline-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .timeline-item.is-next .timeline-dot {
+    background: var(--quote-bg);
+    border-color: var(--partial-fg);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--quote-bg) 55%, transparent);
+  }
+  .timeline-date {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .timeline-label {
+    font-weight: 500;
+    max-width: 32ch;
+  }
+  .timeline-state {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .timeline-item.is-next .timeline-state {
+    color: var(--partial-fg);
+    font-weight: 600;
+  }
+  @media (min-width: 900px) {
+    .timeline {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-left: 0;
+      padding-top: var(--space-6);
+      border-left: 0;
+      border-top: 2px solid var(--border-strong);
+    }
+    .timeline-dot {
+      left: 0;
+      top: calc(-1 * var(--space-6) - 7px);
+    }
+  }
+
+  .final-cta {
+    --cta-bg: var(--accent);
+    --cta-fg: var(--accent-fg);
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    padding-block: var(--section);
+  }
+  :root.dark .final-cta {
+    --cta-bg: var(--accent-soft);
+    --cta-fg: var(--text);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) .final-cta {
+      --cta-bg: var(--accent-soft);
+      --cta-fg: var(--text);
+    }
+  }
+  .final-cta-title {
+    max-width: 18ch;
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+  }
+  .final-cta-body {
+    max-width: var(--measure);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    opacity: 0.88;
+  }
+  .final-ctas {
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+  }
+  @media (min-width: 480px) {
+    .final-ctas {
+      width: max-content;
+      max-width: 100%;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+    }
+  }
+  .final-cta-primary,
+  .final-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .final-cta-primary {
+    background: var(--cta-fg);
+    color: var(--cta-bg);
+  }
+  .final-cta-primary:hover {
+    background: color-mix(in srgb, var(--cta-fg) 88%, var(--cta-bg));
+  }
+  .final-cta-secondary {
+    border: 1px solid color-mix(in srgb, var(--cta-fg) 55%, transparent);
+    color: var(--cta-fg);
+  }
+  .final-cta-secondary:hover {
+    background: color-mix(in srgb, var(--cta-fg) 12%, transparent);
+  }
+  .final-cta a:focus-visible {
+    outline: 2px solid var(--cta-fg);
+    outline-offset: 3px;
+  }
+}
