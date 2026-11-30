@@ -1,0 +1,96 @@
+/* Hero evidence card and small fixes from the site audit (2026-11-30). Kept out of index.css, which
+   is already long. Mobile: the card sits above the screen recording, fully readable. Desktop: it
+   overlaps the recording's top left edge like a note pinned to the screen. */
+@layer components {
+  .hero-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+  .hero-evidence {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border: 1px solid var(--paper-rule);
+    border-left: 4px solid var(--accent);
+    box-shadow: var(--shadow-lg);
+    overflow-wrap: anywhere;
+  }
+  .hero-evidence-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-evidence-q {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .hero-evidence-quote {
+    margin: 0;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .hero-evidence-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+  }
+  .hero-evidence-src {
+    font-size: 13px;
+    font-style: normal;
+    color: var(--muted);
+  }
+  .hero-evidence-check {
+    font-size: 13px;
+    color: var(--found-fg);
+    border-top: 1px dashed var(--paper-rule);
+    padding-top: var(--space-2);
+  }
+  /* The "Found in text" chip lights up once the marker has crossed the quote. */
+  .hero-evidence .status-chip {
+    animation: chip-flash 300ms var(--ease) 900ms both;
+  }
+  .motion-armed .hero-evidence:not(.is-visible) .status-chip {
+    animation-play-state: paused;
+  }
+  @media (min-width: 1024px) {
+    .hero-visual {
+      gap: 0;
+    }
+    .hero-evidence {
+      z-index: 1;
+      width: min(400px, 88%);
+      margin-left: -2rem;
+      margin-bottom: -2.5rem;
+    }
+  }
+
+  /* Small buttons that sit alone on a line get a 24px or larger tap area (WCAG 2.5.8). */
+  button.btn-link {
+    min-height: 24px;
+  }
+}
+
+/* Dark mode: the headline marker was a muddy olive (#5a4812) on the phone screenshot. A brighter
+   gold keeps the white headline readable (large text, 3:1) and reads as a highlighter. */
+:root.dark .hl::before {
+  background-color: #94720f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .hl::before {
+    background-color: #94720f;
+  }
+}

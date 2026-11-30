@@ -537,5 +537,6 @@
   "whyNow.note": "Dates from the AI Act as amended by Regulation (EU) 2026/1744, checked {date}. Which dates apply to you depends on your role. Not legal advice.",
   "final.title": "Send one document. Get every finding with its quote.",
   "final.body": "Free pilot review of one DPA, questionnaire or vendor pack. I reply within 3 working days.",
-  "whyNow.nextOne": "Next: tomorrow"
+  "whyNow.nextOne": "Next: tomorrow",
+  "heroEvidence.check": "Matched word for word in the sample DPA by code, not by AI."
 }

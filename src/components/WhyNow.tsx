@@ -1,4 +1,4 @@
-import { daysUntil, timelineStates } from '../core/aiact/timeline.ts'
+import { daysUntil, localDate, timelineStates } from '../core/aiact/timeline.ts'
 import { dates } from '../data/load.ts'
 import { t, tf } from '../i18n/t.ts'
 
@@ -25,7 +25,7 @@ const nextLabel = (n: number) =>
   n === 1 ? t('whyNow.nextOne') : tf('whyNow.next', { n: String(n) })
 
 export function WhyNow() {
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localDate(new Date())
   const picked = dates.dates.filter((d) => SHOWN.includes(d.id))
   const items = timelineStates(picked, today)
   const checked = picked

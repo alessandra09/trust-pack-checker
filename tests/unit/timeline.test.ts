@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { daysUntil, timelineStates } from '../../src/core/aiact/timeline.ts'
+import { daysUntil, localDate, timelineStates } from '../../src/core/aiact/timeline.ts'
 
 const items = [
   { id: 'C', date: '2027-12-02' },
@@ -31,5 +31,14 @@ describe('daysUntil', () => {
   it('counts whole days', () => {
     expect(daysUntil('2026-12-02', '2026-11-30')).toBe(2)
     expect(daysUntil('2026-11-28', '2026-11-30')).toBe(-2)
+  })
+})
+
+// Bug (site audit 2026-11-30): the landing used the UTC date, so a reader in Kyiv just after
+// midnight on 2 Dec 2026 saw "Next: tomorrow" for a date that already applied.
+describe('localDate', () => {
+  it("uses the reader's own calendar day, not the UTC day", () => {
+    expect(localDate(new Date(2026, 11, 2, 0, 30))).toBe('2026-12-02')
+    expect(localDate(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05')
   })
 })

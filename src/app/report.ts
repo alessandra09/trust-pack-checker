@@ -163,4 +163,5 @@ cite{display:block;font-size:12px;color:#555;font-style:normal}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.diff{font-weight:500}
 .counts{list-style:none;padding:0;display:flex;gap:16px;flex-wrap:wrap}.ask{margin:4px 0;font-size:13px}.wta{margin:6px 0;font-size:13px}.wta summary{font-weight:600}
 article{border-bottom:1px solid #eee;padding-bottom:8px}footer{margin-top:32px;font-size:12px}
+@media (max-width:600px){body{padding:0 12px}th,td{padding:6px 4px;overflow-wrap:anywhere}td:nth-child(2){white-space:normal}.pair{grid-template-columns:1fr}}
 @media print{body{margin:0;max-width:none}.banner a{display:none}article,tr,blockquote{break-inside:avoid}h2{break-after:avoid}}`

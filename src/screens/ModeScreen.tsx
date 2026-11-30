@@ -6,6 +6,7 @@ import { AUTHOR } from '../app/config.ts'
 import { Icon, type IconName } from '../components/Icon.tsx'
 import { art28, onWeb } from '../data/load.ts'
 import { EvalResults } from '../components/EvalResults.tsx'
+import { HeroEvidence } from '../components/HeroEvidence.tsx'
 import { HeroLoop } from '../components/HeroLoop.tsx'
 import { FinalCta } from '../components/FinalCta.tsx'
 import { PilotOffer } from '../components/PilotOffer.tsx'
@@ -87,7 +88,10 @@ export function ModeScreen({
               )}
             </p>
           </div>
-          <HeroLoop />
+          <div className="hero-visual">
+            <HeroEvidence />
+            <HeroLoop />
+          </div>
         </div>
       </section>
 
