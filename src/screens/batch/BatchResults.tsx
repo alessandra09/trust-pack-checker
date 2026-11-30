@@ -22,6 +22,7 @@ export function BatchResults({ rows, ms }: { rows: BatchRow[]; ms: number }) {
   const [only, setOnly] = useState(false)
   const [checks, setChecks] = useState<string[]>([])
   const [cell, setCell] = useState<{ row: number; ruleId: string } | null>(null)
+  const [exportFailed, setExportFailed] = useState(false)
   const readable = rows.filter((r) => r.result)
   const errors = rows.filter((r) => r.error)
   const selected = checks.length ? checks : IDS
@@ -104,13 +105,19 @@ export function BatchResults({ rows, ms }: { rows: BatchRow[]; ms: number }) {
         <button
           type="button"
           className="btn-secondary"
-          onClick={() => void exportBatchXlsx(rows, ms)}
+          onClick={() => {
+            setExportFailed(false)
+            void exportBatchXlsx(rows, ms).catch(() => setExportFailed(true))
+          }}
         >
           {t('batch.export.xlsx')}
         </button>
         <button type="button" className="btn-secondary" onClick={() => exportBatchHtml(rows, ms)}>
           {t('batch.export.html')}
         </button>
+        <span role="status" className="self-center text-[14px] text-[var(--muted)]">
+          {exportFailed ? t('export.failed') : ''}
+        </span>
       </div>
       <div className="batch-scroll" tabIndex={0} role="region" aria-label={t('batch.table')}>
         <table className="batch-table">

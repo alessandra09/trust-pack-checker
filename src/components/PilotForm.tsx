@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { AUTHOR } from '../app/config.ts'
+import { copyLabel, useCopy } from '../app/useCopy.ts'
 import { t, tf } from '../i18n/t.ts'
 import { EmailLine } from './EmailLine.tsx'
 
@@ -35,7 +36,7 @@ export function PilotForm() {
   const [req, setReq] = useState<PilotRequest>(EMPTY)
   const [consent, setConsent] = useState(false)
   const [body, setBody] = useState<string | null>(null)
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopy()
   const set = (k: keyof PilotRequest) => (e: { target: { value: string } }) =>
     setReq({ ...req, [k]: e.target.value })
 
@@ -48,12 +49,8 @@ export function PilotForm() {
           <a href={pilotMail(body)} className="btn-primary">
             {t('pilot.form.open')}
           </a>
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={() => void navigator.clipboard?.writeText(body).then(() => setCopied(true))}
-          >
-            {copied ? t('contact.copied') : t('pilot.form.copy')}
+          <button type="button" className="btn-secondary" onClick={() => copy(body)}>
+            {copyLabel(copied, t('pilot.form.copy'), t('contact.copied'))}
           </button>
         </div>
         <EmailLine />
