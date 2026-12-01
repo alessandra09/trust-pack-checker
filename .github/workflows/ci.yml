@@ -27,7 +27,7 @@ jobs:
       - run: npm ci
       # No API key in CI: eval runs in no-AI mode only (SPEC 17, decision 9).
       - run: npm run verify
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run e2e
         env:
           BASE_PATH: /

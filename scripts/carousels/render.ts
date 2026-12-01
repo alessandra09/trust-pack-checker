@@ -1,17 +1,20 @@
 // npm run carousels: renders content/carousels/<name>/slide-XX.png (light), dark/slide-XX.png,
 // <name>.pdf (LinkedIn document post), caption.md and alt-text.md. Fails on overflow or low contrast.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 import { CAROUSELS, type Slide } from './content.ts'
 import { THEMES, contrastProblems, type Theme } from './theme.ts'
+import { MARK_DARK, MARK_LIGHT, markSvg } from '../../src/components/BrandMark.tsx'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
+let LOGO = markSvg(MARK_LIGHT, 40)
+
 function body(s: Slide, n: number, total: number): string {
-  const foot = `<footer><span>Trust Pack Checker</span><span>${n} / ${total}</span></footer>`
+  const foot = `<footer><span class="brand">${LOGO}Trust Pack Checker</span><span class="tag">${n} / ${total}</span></footer>`
   switch (s.kind) {
     case 'cover':
-      return `<div class="slide cover"><div class="top"><p class="kicker">${esc(s.kicker)}</p><h1>${esc(s.title)}</h1><p class="kw">${esc(s.keyword)}</p></div><div class="photo" data-photo>Your photo here<br><small>about 40% of the slide</small></div>${foot}</div>`
+      return `<div class="slide cover"><div class="top"><p class="kicker">${esc(s.kicker)}</p><h1>${esc(s.title)}</h1><p class="kw"><span class="hl">${esc(s.keyword)}</span></p></div><div class="photo" data-photo>Your photo here<br><small>about 40% of the slide</small></div>${foot}</div>`
     case 'list':
       return `<div class="slide"><h2>${esc(s.heading)}</h2><ol class="list">${s.items.map((i) => `<li><strong>${esc(i.title)}</strong>${i.note ? `<span>${esc(i.note)}</span>` : ''}</li>`).join('')}</ol>${foot}</div>`
     case 'text':
@@ -23,11 +26,24 @@ function body(s: Slide, n: number, total: number): string {
   }
 }
 
-const css = (t: Theme) => `*{box-sizing:border-box}html,body{margin:0}
+// The site's self-hosted fonts, embedded for rendering only (the slides are images, not web pages).
+const face = (family: string, file: string, weight: string) =>
+  `@font-face{font-family:'${family}';font-weight:${weight};src:url(data:font/woff2;base64,${readFileSync(`src/assets/fonts/${file}`).toString('base64')}) format('woff2')}`
+const FONTS = [
+  face('Inter', 'inter-latin-wght-normal.woff2', '100 900'),
+  face('Source Serif 4', 'source-serif-4-latin-wght-normal.woff2', '200 900'),
+  face('IBM Plex Mono', 'ibm-plex-mono-latin-400-normal.woff2', '400'),
+].join('')
+const MONO = "'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace"
+
+const css = (t: Theme) => `${FONTS}*{box-sizing:border-box}html,body{margin:0}
 body{font-family:Inter,ui-sans-serif,system-ui,'Segoe UI',Roboto,sans-serif;color:${t.text};background:${t.bg}}
+h1,h2{font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-weight:700}
+.hl{background:linear-gradient(${t.marker},${t.marker}) 0 88%/100% 72% no-repeat;color:${t.text}}
+.brand{display:inline-flex;align-items:center;gap:14px}.tag{font-family:${MONO}}
 .slide{width:1080px;height:1350px;padding:96px 88px 72px;display:flex;flex-direction:column;gap:36px;background:${t.bg};overflow:hidden;position:relative;break-after:page}
 h1{font-size:84px;line-height:1.05;letter-spacing:-0.02em;margin:0}h2{font-size:64px;line-height:1.1;letter-spacing:-0.02em;margin:0}
-.kicker{font-size:30px;font-weight:600;color:${t.accent};margin:0 0 24px;text-transform:uppercase;letter-spacing:.06em}
+.kicker{font-family:${MONO};font-size:28px;font-weight:400;color:${t.accent};margin:0 0 24px;text-transform:uppercase;letter-spacing:.06em}
 .kw{font-size:34px;color:${t.muted};margin:24px 0 0}
 .photo{height:540px;flex:none;border:4px dashed ${t.accent};border-radius:24px;background:${t.soft};display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-size:40px;font-weight:600;color:${t.accent}}
 .photo small{font-size:26px;font-weight:500}
@@ -51,10 +67,12 @@ for (const c of CAROUSELS) {
   const dir = `content/carousels/${c.name}`
   mkdirSync(`${dir}/dark`, { recursive: true })
   for (const [variant, t] of Object.entries(THEMES)) {
+    LOGO = markSvg(variant === 'dark' ? MARK_DARK : MARK_LIGHT, 40)
     const slides = c.slides.map((s, i) => body(s, i + 1, c.slides.length)).join('')
     await page.setContent(
       `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css(t)}@page{size:1080px 1350px;margin:0}</style></head><body>${slides}</body></html>`,
     )
+    await page.evaluate(() => document.fonts.ready)
     const overflow = await page.$$eval('.slide', (els) =>
       els.flatMap((el, i) => {
         const box = el.getBoundingClientRect()

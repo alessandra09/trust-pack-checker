@@ -4,6 +4,7 @@ import { RULE_COUNTS, art28, askFor, consistency } from '../data/load.ts'
 import { needsAsk } from '../core/asks/asks.ts'
 import { seconds } from '../core/timing/timing.ts'
 import { t, tf, type MessageKey } from '../i18n/t.ts'
+import { MARK_LIGHT, markSvg } from '../components/BrandMark.tsx'
 import { TOOL_VERSION } from './config.ts'
 import type { Analysis, Mode } from './types.ts'
 
@@ -33,8 +34,9 @@ const check = (id: string) => consistency.rules.find((r) => r.id === id)
 /** Prints a quote only when verifyQuote confirmed it; otherwise nothing. */
 export function quote(e: Evidence | undefined): string {
   if (!e?.verified) return ''
-  const page = e.page > 0 ? `, ${tx('report.page')} ${e.page}` : ''
-  return `<blockquote>“${esc(e.quote)}”<cite>${esc(e.docName)}${page}</cite></blockquote>`
+  // Page tag first, like a footnote: "p. 7 · Document name" (owner's brand pass 2026-12-01).
+  const page = e.page > 0 ? `<b>${esc(tf('tag.page', { page: String(e.page) }))}</b> · ` : ''
+  return `<blockquote><span class="hl">“${esc(e.quote)}”</span><cite>${page}${esc(e.docName)}</cite></blockquote>`
 }
 
 function counts(statuses: Status[]): string {
@@ -138,7 +140,7 @@ export function buildReport({ analysis: a, mode, documents, date, sample }: Repo
 <title>${tx('report.title')}</title>
 <style>${STYLE}</style></head><body>
 ${banner}
-<header><h1>${tx('report.title')}</h1>
+<header><h1>${LOGO}${tx('report.title')}</h1>
 <p class="muted">${tx('report.date')}: ${esc(date)} · ${tx('report.mode')}: ${tx(vendor ? 'report.mode.client' : 'report.mode.company')}</p>
 <p class="muted">${tx('report.documents')}: ${documents.map(esc).join(', ')}</p>${a.runMs !== undefined ? `\n<p class="muted">${esc(tf('run.measured', { s: seconds(a.runMs) }))}</p>` : ''}
 <p class="muted">${esc(tf('report.version', { tool: TOOL_VERSION, prompt: PROMPT_VERSION }))}</p>
@@ -149,19 +151,27 @@ ${parts.filter(Boolean).join('\n')}
 `
 }
 
-const STYLE = `body{font:14px/1.5 system-ui,sans-serif;color:#1d1d1f;max-width:900px;margin:24px auto;padding:0 20px}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
-h3{font-size:15px;margin:16px 0 4px}h4{font-size:12px;text-transform:uppercase;color:#555;margin:4px 0}
-header p{margin:2px 0}.muted{color:#555}.note{background:#f5f5f7;padding:8px 12px;border-radius:8px;margin-top:8px}
-.banner{background:#fff3d6;border:1px solid #e6c36a;padding:8px 12px;border-radius:8px;font-weight:500}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #eee}
-th{font-size:12px;color:#555}td:first-child{width:30%}td:nth-child(2){width:16%;white-space:nowrap}
-blockquote{margin:2px 0;padding:4px 8px;border-left:3px solid #999;background:#fafafa}
-cite{display:block;font-size:12px;color:#555;font-style:normal}
-.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#eee;font-weight:500}
-.FOUND{background:#e3f4e8}.PARTIAL{background:#fff3d6}.NOT_FOUND,.CONFLICT{background:#fde4e1}
+// The logo with fixed colours (the file loads no stylesheet).
+const LOGO = markSvg(MARK_LIGHT, 28)
+
+// Brand palette (src/styles/tokens.css): ink blue, marker yellow, paper cream, graphite. The file
+// may load nothing (CSP default-src 'none'), so the mono is the reader's own system mono.
+const STYLE = `body{font:14px/1.5 system-ui,sans-serif;color:#1b1a17;background:#faf8f3;max-width:900px;margin:24px auto;padding:0 20px}
+h1,h2,h3{font-family:'Iowan Old Style',Georgia,'Times New Roman',serif}
+h1{font-size:26px;margin:0 0 4px;display:flex;align-items:center;gap:10px}h2{font-size:19px;margin:28px 0 8px;border-bottom:1px solid #e6e1d5;padding-bottom:4px}
+h3{font-size:16px;margin:16px 0 4px}h4{font-size:12px;text-transform:uppercase;color:#5a564d;margin:4px 0}
+header p{margin:2px 0}.muted{color:#5a564d}.note{background:#f3f0e8;padding:8px 12px;border-radius:8px;margin-top:8px}
+.banner{background:#fff6d1;border:1px solid #e6c200;padding:8px 12px;border-radius:8px;font-weight:500}
+a{color:#1e3a8a}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #e6e1d5}
+th{font-size:12px;color:#5a564d}td:first-child{width:30%}td:nth-child(2){width:16%;white-space:nowrap}
+blockquote{margin:4px 0;padding:6px 10px;border-left:3px solid #1e3a8a;background:#fffdf8;font-family:'Iowan Old Style',Georgia,serif;font-size:15px}
+.hl{background:linear-gradient(rgb(255 224 102/.7),rgb(255 224 102/.7)) 0 88%/100% 72% no-repeat}
+cite{display:block;margin-top:2px;font:12px/1.5 ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:#5a564d;font-style:normal}cite b{color:#1e3a8a;font-weight:600}
+.chip{display:inline-block;font:500 12px/1.6 ui-monospace,'SF Mono',Menlo,Consolas,monospace;padding:1px 8px;border-radius:10px;background:#e7e5e0}
+.FOUND{background:#dcf2e3;color:#14532d}.PARTIAL{background:#fbefc9;color:#713f12}.NOT_FOUND,.CONFLICT{background:#fbe0dc;color:#8f1d1d}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.diff{font-weight:500}
 .counts{list-style:none;padding:0;display:flex;gap:16px;flex-wrap:wrap}.ask{margin:4px 0;font-size:13px}.wta{margin:6px 0;font-size:13px}.wta summary{font-weight:600}
-article{border-bottom:1px solid #eee;padding-bottom:8px}footer{margin-top:32px;font-size:12px}
+article{border-bottom:1px solid #e6e1d5;padding-bottom:8px}footer{margin-top:32px;font-size:12px}
 @media (max-width:600px){body{padding:0 12px}th,td{padding:6px 4px;overflow-wrap:anywhere}td:nth-child(2){white-space:normal}.pair{grid-template-columns:1fr}}
-@media print{body{margin:0;max-width:none}.banner a{display:none}article,tr,blockquote{break-inside:avoid}h2{break-after:avoid}}`
+@media print{body{margin:0;max-width:none;background:#fff}.banner a{display:none}article,tr,blockquote{break-inside:avoid}h2{break-after:avoid}.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`

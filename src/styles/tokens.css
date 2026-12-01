@@ -19,7 +19,14 @@
   --paper: #fffdf8;
   --paper-rule: #e9e2d0;
   --hit-bg: #dde5f5;
-  --quote-bg: #fbe6a0;
+  /* Brand (owner's brand pass 2026-12-01): ink blue, marker yellow, paper cream, graphite text.
+     Flat colours only, no glass. The marker is translucent so it reads like ink on paper. */
+  --ink: #1e3a8a;
+  --marker: rgb(255 224 102 / 0.7);
+  --marker-solid: #ffe066;
+  --cream: #faf8f3;
+  --graphite: #1b1a17;
+  --quote-bg: var(--marker);
   --found-bg: #dcf2e3;
   --found-fg: #14532d;
   --partial-bg: #fbefc9;
@@ -41,6 +48,8 @@
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Self-hosted mono, only for citations, page tags and status labels. */
+  --font-cite: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --text-sm: 14px;
   --text-md: 16px;
   --text-lg: 20px;
@@ -94,7 +103,12 @@
   --paper: #1c1d21;
   --paper-rule: #2e3037;
   --hit-bg: #28365f;
-  --quote-bg: #5a4812;
+  --ink: #9fb5ef;
+  --marker: rgb(230 194 0 / 0.45);
+  --marker-solid: #e6c200;
+  --cream: #131417;
+  --graphite: #edebe6;
+  --quote-bg: var(--marker);
   --found-bg: #173f27;
   --found-fg: #d7f5e1;
   --partial-bg: #4f3410;
@@ -129,7 +143,12 @@
     --paper: #1c1d21;
     --paper-rule: #2e3037;
     --hit-bg: #28365f;
-    --quote-bg: #5a4812;
+    --ink: #9fb5ef;
+    --marker: rgb(230 194 0 / 0.45);
+    --marker-solid: #e6c200;
+    --cream: #131417;
+    --graphite: #edebe6;
+    --quote-bg: var(--marker);
     --found-bg: #173f27;
     --found-fg: #d7f5e1;
     --partial-bg: #4f3410;

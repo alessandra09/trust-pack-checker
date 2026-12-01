@@ -38,8 +38,8 @@ test('vendor sample shows contradictions with both quotes and questions to send'
     page.getByText('The answer says 24 hours; the DPA says seventy-two (72) hours.'),
   ).toBeVisible()
   // The quote is marked word by word in both passages: the answer and the DPA clause.
-  await expect(page.locator('mark.quote-hl', { hasText: /^24$/ })).toBeVisible()
-  await expect(page.locator('mark.quote-hl', { hasText: /^seventy$/ })).toBeVisible()
+  await expect(page.locator('span.quote-hl', { hasText: /^24$/ })).toBeVisible()
+  await expect(page.locator('span.quote-hl', { hasText: /^seventy$/ })).toBeVisible()
   await axeClean(page)
 
   await page.getByRole('button', { name: 'Accept' }).click()

@@ -1,6 +1,6 @@
 import type { Chunk } from '../../core/types.ts'
 import { Highlight } from '../../components/Highlight.tsx'
-import { t } from '../../i18n/t.ts'
+import { PageTag } from '../../components/PageTag.tsx'
 
 // The "document paper" block: the visual centre of the product (SPEC 11.3).
 export function Passage({
@@ -22,9 +22,8 @@ export function Passage({
   const heading = chunk.heading?.replace(/^#{1,6}\s+/, '')
   return (
     <figure className="paper" data-chunk-id={chunk.id}>
-      <figcaption className="mb-2 text-[14px] text-[var(--muted)]">
-        {docName}
-        {heading ? ` · ${heading}` : ''} · {t('evidence.page')} {chunk.page}
+      <figcaption className="mb-2">
+        <PageTag doc={docName} page={chunk.page} {...(heading ? { extra: heading } : {})} />
       </figcaption>
       <blockquote className="quote whitespace-pre-wrap">
         <Highlight text={shown} query={query} tentative={tentative} {...(quote ? { quote } : {})} />

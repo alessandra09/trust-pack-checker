@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useState } from 'react'
+import { BrandMark } from '../components/BrandMark.tsx'
 import { detectTable } from '../core/qa/detect.ts'
 import type { Doc } from '../core/types.ts'
 import { t } from '../i18n/t.ts'
@@ -110,9 +111,7 @@ export function App() {
       </a>
       <header className="app-header flex items-center gap-4 px-6 py-3">
         <span className="flex min-w-0 items-center gap-2.5 text-[16px] font-semibold tracking-tight whitespace-nowrap">
-          <span className="brand-mark">
-            <Icon name="mark" size={18} />
-          </span>
+          <BrandMark size={28} />
           {t('app.name')}
         </span>
         <div className="ml-auto flex items-center gap-2 sm:gap-4">

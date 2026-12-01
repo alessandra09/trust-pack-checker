@@ -2,24 +2,27 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>Trust Pack Checker report</title>
-<style>body{font:14px/1.5 system-ui,sans-serif;color:#1d1d1f;max-width:900px;margin:24px auto;padding:0 20px}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
-h3{font-size:15px;margin:16px 0 4px}h4{font-size:12px;text-transform:uppercase;color:#555;margin:4px 0}
-header p{margin:2px 0}.muted{color:#555}.note{background:#f5f5f7;padding:8px 12px;border-radius:8px;margin-top:8px}
-.banner{background:#fff3d6;border:1px solid #e6c36a;padding:8px 12px;border-radius:8px;font-weight:500}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #eee}
-th{font-size:12px;color:#555}td:first-child{width:30%}td:nth-child(2){width:16%;white-space:nowrap}
-blockquote{margin:2px 0;padding:4px 8px;border-left:3px solid #999;background:#fafafa}
-cite{display:block;font-size:12px;color:#555;font-style:normal}
-.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#eee;font-weight:500}
-.FOUND{background:#e3f4e8}.PARTIAL{background:#fff3d6}.NOT_FOUND,.CONFLICT{background:#fde4e1}
+<style>body{font:14px/1.5 system-ui,sans-serif;color:#1b1a17;background:#faf8f3;max-width:900px;margin:24px auto;padding:0 20px}
+h1,h2,h3{font-family:'Iowan Old Style',Georgia,'Times New Roman',serif}
+h1{font-size:26px;margin:0 0 4px;display:flex;align-items:center;gap:10px}h2{font-size:19px;margin:28px 0 8px;border-bottom:1px solid #e6e1d5;padding-bottom:4px}
+h3{font-size:16px;margin:16px 0 4px}h4{font-size:12px;text-transform:uppercase;color:#5a564d;margin:4px 0}
+header p{margin:2px 0}.muted{color:#5a564d}.note{background:#f3f0e8;padding:8px 12px;border-radius:8px;margin-top:8px}
+.banner{background:#fff6d1;border:1px solid #e6c200;padding:8px 12px;border-radius:8px;font-weight:500}
+a{color:#1e3a8a}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #e6e1d5}
+th{font-size:12px;color:#5a564d}td:first-child{width:30%}td:nth-child(2){width:16%;white-space:nowrap}
+blockquote{margin:4px 0;padding:6px 10px;border-left:3px solid #1e3a8a;background:#fffdf8;font-family:'Iowan Old Style',Georgia,serif;font-size:15px}
+.hl{background:linear-gradient(rgb(255 224 102/.7),rgb(255 224 102/.7)) 0 88%/100% 72% no-repeat}
+cite{display:block;margin-top:2px;font:12px/1.5 ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:#5a564d;font-style:normal}cite b{color:#1e3a8a;font-weight:600}
+.chip{display:inline-block;font:500 12px/1.6 ui-monospace,'SF Mono',Menlo,Consolas,monospace;padding:1px 8px;border-radius:10px;background:#e7e5e0}
+.FOUND{background:#dcf2e3;color:#14532d}.PARTIAL{background:#fbefc9;color:#713f12}.NOT_FOUND,.CONFLICT{background:#fbe0dc;color:#8f1d1d}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.diff{font-weight:500}
 .counts{list-style:none;padding:0;display:flex;gap:16px;flex-wrap:wrap}.ask{margin:4px 0;font-size:13px}.wta{margin:6px 0;font-size:13px}.wta summary{font-weight:600}
-article{border-bottom:1px solid #eee;padding-bottom:8px}footer{margin-top:32px;font-size:12px}
+article{border-bottom:1px solid #e6e1d5;padding-bottom:8px}footer{margin-top:32px;font-size:12px}
 @media (max-width:600px){body{padding:0 12px}th,td{padding:6px 4px;overflow-wrap:anywhere}td:nth-child(2){white-space:normal}.pair{grid-template-columns:1fr}}
-@media print{body{margin:0;max-width:none}.banner a{display:none}article,tr,blockquote{break-inside:avoid}h2{break-after:avoid}}</style></head><body>
+@media print{body{margin:0;max-width:none;background:#fff}.banner a{display:none}article,tr,blockquote{break-inside:avoid}h2{break-after:avoid}.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>
 <p class="banner">Sample on fictional documents. This report was made by the tool from the synthetic vendor sample. <a href="../">Back to Trust Pack Checker</a></p>
-<header><h1>Trust Pack Checker report</h1>
+<header><h1><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9.5l4.5 4.5v14.5H5z" fill="#fffdf8" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"/><rect x="6.5" y="10.75" width="12" height="5" rx="1.5" fill="#ffe066"/><path d="M14.5 2.5V7H19M8.5 7.75h3M8.5 18.25h5" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 13.25h7" fill="none" stroke="#1e3a8a" stroke-width="1.75" stroke-linecap="round"/></svg>Trust Pack Checker report</h1>
 <p class="muted">Date: 2026-11-27 · Mode: Vendor review: the vendor&#39;s DPA and answers</p>
 <p class="muted">Documents: Harbourline DPA (sample), Harbourline answers (sample).csv</p>
 <p class="muted">Tool version 1.6, prompt version answer-v1+rule-v1</p>
@@ -28,61 +31,61 @@ article{border-bottom:1px solid #eee;padding-bottom:8px}footer{margin-top:32px;f
 <section><h2>Where the vendor&#39;s answers and its DPA differ</h2><p class="muted">Compared by code: breach notice and deletion periods, sub-processor names, EU/EEA location claims, audit rights, AI training statements and security claims.</p><article>
 <h3>Breach notice period <span class="chip CONFLICT">Conflict</span></h3>
 <p class="diff">The answer says 24 hours; the DPA says seventy-two (72) hours.</p>
-<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote>“We notify customers of any personal data breach within 24 hours of becoming aware of it.”<cite>Harbourline answers (sample).csv, page 1</cite></blockquote></div>
-<div><h4>Vendor&#39;s DPA</h4><blockquote>“8.1 Harbourline shall notify the Customer of a Personal Data Breach without undue delay and in any event within seventy-two (72) hours after becoming aware of it, and shall provide the information the Customer needs to meet its own notification duties.”<cite>Harbourline DPA (sample), page 1</cite></blockquote></div></div>
+<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote><span class="hl">“We notify customers of any personal data breach within 24 hours of becoming aware of it.”</span><cite><b>p. 1</b> · Harbourline answers (sample).csv</cite></blockquote></div>
+<div><h4>Vendor&#39;s DPA</h4><blockquote><span class="hl">“8.1 Harbourline shall notify the Customer of a Personal Data Breach without undue delay and in any event within seventy-two (72) hours after becoming aware of it, and shall provide the information the Customer needs to meet its own notification duties.”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote></div></div>
 </article>
 <article>
 <h3>Deletion and return period <span class="chip CONFLICT">Conflict</span></h3>
 <p class="diff">The answer says 30 days; the DPA says ninety (90) days.</p>
-<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote>“All customer data is deleted within 30 days of contract termination.”<cite>Harbourline answers (sample).csv, page 1</cite></blockquote></div>
-<div><h4>Vendor&#39;s DPA</h4><blockquote>“9.1 Within ninety (90) days after termination of the Agreement, Harbourline shall, at the Customer&#39;s choice, delete or return all Customer Personal Data and delete existing copies, unless Union or Member State law requires storage of the personal data.”<cite>Harbourline DPA (sample), page 1</cite></blockquote></div></div>
+<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote><span class="hl">“All customer data is deleted within 30 days of contract termination.”</span><cite><b>p. 1</b> · Harbourline answers (sample).csv</cite></blockquote></div>
+<div><h4>Vendor&#39;s DPA</h4><blockquote><span class="hl">“9.1 Within ninety (90) days after termination of the Agreement, Harbourline shall, at the Customer&#39;s choice, delete or return all Customer Personal Data and delete existing copies, unless Union or Member State law requires storage of the personal data.”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote></div></div>
 </article>
 <article>
 <h3>Deletion and return period <span class="chip CONFLICT">Conflict</span></h3>
 <p class="diff">The answer says 90 days; the DPA says thirty-five (35) days.</p>
-<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote>“Backups are retained for 90 days and then destroyed.”<cite>Harbourline answers (sample).csv, page 1</cite></blockquote></div>
-<div><h4>Vendor&#39;s DPA</h4><blockquote>“9.3 Backup copies containing Customer Personal Data are overwritten within thirty-five (35) days.”<cite>Harbourline DPA (sample), page 1</cite></blockquote></div></div>
+<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote><span class="hl">“Backups are retained for 90 days and then destroyed.”</span><cite><b>p. 1</b> · Harbourline answers (sample).csv</cite></blockquote></div>
+<div><h4>Vendor&#39;s DPA</h4><blockquote><span class="hl">“9.3 Backup copies containing Customer Personal Data are overwritten within thirty-five (35) days.”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote></div></div>
 </article>
 <article>
 <h3>Sub-processors <span class="chip CONFLICT">Conflict</span></h3>
 <p class="diff">The answer says there are no sub-processors; the DPA lists 4.</p>
-<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote>“We do not use any sub-processors; all processing is done in-house.”<cite>Harbourline answers (sample).csv, page 1</cite></blockquote></div>
-<div><h4>Vendor&#39;s DPA</h4><blockquote>“Cobalt Hosting BV     | Cloud hosting              | Netherlands”<cite>Harbourline DPA (sample), page 1</cite></blockquote><blockquote>“Lumen Mail Ltd        | Transactional email        | Ireland”<cite>Harbourline DPA (sample), page 1</cite></blockquote><blockquote>“Ridgeway Support Inc. | Customer support ticketing | United States”<cite>Harbourline DPA (sample), page 1</cite></blockquote><blockquote>“Vela Analytics Oy     | Product usage analytics    | Finland”<cite>Harbourline DPA (sample), page 1</cite></blockquote></div></div>
+<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote><span class="hl">“We do not use any sub-processors; all processing is done in-house.”</span><cite><b>p. 1</b> · Harbourline answers (sample).csv</cite></blockquote></div>
+<div><h4>Vendor&#39;s DPA</h4><blockquote><span class="hl">“Cobalt Hosting BV     | Cloud hosting              | Netherlands”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote><blockquote><span class="hl">“Lumen Mail Ltd        | Transactional email        | Ireland”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote><blockquote><span class="hl">“Ridgeway Support Inc. | Customer support ticketing | United States”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote><blockquote><span class="hl">“Vela Analytics Oy     | Product usage analytics    | Finland”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote></div></div>
 </article>
 <article>
 <h3>Sub-processors <span class="chip CONFLICT">Conflict</span></h3>
 <p class="diff">The answer leaves out sub-processors that the DPA lists: Ridgeway Support Inc., Vela Analytics Oy.</p>
-<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote>“Cobalt Hosting BV (hosting), Lumen Mail Ltd (email) and Brightpath Analytics Inc. (usage analytics).”<cite>Harbourline answers (sample).csv, page 1</cite></blockquote></div>
-<div><h4>Vendor&#39;s DPA</h4><blockquote>“Ridgeway Support Inc. | Customer support ticketing | United States”<cite>Harbourline DPA (sample), page 1</cite></blockquote><blockquote>“Vela Analytics Oy     | Product usage analytics    | Finland”<cite>Harbourline DPA (sample), page 1</cite></blockquote></div></div>
+<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote><span class="hl">“Cobalt Hosting BV (hosting), Lumen Mail Ltd (email) and Brightpath Analytics Inc. (usage analytics).”</span><cite><b>p. 1</b> · Harbourline answers (sample).csv</cite></blockquote></div>
+<div><h4>Vendor&#39;s DPA</h4><blockquote><span class="hl">“Ridgeway Support Inc. | Customer support ticketing | United States”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote><blockquote><span class="hl">“Vela Analytics Oy     | Product usage analytics    | Finland”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote></div></div>
 </article>
 <article>
 <h3>Sub-processors <span class="chip CONFLICT">Conflict</span></h3>
 <p class="diff">The answer names Brightpath Analytics Inc., which is not on the DPA&#39;s sub-processor list.</p>
-<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote>“Cobalt Hosting BV (hosting), Lumen Mail Ltd (email) and Brightpath Analytics Inc. (usage analytics).”<cite>Harbourline answers (sample).csv, page 1</cite></blockquote></div>
-<div><h4>Vendor&#39;s DPA</h4><blockquote>“Cobalt Hosting BV     | Cloud hosting              | Netherlands”<cite>Harbourline DPA (sample), page 1</cite></blockquote><blockquote>“Lumen Mail Ltd        | Transactional email        | Ireland”<cite>Harbourline DPA (sample), page 1</cite></blockquote><blockquote>“Ridgeway Support Inc. | Customer support ticketing | United States”<cite>Harbourline DPA (sample), page 1</cite></blockquote><blockquote>“Vela Analytics Oy     | Product usage analytics    | Finland”<cite>Harbourline DPA (sample), page 1</cite></blockquote></div></div>
+<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote><span class="hl">“Cobalt Hosting BV (hosting), Lumen Mail Ltd (email) and Brightpath Analytics Inc. (usage analytics).”</span><cite><b>p. 1</b> · Harbourline answers (sample).csv</cite></blockquote></div>
+<div><h4>Vendor&#39;s DPA</h4><blockquote><span class="hl">“Cobalt Hosting BV     | Cloud hosting              | Netherlands”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote><blockquote><span class="hl">“Lumen Mail Ltd        | Transactional email        | Ireland”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote><blockquote><span class="hl">“Ridgeway Support Inc. | Customer support ticketing | United States”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote><blockquote><span class="hl">“Vela Analytics Oy     | Product usage analytics    | Finland”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote></div></div>
 </article>
 <article>
 <h3>Data location and transfers <span class="chip CONFLICT">Conflict</span></h3>
 <p class="diff">The answer says data stays in the EU/EEA; the DPA names a location outside it: United States.</p>
-<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote>“Yes, all customer data stays within the EU and is never transferred outside it.”<cite>Harbourline answers (sample).csv, page 1</cite></blockquote></div>
-<div><h4>Vendor&#39;s DPA</h4><blockquote>“Ridgeway Support Inc. | Customer support ticketing | United States”<cite>Harbourline DPA (sample), page 1</cite></blockquote></div></div>
+<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote><span class="hl">“Yes, all customer data stays within the EU and is never transferred outside it.”</span><cite><b>p. 1</b> · Harbourline answers (sample).csv</cite></blockquote></div>
+<div><h4>Vendor&#39;s DPA</h4><blockquote><span class="hl">“Ridgeway Support Inc. | Customer support ticketing | United States”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote></div></div>
 </article>
 <article>
 <h3>Use of data for AI training <span class="chip CONFLICT">Conflict</span></h3>
 <p class="diff">The answer and the DPA disagree on whether customer data is used to train AI or machine learning models.</p>
-<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote>“Customer data is never used to train AI or machine learning models.”<cite>Harbourline answers (sample).csv, page 1</cite></blockquote></div>
-<div><h4>Vendor&#39;s DPA</h4><blockquote>“11.1 Harbourline may use Customer Personal Data in de-identified form to train and improve its machine learning models for expense categorisation.”<cite>Harbourline DPA (sample), page 1</cite></blockquote></div></div>
+<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote><span class="hl">“Customer data is never used to train AI or machine learning models.”</span><cite><b>p. 1</b> · Harbourline answers (sample).csv</cite></blockquote></div>
+<div><h4>Vendor&#39;s DPA</h4><blockquote><span class="hl">“11.1 Harbourline may use Customer Personal Data in de-identified form to train and improve its machine learning models for expense categorisation.”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote></div></div>
 </article>
 <article>
 <h3>Audit rights <span class="chip PARTIAL">Partly found</span></h3>
 <p class="diff">The answer offers audits; the DPA limits audit rights to reports.</p>
-<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote>“Yes, customers may audit our facilities on-site once a year with 30 days&#39; notice.”<cite>Harbourline answers (sample).csv, page 1</cite></blockquote></div>
-<div><h4>Vendor&#39;s DPA</h4><blockquote>“The Customer&#39;s audit rights are limited to reviewing Harbourline&#39;s most recent independent SOC 2 Type II report, which Harbourline shall provide on request once per year.”<cite>Harbourline DPA (sample), page 1</cite></blockquote></div></div>
+<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote><span class="hl">“Yes, customers may audit our facilities on-site once a year with 30 days&#39; notice.”</span><cite><b>p. 1</b> · Harbourline answers (sample).csv</cite></blockquote></div>
+<div><h4>Vendor&#39;s DPA</h4><blockquote><span class="hl">“The Customer&#39;s audit rights are limited to reviewing Harbourline&#39;s most recent independent SOC 2 Type II report, which Harbourline shall provide on request once per year.”</span><cite><b>p. 1</b> · Harbourline DPA (sample)</cite></blockquote></div></div>
 </article>
 <article>
 <h3>Claim not in the contract <span class="chip NOT_FOUND">Not found in text</span></h3>
 <p class="diff">The answer claims ISO 27001; the DPA does not mention it. Not an error in itself: a DPA need not list every control.</p>
-<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote>“Yes, we are ISO 27001 certified.”<cite>Harbourline answers (sample).csv, page 1</cite></blockquote></div>
+<div class="pair"><div><h4>Vendor&#39;s answer</h4><blockquote><span class="hl">“Yes, we are ISO 27001 certified.”</span><cite><b>p. 1</b> · Harbourline answers (sample).csv</cite></blockquote></div>
 <div><h4>Vendor&#39;s DPA</h4><p class="muted">No matching passage in the DPA.</p></div></div>
 </article></section>
 <section><h2>DPA check: 12 Art. 28 checks + 8 good practice checks</h2><table><thead><tr><th>Element</th><th>Result</th><th>Quote or question to send</th></tr></thead><tbody><tr><td>Details of processing</td><td><span class="chip PARTIAL">Partly found</span></td><td><p class="ask"><strong>Question to send:</strong> Please provide the description of processing: subject-matter, duration, nature and purpose, types of personal data and categories of data subjects.</p><details class="wta" open><summary>What to ask for</summary>

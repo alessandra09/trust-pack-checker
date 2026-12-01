@@ -1,6 +1,6 @@
 import { AUTHOR } from '../app/config.ts'
+import { BrandMark } from '../components/BrandMark.tsx'
 import type { ReactNode } from 'react'
-import { Icon } from '../components/Icon.tsx'
 import { t } from '../i18n/t.ts'
 import { BASE, href, PAGE_PATH, SAMPLE_REPORT_PATH } from './paths.ts'
 
@@ -46,9 +46,7 @@ export function Layout({ children }: { children: ReactNode }) {
           className="flex min-w-0 items-center gap-2.5 text-[16px] font-semibold tracking-tight whitespace-nowrap"
           aria-label={t('nav.home')}
         >
-          <span className="brand-mark">
-            <Icon name="mark" size={18} />
-          </span>
+          <BrandMark size={28} />
           {t('app.name')}
         </a>
         {AUTHOR.email ? (

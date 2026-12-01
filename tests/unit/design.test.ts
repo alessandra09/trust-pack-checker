@@ -10,9 +10,24 @@ function block(selector: string): Record<string, string> {
   const start = css.indexOf(`${selector} {`)
   if (start < 0) throw new Error(`no ${selector} block`)
   const body = css.slice(start, css.indexOf('}', start))
-  return Object.fromEntries(
+  const hex = Object.fromEntries(
     [...body.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\s*;/gi)].map((m) => [m[1], m[2]]),
   )
+  // The marker is translucent (brand pass 2026-12-01): test it as painted on the paper it sits on.
+  const marker = /--marker:\s*rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/.exec(body)
+  const paper = hex['paper']
+  if (marker && paper) {
+    const [r, g, b, a] = marker.slice(1).map(Number) as [number, number, number, number]
+    const under = [1, 3, 5].map((i) => parseInt(paper.slice(i, i + 2), 16))
+    hex['quote-bg'] = `#${[r, g, b]
+      .map((c, i) =>
+        Math.round(c * a + (under[i] ?? 0) * (1 - a))
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')}`
+  }
+  return hex
 }
 
 const light = block(':root')
@@ -31,6 +46,8 @@ const PAIRS: [string, string][] = [
   ['accent-fg', 'accent'],
   ['accent-fg', 'accent-hover'],
   ['text', 'quote-bg'],
+  ['ink', 'paper'],
+  ['ink', 'bg'],
   ['text', 'hit-bg'],
   ['found-fg', 'found-bg'],
   ['partial-fg', 'partial-bg'],
@@ -76,7 +93,7 @@ describe('design tokens', () => {
     const files = [...fonts.matchAll(/url\('\.\.\/assets\/fonts\/([\w-]+\.woff2)'\)/g)].map(
       (m) => m[1] ?? '',
     )
-    expect(files).toHaveLength(4)
+    expect(files).toHaveLength(5)
     const latin = files.filter((f) => !f.includes('-ext-'))
     const bytes = latin.reduce((n, f) => n + readFileSync(`src/assets/fonts/${f}`).length, 0)
     expect(bytes).toBeLessThan(150 * 1024)

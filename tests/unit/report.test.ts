@@ -34,7 +34,9 @@ const unescape = (s: string) =>
     .replace(/&#39;/g, "'")
     .replace(/&amp;/g, '&')
 const quotesIn = (html: string) =>
-  [...html.matchAll(/<blockquote>“([\s\S]*?)”<cite>/g)].map((m) => unescape(m[1] ?? ''))
+  [...html.matchAll(/<blockquote><span class="hl">“([\s\S]*?)”<\/span><cite>/g)].map((m) =>
+    unescape(m[1] ?? ''),
+  )
 
 function verifiedQuotes(a: Analysis): Set<string> {
   const ev = [
