@@ -138,6 +138,9 @@ body {
   .btn-primary {
     background: var(--accent);
     color: var(--accent-fg);
+    /* Same 1 px border as .btn-secondary, so the two hero buttons are the same height when they
+       stack on phones (caught by the WebKit iPhone run, 2026-12-01). */
+    border: 1px solid transparent;
     box-shadow: var(--shadow-sm);
   }
   .btn-primary:not(:disabled):hover {

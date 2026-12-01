@@ -5,6 +5,7 @@ for (const mode of ['company', 'vendor'] as const) {
   test(`exported ${mode} report opens offline and prints to PDF`, async ({
     page,
     browser,
+    browserName,
   }, testInfo) => {
     await page.goto('/')
     await page
@@ -31,8 +32,11 @@ for (const mode of ['company', 'vendor'] as const) {
     await expect(report.getByText('What this tool did not check')).toBeVisible()
     await expect(report.getByText(/Rules not yet reviewed by a lawyer/).first()).toBeVisible()
     expect(await report.locator('blockquote').count()).toBeGreaterThan(0)
-    const pdf = await report.pdf({ format: 'A4' })
-    expect(pdf.subarray(0, 4).toString()).toBe('%PDF')
+    // page.pdf() exists only in Chromium; WebKit still checks the offline file opens with no requests.
+    if (browserName === 'chromium') {
+      const pdf = await report.pdf({ format: 'A4' })
+      expect(pdf.subarray(0, 4).toString()).toBe('%PDF')
+    }
     expect(requests).toEqual([])
     await ctx.close()
   })

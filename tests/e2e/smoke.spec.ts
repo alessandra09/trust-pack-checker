@@ -199,7 +199,9 @@ test('hero loop: muted, paused under reduced motion, with a caption and a pause 
 // no screen shows more than the two pilot cards' primary buttons side by side. The sticky header
 // button is left out here: it only shows once the hero buttons are off screen (tested below).
 for (const width of [390, 1280]) {
-  test(`landing shows few primary buttons per screen at ${width}px`, async ({ page }) => {
+  test(`landing shows few primary buttons per screen at ${width}px`, async ({ page, isMobile }) => {
+    // A phone context keeps its device width; 1280 px is covered by the desktop projects.
+    test.skip(isMobile && width > 768, 'desktop width on a phone emulation')
     await page.setViewportSize({ width, height: width < 768 ? 844 : 900 })
     await page.goto('/')
     const counts = await page.evaluate(() => {
@@ -230,6 +232,7 @@ test('landing and review have no axe violations in the dark theme', async ({ pag
 // SPRINT3 task 4: upfront costs, the person behind the tool, contact in header and footer, no fake quotes.
 test('landing discloses costs and the person behind it, with no placeholder quotes', async ({
   page,
+  isMobile,
 }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'What it costs' })).toBeVisible()
@@ -241,11 +244,13 @@ test('landing discloses costs and the person behind it, with no placeholder quot
   )
   await expect(page.getByRole('heading', { name: 'On the web' })).toHaveCount(0)
   await expect(page.getByRole('img', { name: 'Portrait of Oleksandra Hordieieva' })).toBeVisible()
-  await expect(
-    page
-      .getByRole('navigation', { name: 'Site', exact: true })
-      .getByRole('link', { name: 'Email', exact: true }),
-  ).toHaveAttribute('href', 'mailto:oleksandrahordieieva+pilot@gmail.com')
+  // The header nav is hidden on phones by design; the footer email is there on every width.
+  if (!isMobile)
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Site', exact: true })
+        .getByRole('link', { name: 'Email', exact: true }),
+    ).toHaveAttribute('href', 'mailto:oleksandrahordieieva+pilot@gmail.com')
   await expect(page.getByRole('link', { name: /^Email: oleksandrahordieieva/ })).toBeVisible()
 })
 
