@@ -1,14 +1,14 @@
 import { AUTHOR } from '../app/config.ts'
 import { onWeb } from '../data/load.ts'
-import { t } from '../i18n/t.ts'
-import { BASE } from '../pages/paths.ts'
+import { t, tf } from '../i18n/t.ts'
+import photo400 from '../assets/owner/owner-400.webp'
+import photo800 from '../assets/owner/owner-800.webp'
 
 // Trust blocks (SPRINT3 task 4, from NN/g "trustworthy design"): upfront costs, the person behind
 // the tool, and real outside voices. No stock photos and no placeholder quotes.
 
-declare const __OWNER_PHOTO__: boolean | undefined
-/** True only when public/owner.jpg existed at build time (set in vite.config.ts). */
-const hasPhoto = typeof __OWNER_PHOTO__ !== 'undefined' && __OWNER_PHOTO__
+// Owner's portrait (sent by her 2026-12-01): cropped and resized only, metadata stripped, face and
+// colours untouched. The frame and the offset blue block behind it come from CSS, so it follows the theme.
 
 export function CostsBlock() {
   return (
@@ -39,18 +39,21 @@ export function OwnerBlock() {
       <h2 id="owner-title" className="h2">
         {t('owner.title')}
       </h2>
-      <div className="flex max-w-[640px] items-start gap-5">
-        {hasPhoto ? (
+      <div className="owner-card">
+        <figure className="owner-photo">
           <img
-            src={`${BASE}owner.jpg`}
-            alt={AUTHOR.name}
-            width={96}
-            height={96}
-            className="h-24 w-24 flex-none rounded-full object-cover"
+            src={photo400}
+            srcSet={`${photo400} 400w, ${photo800} 800w`}
+            sizes="(min-width: 640px) 240px, 70vw"
+            alt={tf('owner.photoAlt', { name: AUTHOR.name })}
+            width={400}
+            height={500}
+            loading="lazy"
+            decoding="async"
           />
-        ) : null}
-        <div className="flex flex-col gap-1">
-          <p className="text-[18px] font-semibold">{AUTHOR.name}</p>
+        </figure>
+        <div className="flex flex-col gap-2">
+          <p className="text-[22px] font-semibold">{AUTHOR.name}</p>
           <p className="text-[var(--muted)]">{t('owner.role')}</p>
           <p>{t('owner.body')}</p>
           {AUTHOR.linkedin ? (

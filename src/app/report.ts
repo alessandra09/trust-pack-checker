@@ -1,6 +1,6 @@
 import type { Evidence, Status } from '../core/types.ts'
 import { PROMPT_VERSION } from '../core/llm/prompts.ts'
-import { art28, askFor, consistency } from '../data/load.ts'
+import { RULE_COUNTS, art28, askFor, consistency } from '../data/load.ts'
 import { needsAsk } from '../core/asks/asks.ts'
 import { seconds } from '../core/timing/timing.ts'
 import { t, tf, type MessageKey } from '../i18n/t.ts'
@@ -123,7 +123,7 @@ export function buildReport({ analysis: a, mode, documents, date, sample }: Repo
           `<p class="muted">${tx('vendor.checks')}</p>${vendorSection(a)}`,
         )
       : '',
-    section(tx('report.rulesTitle'), rulesSection(a)),
+    section(esc(tf('report.rulesTitle', RULE_COUNTS)), rulesSection(a)),
     section(tx('report.gapsTitle'), gapsSection(a)),
     vendor ? section(tx('report.asksTitle'), asksSection(a)) : '',
     !vendor && a.questions.length > 0 ? section(tx('report.answersTitle'), answersSection(a)) : '',

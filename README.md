@@ -59,7 +59,7 @@ Every miss is named, with its reason, on the landing page ("How it was tested") 
 Also in Sprint 3 (not yet on the live site):
 
 - **What to ask for**: under each Art. 28 element that is partly found, not found or in conflict: why it matters, what to ask, draft wording and a fallback. Labelled "Draft wording for discussion. Not legal advice. Not yet reviewed by a lawyer."
-- **Review several DPAs**: up to 50 files checked in the browser, one table of documents × 20 checks, XLSX and HTML export. QA in [docs/BATCH_QA.md](docs/BATCH_QA.md).
+- **Review several DPAs**: up to 50 files checked in the browser, one table of documents × 20 checks (12 Art. 28 checks + 8 good practice checks), XLSX and HTML export. QA in [docs/BATCH_QA.md](docs/BATCH_QA.md).
 - **AI vendor addendum check**: a fourth tab in vendor mode, 9 checks (4 restating Art. 28, 5 good practice).
 - **Measured run time**: each run shows how long the check took on your device. No time-saved claims.
 

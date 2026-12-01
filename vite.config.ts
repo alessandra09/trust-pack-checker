@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
@@ -54,8 +53,6 @@ function fontPreloadPlugin(): Plugin {
 // BASE_PATH lets GitHub Pages serve the app from /<repo>/.
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
-  // The owner photo slot renders only when public/owner.jpg exists (SPRINT3 task 4).
-  define: { __OWNER_PHOTO__: JSON.stringify(existsSync('public/owner.jpg')) },
   plugins: [react(), tailwindcss(), cspPlugin(), landingHeadPlugin(), fontPreloadPlugin()],
   build: {
     // pages.html is the template for the prerendered static pages (scripts/prerender.tsx).

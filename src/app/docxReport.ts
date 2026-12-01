@@ -18,7 +18,7 @@ import {
 } from 'docx'
 import type { Evidence, Status } from '../core/types.ts'
 import { PROMPT_VERSION } from '../core/llm/prompts.ts'
-import { art28, askFor, consistency } from '../data/load.ts'
+import { RULE_COUNTS, art28, askFor, consistency } from '../data/load.ts'
 import { needsAsk } from '../core/asks/asks.ts'
 import { seconds } from '../core/timing/timing.ts'
 import { t, tf, type MessageKey } from '../i18n/t.ts'
@@ -235,7 +235,7 @@ export function buildDocx({ analysis: a, mode, documents, date }: ReportInput): 
           ...vendorSection(a, c),
         ])
       : []),
-    ...section(t('report.rulesTitle'), rulesSection(a, c)),
+    ...section(tf('report.rulesTitle', RULE_COUNTS), rulesSection(a, c)),
     ...section(t('report.gapsTitle'), gapsSection(a)),
     ...(vendor ? section(t('report.asksTitle'), asksSection(a)) : []),
     ...(!vendor && a.questions.length > 0

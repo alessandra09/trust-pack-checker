@@ -34,6 +34,10 @@ const SEGMENT: Record<Status, string> = {
   CONFLICT: '#ef4444',
   NEEDS_HUMAN: '#8b5cf6',
 }
+/** "Best passage found" is a keyword match: blue like search hits, not the amber of a partial match. */
+const BEST_SEGMENT = '#6b8fd6'
+const segment = (s: Status, allBest: boolean) =>
+  s === 'PARTIAL' && allBest ? BEST_SEGMENT : SEGMENT[s]
 
 export function ReviewScreen({
   state,
@@ -56,6 +60,9 @@ export function ReviewScreen({
     [all, state.statusFilter, state.search],
   )
   const counts = statusCounts(all)
+  // Without AI every partly found answer is a keyword match: the filter then says so too.
+  const partial = all.filter((i) => i.status === 'PARTIAL')
+  const allBest = partial.length > 0 && partial.every((i) => i.best)
   const reviewed = all.filter((i) => i.reviewed !== 'pending').length
   useReviewKeys({
     items,
@@ -102,7 +109,7 @@ export function ReviewScreen({
                     key={s}
                     style={{
                       width: `${(100 * counts[s]) / Math.max(all.length, 1)}%`,
-                      background: SEGMENT[s],
+                      background: segment(s, allBest),
                     }}
                   />
                 ) : null,
@@ -113,10 +120,11 @@ export function ReviewScreen({
                 <span key={s} className="inline-flex items-center gap-1.5">
                   <span
                     className="inline-block h-2 w-2 rounded-full"
-                    style={{ background: SEGMENT[s] }}
+                    style={{ background: segment(s, allBest) }}
                     aria-hidden="true"
                   />
-                  {t(`status.${s}`)} <span className="tabular-nums">{counts[s]}</span>
+                  {s === 'PARTIAL' && allBest ? t('status.BEST_PASSAGE') : t(`status.${s}`)}{' '}
+                  <span className="tabular-nums">{counts[s]}</span>
                 </span>
               ))}
             </div>
@@ -192,7 +200,7 @@ export function ReviewScreen({
                   aria-pressed={state.statusFilter === s}
                   onClick={() => dispatch({ type: 'filter', status: s })}
                 >
-                  <StatusChip status={s} count={counts[s]} />
+                  <StatusChip status={s} count={counts[s]} best={s === 'PARTIAL' && allBest} />
                 </button>
               ))}
               <input
@@ -221,7 +229,7 @@ export function ReviewScreen({
                   >
                     <span className="font-mono text-[14px] text-[var(--muted)]">{i.label}</span>
                     <span className="truncate">{i.text}</span>
-                    <StatusChip status={i.status} />
+                    <StatusChip status={i.status} best={!!i.best} />
                     <span
                       className="hidden max-w-[11rem] truncate text-[14px] text-[var(--muted)] xl:inline-block"
                       title={i.topic}

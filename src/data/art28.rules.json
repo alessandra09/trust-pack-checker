@@ -422,7 +422,7 @@
     },
     {
       "id": "P-LIABILITY",
-      "article": "n/a",
+      "article": "Good practice",
       "class": "practice",
       "topic": "T01",
       "title": "Data protection liability",
@@ -438,7 +438,7 @@
     },
     {
       "id": "P-AI-TRAIN",
-      "article": "n/a",
+      "article": "Good practice",
       "class": "practice",
       "topic": "T18",
       "title": "AI training on customer data",

@@ -1,0 +1,48 @@
+{
+  "owner": "Oleksandra Hordieieva",
+  "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+  "lastVerified": "2026-12-01",
+  "note": "Landing block '5 red flags in a DPA' (owner's approval 2026-12-01). Each flag points to an existing check in art28.rules.json; what the law says is that rule's own requirement text, so no new legal wording lives here.",
+  "flags": [
+    {
+      "id": "RF-BREACH",
+      "ruleId": "P-BREACH-TIME",
+      "flag": "Breach notice \"within 72 hours\" for the processor",
+      "lookFor": "A fixed 72-hour window for telling you about a breach. Art. 33(2) asks the processor for \"without undue delay\", while you have 72 hours, where feasible, to notify the authority under Art. 33(1).",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "lastVerified": "2026-12-01"
+    },
+    {
+      "id": "RF-SUB-PROCESSORS",
+      "ruleId": "A28-2",
+      "flag": "New sub-processors with no notice and no right to object",
+      "lookFor": "A general authorisation where the vendor can add or replace sub-processors without telling you first, or where you cannot object.",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "lastVerified": "2026-12-01"
+    },
+    {
+      "id": "RF-AUDIT",
+      "ruleId": "A28-3-h",
+      "flag": "Audits replaced by a certificate only",
+      "lookFor": "\"Audit\" means sending you a certificate or a summary report, with no audits or inspections by you or an auditor you choose.",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "lastVerified": "2026-12-01"
+    },
+    {
+      "id": "RF-DELETION",
+      "ruleId": "A28-3-g",
+      "flag": "No choice between deletion and return at the end",
+      "lookFor": "The vendor decides what happens to your data after the contract ends, or keeps copies \"as long as needed\" with no legal reason given.",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "lastVerified": "2026-12-01"
+    },
+    {
+      "id": "RF-OWN-PURPOSES",
+      "ruleId": "A28-3-a",
+      "flag": "Use of your data \"to improve our services\" or to train AI",
+      "lookFor": "Processing for the vendor's own purposes, such as product improvement or AI model training, beyond your documented instructions.",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "lastVerified": "2026-12-01"
+    }
+  ]
+}

@@ -146,7 +146,11 @@ export function App() {
             </a>
           ) : null}
           {state.step !== 'mode' ? (
-            <button type="button" className="btn-link" onClick={() => dispatch({ type: 'reset' })}>
+            <button
+              type="button"
+              className="btn-link whitespace-nowrap"
+              onClick={() => dispatch({ type: 'reset' })}
+            >
               {t('nav.startOver')}
             </button>
           ) : null}

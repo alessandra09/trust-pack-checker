@@ -5,6 +5,7 @@ import art28AsksRaw from './art28.asks.json'
 import art28Raw from './art28.rules.json'
 import consistencyRaw from './consistency.rules.json'
 import datesRaw from './dates.json'
+import redFlagsRaw from './redflags.json'
 import {
   aiQuestionsFileSchema,
   aiVendorFileSchema,
@@ -12,6 +13,7 @@ import {
   asksFileSchema,
   consistencyFileSchema,
   datesFileSchema,
+  redFlagsFileSchema,
   rulesFileSchema,
   topicsFileSchema,
 } from './schemas.ts'
@@ -19,6 +21,12 @@ import topicsRaw from './topics.json'
 
 // Parsed once at import; a malformed data file fails loudly at startup and in tests.
 export const art28 = rulesFileSchema.parse(art28Raw)
+/** How many checks come from Art. 28 itself and how many are good practice. Every count on the site,
+ *  in the reports and in the README comes from here (owner, 2026-12-01: one wording everywhere). */
+export const RULE_COUNTS = {
+  core: String(art28.rules.filter((r) => r.class === 'core').length),
+  practice: String(art28.rules.filter((r) => r.class !== 'core').length),
+}
 export const aiVendor = aiVendorFileSchema.parse(aiVendorRaw)
 export const onWeb = onWebFileSchema.parse(onWebRaw)
 export const art28Asks = asksFileSchema.parse(art28AsksRaw)
@@ -26,6 +34,7 @@ export const topics = topicsFileSchema.parse(topicsRaw)
 export const consistency = consistencyFileSchema.parse(consistencyRaw)
 export const aiQuestions = aiQuestionsFileSchema.parse(aiRaw)
 export const dates = datesFileSchema.parse(datesRaw)
+export const redFlags = redFlagsFileSchema.parse(redFlagsRaw)
 
 /** The "What to ask for" entry for an Art. 28 rule, if there is one. */
 export const askFor = (ruleId: string) => art28Asks.asks.find((a) => a.id === ruleId)

@@ -8,20 +8,26 @@ export function Passage({
   docName,
   query,
   quote,
+  tentative = false,
 }: {
   chunk: Chunk
   docName: string
   query: string
   quote?: string
+  tentative?: boolean
 }) {
+  // Markdown heading marks ("## 8.") from .md files are not part of the wording a reader quotes.
+  // Removing whole marks keeps every selection a substring of the original chunk for verifyQuote.
+  const shown = chunk.text.replace(/^#{1,6}\s+/gm, '')
+  const heading = chunk.heading?.replace(/^#{1,6}\s+/, '')
   return (
     <figure className="paper" data-chunk-id={chunk.id}>
       <figcaption className="mb-2 text-[14px] text-[var(--muted)]">
         {docName}
-        {chunk.heading ? ` · ${chunk.heading}` : ''} · {t('evidence.page')} {chunk.page}
+        {heading ? ` · ${heading}` : ''} · {t('evidence.page')} {chunk.page}
       </figcaption>
       <blockquote className="quote whitespace-pre-wrap">
-        <Highlight text={chunk.text} query={query} {...(quote ? { quote } : {})} />
+        <Highlight text={shown} query={query} tentative={tentative} {...(quote ? { quote } : {})} />
       </blockquote>
     </figure>
   )

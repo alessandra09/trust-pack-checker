@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { t } from '../i18n/t.ts'
+import { t, tf } from '../i18n/t.ts'
+import { RULE_COUNTS } from '../data/load.ts'
 import webm from '../assets/hero/hero-loop.webm'
 import mp4 from '../assets/hero/hero-loop.mp4'
 import poster from '../assets/hero/hero-poster.webp'
@@ -65,7 +66,7 @@ export function HeroLoop() {
       </div>
       <div className="flex items-start justify-between gap-4">
         <figcaption id={caption} className="text-[14px] text-[var(--muted)]">
-          {t('hero.loop.caption')}
+          {tf('hero.loop.caption', RULE_COUNTS)}
         </figcaption>
         <button type="button" className="btn-link flex-none text-[14px]" onClick={toggle}>
           {playing ? t('hero.loop.pause') : t('hero.loop.play')}

@@ -7,6 +7,7 @@ import { chunkById } from '../../app/analyze.ts'
 import type { Action } from '../../app/store.ts'
 import type { Analysis, ReviewAnswer } from '../../app/types.ts'
 import { Passage, readSelection } from './Passage.tsx'
+import { bestPassageIndex, bestSentence } from '../../core/qa/best.ts'
 import { ReviewActions } from './ReviewActions.tsx'
 
 type Props = { analysis: Analysis; qid: string; dispatch: (a: Action) => void; editRequest: number }
@@ -39,13 +40,25 @@ export function EvidencePanel({ analysis, qid, dispatch, editRequest }: Props) {
     dispatch({ type: 'evidence', id: qid, status: 'FOUND', evidence: [ev] })
   }
   const verified = a.evidence.filter((e) => e.verified)
+  const best = a.note === 'possible-passage' && a.status === 'PARTIAL'
+  // Without AI: the passage whose closest sentence shares the most question words goes first.
+  const plain = (text: string) => text.replace(/^#{1,6}\s+/gm, '')
+  const at = best
+    ? bestPassageIndex(
+        q.text,
+        a.passages.map((c) => plain(c.text)),
+      )
+    : -1
+  const top = at >= 0 ? a.passages[at] : undefined
+  const topQuote = top ? bestSentence(q.text, plain(top.text)) : undefined
+  const passages = top ? [top, ...a.passages.filter((c) => c !== top)] : a.passages
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <span className="font-mono text-[14px] text-[var(--muted)]">{q.qid}</span>
-          <StatusChip status={a.status} />
+          <StatusChip status={a.status} best={best} />
         </div>
         <h2 className="text-[18px] font-semibold">{q.text}</h2>
       </div>
@@ -135,16 +148,19 @@ export function EvidencePanel({ analysis, qid, dispatch, editRequest }: Props) {
         <section className="flex flex-col gap-3" aria-labelledby={`passages-${qid}`}>
           <div>
             <h3 id={`passages-${qid}`} className="font-semibold">
-              {t('evidence.passages')}
+              {best ? t('evidence.bestPassage') : t('evidence.passages')}
             </h3>
-            <p className="text-[14px] text-[var(--muted)]">{t('evidence.passagesHelp')}</p>
+            <p className="text-[14px] text-[var(--muted)]">
+              {best ? t('evidence.bestPassageHelp') : t('evidence.passagesHelp')}
+            </p>
           </div>
-          {a.passages.map((c) => (
+          {passages.map((c) => (
             <Passage
               key={c.id}
               chunk={c}
               docName={analysis.docNames[c.docId] ?? c.docId}
               query={q.text}
+              {...(c === top && topQuote ? { quote: topQuote, tentative: true } : {})}
             />
           ))}
           <div>
