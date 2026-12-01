@@ -1,4 +1,5 @@
 import { t } from '../i18n/t.ts'
+import { PageTag } from './PageTag.tsx'
 import { StatusChip } from './StatusChip.tsx'
 
 // Hero evidence card (site audit 2026-11-30): the one thing this tool does that others do not, shown
@@ -10,10 +11,10 @@ export function HeroEvidence() {
       <p className="hero-evidence-kicker">{t('bento.evidence.example')}</p>
       <p className="hero-evidence-q">{t('bento.evidence.question')}</p>
       <blockquote className="hero-evidence-quote">
-        “<mark className="quote-hl">{t('bento.evidence.quote')}</mark>”
+        “<span className="quote-hl">{t('bento.evidence.quote')}</span>”
       </blockquote>
       <div className="hero-evidence-foot">
-        <cite className="hero-evidence-src">{t('bento.evidence.source')}</cite>
+        <PageTag doc={t('bento.evidence.doc')} page={1} />
         <StatusChip status="FOUND" />
       </div>
       <p className="hero-evidence-check">

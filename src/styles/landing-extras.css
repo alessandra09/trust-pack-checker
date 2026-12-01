@@ -49,21 +49,13 @@
     justify-content: space-between;
     gap: var(--space-2) var(--space-3);
   }
-  .hero-evidence-src {
-    font-size: 13px;
-    font-style: normal;
-    color: var(--muted);
-  }
   .hero-evidence-check {
     font-size: 13px;
     color: var(--found-fg);
     border-top: 1px dashed var(--paper-rule);
     padding-top: var(--space-2);
   }
-  /* The "Found in text" chip lights up once the marker has crossed the quote. */
-  .hero-evidence .status-chip {
-    animation: chip-flash 300ms var(--ease) 900ms both;
-  }
+  /* The "Found in text" chip is stamped once the marker has crossed the quote (brand.css). */
   .motion-armed .hero-evidence:not(.is-visible) .status-chip {
     animation-play-state: paused;
   }
@@ -85,82 +77,61 @@
   }
 }
 
-/* Dark mode: the headline marker was a muddy olive (#5a4812) on the phone screenshot. A brighter
-   gold keeps the white headline readable (large text, 3:1) and reads as a highlighter. */
-:root.dark .hl::before {
-  background-color: #94720f;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) .hl::before {
-    background-color: #94720f;
-  }
-}
-
-/* Owner portrait (2026-12-01). The blue block behind the photo echoes the blue chair in her photo
-   and the site accent; in dark mode the photo is dimmed a little so it does not glare. */
+/* Owner portrait (owner's spec 2026-12-01): a rounded square (12 px), 96 px on phones and 120 px on
+   desktop, a 1 px hairline at most, cropped to her face and served at 2x. No ring, no offset block. */
 @layer components {
   .hero-byline {
     display: flex;
     align-items: center;
     gap: var(--space-3);
   }
+  /* Only the name is a link; the rest of the sentence is plain text in the normal colour. */
+  .byline-name {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 4px;
+  }
+  .byline-name:hover {
+    text-decoration-color: var(--accent);
+  }
   .hero-avatar {
     flex: none;
     width: 48px;
     height: 48px;
-    border-radius: 9999px;
+    border-radius: 10px;
     object-fit: cover;
-    box-shadow:
-      0 0 0 2px var(--bg),
-      0 0 0 4px var(--accent);
+    object-position: 50% 30%;
+    border: 1px solid var(--border);
   }
   .owner-card {
     display: grid;
-    gap: var(--space-8);
-    align-items: center;
+    gap: var(--space-6);
+    align-items: start;
     max-width: 760px;
   }
   .owner-photo {
-    position: relative;
     margin: 0;
-    width: min(260px, 70vw);
-  }
-  .owner-photo::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    transform: translate(14px, 14px);
-    border-radius: var(--radius-lg);
-    background: var(--accent-soft);
-    border: 1px solid var(--border);
   }
   .owner-photo img {
-    position: relative;
     display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
     object-fit: cover;
-    border-radius: var(--radius-lg);
+    object-position: 50% 30%;
     border: 1px solid var(--border);
-    box-shadow: var(--shadow-lg);
   }
   @media (min-width: 640px) {
     .owner-card {
-      grid-template-columns: 240px minmax(0, 1fr);
-      gap: var(--space-12);
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: var(--space-8);
     }
-    .owner-photo {
-      width: calc(100% - 14px);
+    .owner-photo img {
+      width: 120px;
+      height: 120px;
     }
-  }
-}
-:root.dark .owner-photo img {
-  filter: brightness(0.92);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) .owner-photo img {
-    filter: brightness(0.92);
   }
 }
 
@@ -169,10 +140,8 @@
 @layer components {
   .quote-hl.is-tentative {
     background-image: linear-gradient(
-      transparent 14%,
-      color-mix(in srgb, var(--quote-bg) 55%, transparent) 14%,
-      color-mix(in srgb, var(--quote-bg) 55%, transparent) 90%,
-      transparent 90%
+      color-mix(in srgb, var(--quote-bg) 55%, transparent),
+      color-mix(in srgb, var(--quote-bg) 55%, transparent)
     );
     text-decoration: underline dashed var(--muted);
     text-underline-offset: 3px;

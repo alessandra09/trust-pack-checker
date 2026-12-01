@@ -2,11 +2,14 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 // SPRINT3 task 1: the "What to ask for" panel under findings with something to fix.
-test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
-
+// Clipboard permissions exist only in Chromium; WebKit runs the rest and leaves the read-back out.
 test('a missing or partial clause offers "What to ask for", keyboard and axe clean', async ({
   page,
+  context,
+  browserName,
 }) => {
+  const canReadClipboard = browserName === 'chromium'
+  if (canReadClipboard) await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.getByRole('button', { name: 'Or try the vendor sample' }).click()
@@ -30,6 +33,7 @@ test('a missing or partial clause offers "What to ask for", keyboard and axe cle
     .analyze()
   expect(results.violations).toEqual([])
   await page.getByRole('button', { name: 'Copy as text' }).click()
+  if (!canReadClipboard) return
   const copied = await page.evaluate(() => navigator.clipboard.readText())
   expect(copied).toMatch(/^What to ask for: /)
   expect(copied).toContain('Draft wording:')

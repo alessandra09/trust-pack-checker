@@ -1,22 +1,25 @@
-// Carousel colours: the v1.x site palette (indigo accent), kept as is for the published carousels.
+// Carousel colours: the site's brand palette (owner's brand pass 2026-12-01, src/styles/tokens.css):
+// ink blue, marker yellow, paper cream, graphite text. Flat colours, no gradients.
 export const THEMES = {
   light: {
-    bg: '#fafafa',
-    surface: '#ffffff',
-    text: '#18181b',
-    muted: '#52525b',
-    accent: '#4f46e5',
-    soft: '#eef2ff',
-    border: '#e4e4e7',
+    bg: '#faf8f3',
+    surface: '#fffdf8',
+    text: '#1b1a17',
+    muted: '#5a564d',
+    accent: '#1e3a8a',
+    soft: '#e6ebf6',
+    border: '#e6e1d5',
+    marker: 'rgb(255 224 102 / 0.7)',
   },
   dark: {
-    bg: '#0f0f12',
-    surface: '#18181b',
-    text: '#f4f4f5',
-    muted: '#a1a1aa',
-    accent: '#a5b4fc',
-    soft: '#1e1b4b',
-    border: '#3f3f46',
+    bg: '#131417',
+    surface: '#1c1d21',
+    text: '#edebe6',
+    muted: '#a8a59d',
+    accent: '#9fb5ef',
+    soft: '#1d2642',
+    border: '#3c3f47',
+    marker: 'rgb(230 194 0 / 0.45)',
   },
 }
 export type Theme = (typeof THEMES)['light']

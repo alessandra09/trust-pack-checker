@@ -30,9 +30,9 @@ export function Highlight({
         const hit = /[\p{L}\p{N}]/u.test(part) && terms.has(stem(part))
         if (inQuote)
           return (
-            <mark key={i} className={tentative ? 'quote-hl is-tentative' : 'quote-hl'}>
+            <span key={i} className={tentative ? 'quote-hl is-tentative' : 'quote-hl'}>
               {part}
-            </mark>
+            </span>
           )
         if (hit)
           return (

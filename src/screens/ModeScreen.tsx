@@ -6,7 +6,7 @@ import { AUTHOR } from '../app/config.ts'
 import { Icon, type IconName } from '../components/Icon.tsx'
 import { RULE_COUNTS, onWeb } from '../data/load.ts'
 import { EvalResults } from '../components/EvalResults.tsx'
-import avatar from '../assets/owner/owner-avatar-96.webp'
+import { OWNER_PHOTO } from '../app/ownerPhoto.ts'
 import { HeroEvidence } from '../components/HeroEvidence.tsx'
 import { HeroLoop } from '../components/HeroLoop.tsx'
 import { FinalCta } from '../components/FinalCta.tsx'
@@ -72,19 +72,18 @@ export function ModeScreen({
               {t('mode.sampleNote')}
             </p>
             <p className="enter-2 hero-byline max-w-[560px] text-[15px] text-[var(--muted)]">
-              <img src={avatar} alt="" width={48} height={48} className="hero-avatar" />
-              {AUTHOR.linkedin ? (
-                <a
-                  href={AUTHOR.linkedin}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent)]"
-                >
-                  {tf('hero.builtBy', { name: AUTHOR.name })}
-                </a>
-              ) : (
-                tf('hero.builtBy', { name: AUTHOR.name })
-              )}
+              {OWNER_PHOTO ? (
+                <img
+                  src={OWNER_PHOTO.avatar}
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="hero-avatar"
+                />
+              ) : null}
+              <span>
+                <Byline />
+              </span>
             </p>
           </div>
           <div className="hero-visual">
@@ -188,5 +187,24 @@ export function ModeScreen({
       ) : null}
       <FinalCta />
     </div>
+  )
+}
+
+// "Built by {name}, who ...": only the name is a link (owner's iPhone review 2026-12-01), the rest
+// of the sentence stays plain text in the normal colour.
+function Byline() {
+  const [before = '', after = ''] = t('hero.builtBy').split('{name}')
+  return (
+    <>
+      {before}
+      {AUTHOR.linkedin ? (
+        <a href={AUTHOR.linkedin} target="_blank" rel="noreferrer noopener" className="byline-name">
+          {AUTHOR.name}
+        </a>
+      ) : (
+        AUTHOR.name
+      )}
+      {after}
+    </>
   )
 }

@@ -15,6 +15,7 @@ import {
   WidthType,
   type ICommentOptions,
   type ParagraphChild,
+  ShadingType,
 } from 'docx'
 import type { Evidence, Status } from '../core/types.ts'
 import { PROMPT_VERSION } from '../core/llm/prompts.ts'
@@ -57,14 +58,21 @@ const p = (text: string, opts: { bold?: string; muted?: boolean } = {}) =>
       new TextRun({ text, color: opts.muted ? '555555' : undefined }),
     ],
   })
+const MONO = 'Consolas'
 const h = (text: string, heading: (typeof HeadingLevel)[keyof typeof HeadingLevel]) =>
   new Paragraph({ text, heading })
 
 /** A verified quote with its source; unverified evidence prints nothing, as in the HTML report. */
 function quote(e: Evidence | undefined, comment?: number): Paragraph[] {
   if (!e?.verified) return []
-  const page = e.page > 0 ? `, ${t('report.page')} ${e.page}` : ''
-  const text = new TextRun({ text: `“${e.quote}”`, italics: true })
+  // Same brand language as the HTML report: the quote on a marker-yellow highlight, then a mono
+  // page tag "p. 7 · Document name" like a footnote.
+  const page = e.page > 0 ? `${tf('tag.page', { page: String(e.page) })} · ` : ''
+  const text = new TextRun({
+    text: `“${e.quote}”`,
+    italics: true,
+    shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'FFE98C' },
+  })
   const children: ParagraphChild[] =
     comment === undefined
       ? [text]
@@ -77,7 +85,10 @@ function quote(e: Evidence | undefined, comment?: number): Paragraph[] {
   return [
     new Paragraph({ children, indent: { left: 240 } }),
     new Paragraph({
-      children: [new TextRun({ text: `${e.docName}${page}`, size: 18, color: '555555' })],
+      children: [
+        new TextRun({ text: page, size: 18, color: '1E3A8A', font: MONO, bold: true }),
+        new TextRun({ text: e.docName, size: 18, color: '5A564D', font: MONO }),
+      ],
       indent: { left: 240 },
     }),
   ]

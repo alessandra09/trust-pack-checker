@@ -1,5 +1,15 @@
 # Changelog
 
+## iPhone Safari fixes and brand identity (2026-12-01, not deployed yet)
+
+- Header "Free review" button: shown and hidden with `display` only (the opacity and visibility fade left iOS Safari painting a blue pill with a black block in dark mode); its colours and text fill are set on the button; the sticky header has a solid background.
+- Hero quote card: the highlight is the background of the one text span (flat gradient band, swept with `background-size`), no `<mark>` and no `box-decoration-break`.
+- "Built by": only the name is a link; the rest is plain text.
+- Owner photo: 96 px (phone) / 120 px (desktop) rounded square, radius 12 px, 1 px hairline, square crop of the source at 2x. Not rendered when the source is missing or under 400 px (`src/core/owner/photo.ts`).
+- "proof." marker: theme marker colours (light #FFE066 at 70 %, dark #E6C200 at 45 %), lower 40 % of the letters, slight skew, rounded ends, one 400 ms sweep.
+- Brand: new logo (page corner with one highlighted line) in header, favicon, OG image, HTML and Word report, carousels; tokens ink blue, marker yellow, paper cream, graphite; IBM Plex Mono (OFL, Latin, 400 only, 15 KB) for citations, page tags and status labels; every quote has a mono page tag "p. 7 · Document"; "Found in text" chip stamps in (scale 0.96 to 1, 150 ms).
+- Tests: Playwright WebKit projects (iPhone 13, iPhone 14, desktop Safari) next to Chromium; `visual.spec.ts` checks the header button label is painted with 4.5:1 contrast in both themes, no text on a background of its own colour, the quote is one text layer, byline and photo rules, and takes screenshots at 360/390/768/1280 in light and dark. CI installs WebKit.
+
 ## Fixes for typical AI mistakes (2026-11-30)
 
 - Copy buttons said "Copied" even when the browser refused the copy (plain http, denied permission). They now say so and ask to copy by hand. Shared helper `src/app/clipboard.ts` + `useCopy`, with unit tests.
