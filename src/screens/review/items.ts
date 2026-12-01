@@ -10,6 +10,8 @@ export type Item = {
   topic: string
   reviewed: string
   followUp: boolean
+  /** Questionnaire answer from the no-AI path: a keyword match, shown as "Best passage found". */
+  best?: boolean
 }
 
 const topicName = (id: string) => topics.topics.find((t) => t.id === id)?.name ?? id
@@ -18,14 +20,20 @@ export function itemsFor(state: AppState): Item[] {
   const a = state.analysis
   if (!a) return []
   if (state.tab === 'vendor') {
+    // One answer can break two rules (audit 2026-11-30: V08 showed twice, looking like a duplicate),
+    // so a repeated question carries the rule title in front of it.
+    const perQid = new Map<string, number>()
+    for (const f of a.consistency) perQid.set(f.qid, (perQid.get(f.qid) ?? 0) + 1)
     return a.consistency.map((f) => {
       const row = a.vendorRows.find((r) => r.qid === f.qid)
+      const rule = consistency.rules.find((r) => r.id === f.ruleId)?.title ?? f.ruleId
+      const question = row?.question ?? f.qid
       return {
         id: f.id,
         label: f.qid,
-        text: row?.question ?? f.qid,
+        text: (perQid.get(f.qid) ?? 0) > 1 ? `${rule}: ${question}` : question,
         status: f.status,
-        topic: consistency.rules.find((r) => r.id === f.ruleId)?.title ?? f.ruleId,
+        topic: rule,
         reviewed: f.reviewed,
         followUp: !!f.followUp,
       }
@@ -54,6 +62,7 @@ export function itemsFor(state: AppState): Item[] {
             label: q.qid,
             text: q.text,
             status: ans.status,
+            best: ans.note === 'possible-passage',
             topic: topicName(ans.topic),
             reviewed: ans.reviewed,
             followUp: !!ans.followUp,

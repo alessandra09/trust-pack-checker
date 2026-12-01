@@ -2,7 +2,18 @@ import { contentTerms } from '../core/qa/terms.ts'
 import { stem } from '../core/search/stem.ts'
 
 // Renders passage text with the question's meaningful words highlighted, and an optional exact quote marked.
-export function Highlight({ text, query, quote }: { text: string; query: string; quote?: string }) {
+export function Highlight({
+  text,
+  query,
+  quote,
+  tentative = false,
+}: {
+  text: string
+  query: string
+  quote?: string
+  /** A keyword match shown as "Best passage found": marked, but drawn apart from verified quotes. */
+  tentative?: boolean
+}) {
   const terms = contentTerms(query)
   const qStart = quote ? text.toLowerCase().indexOf(quote.toLowerCase()) : -1
   const parts = text.split(/([\p{L}\p{N}]+)/u)
@@ -19,7 +30,7 @@ export function Highlight({ text, query, quote }: { text: string; query: string;
         const hit = /[\p{L}\p{N}]/u.test(part) && terms.has(stem(part))
         if (inQuote)
           return (
-            <mark key={i} className="quote-hl">
+            <mark key={i} className={tentative ? 'quote-hl is-tentative' : 'quote-hl'}>
               {part}
             </mark>
           )

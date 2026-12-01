@@ -240,7 +240,7 @@ test('landing discloses costs and the person behind it, with no placeholder quot
     /linkedin\.com\/in\//,
   )
   await expect(page.getByRole('heading', { name: 'On the web' })).toHaveCount(0)
-  await expect(page.locator('img[src$="owner.jpg"]')).toHaveCount(0)
+  await expect(page.getByRole('img', { name: 'Portrait of Oleksandra Hordieieva' })).toBeVisible()
   await expect(
     page
       .getByRole('navigation', { name: 'Site', exact: true })

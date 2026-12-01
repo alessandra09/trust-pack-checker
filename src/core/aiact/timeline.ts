@@ -32,3 +32,10 @@ export function daysUntil(date: string, today: string): number {
     (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000,
   )
 }
+
+/** The reader's own calendar date as YYYY-MM-DD. toISOString() gives the UTC date, which is a day
+ *  behind for a reader in Kyiv between midnight and 02:00 (site audit 2026-11-30). */
+export function localDate(now: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`
+}

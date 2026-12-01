@@ -172,3 +172,23 @@ export type AiFlag = z.infer<typeof aiQuestionsFileSchema>['flags'][number]
 export type ActDate = z.infer<typeof datesFileSchema>['dates'][number]
 export type Ask = z.infer<typeof askSchema>
 export type AiVendorRule = z.infer<typeof aiVendorRuleSchema>
+
+// "5 red flags in a DPA" landing block: each flag points to an existing Art. 28 check (ruleId).
+export const redFlagsFileSchema = z.object({
+  owner: z.string().min(1),
+  source: z.url(),
+  lastVerified: isoDate,
+  note: z.string().min(1),
+  flags: z
+    .array(
+      z.object({
+        id: z.string().regex(/^RF-[A-Z-]+$/),
+        ruleId: z.string().min(1),
+        flag: z.string().min(10),
+        lookFor: z.string().min(20),
+        source: z.url(),
+        lastVerified: isoDate,
+      }),
+    )
+    .length(5),
+})

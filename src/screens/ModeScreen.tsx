@@ -4,12 +4,15 @@ import { useHeaderCta, useReveal } from '../app/useReveal.ts'
 import type { Mode } from '../app/types.ts'
 import { AUTHOR } from '../app/config.ts'
 import { Icon, type IconName } from '../components/Icon.tsx'
-import { art28, onWeb } from '../data/load.ts'
+import { RULE_COUNTS, onWeb } from '../data/load.ts'
 import { EvalResults } from '../components/EvalResults.tsx'
+import avatar from '../assets/owner/owner-avatar-96.webp'
+import { HeroEvidence } from '../components/HeroEvidence.tsx'
 import { HeroLoop } from '../components/HeroLoop.tsx'
 import { FinalCta } from '../components/FinalCta.tsx'
 import { PilotOffer } from '../components/PilotOffer.tsx'
 import { WhyNow } from '../components/WhyNow.tsx'
+import { RedFlags } from '../components/RedFlags.tsx'
 import { CostsBlock, OnWebBlock, OwnerBlock } from '../components/TrustBlocks.tsx'
 import { href, PAGE_PATH, SAMPLE_REPORT_PATH } from '../pages/paths.ts'
 
@@ -21,11 +24,7 @@ const PROOF: { icon: IconName; text: () => string }[] = [
   // 12 checks come from Art. 28 itself, the rest are good practice: say so rather than "20 Art. 28".
   {
     icon: 'file',
-    text: () =>
-      tf('proof.rules', {
-        core: String(art28.rules.filter((r) => r.class === 'core').length),
-        practice: String(art28.rules.filter((r) => r.class !== 'core').length),
-      }),
+    text: () => tf('proof.rules', RULE_COUNTS),
   },
   { icon: 'check', text: () => t('proof.verbatim') },
 ]
@@ -72,7 +71,8 @@ export function ModeScreen({
               {' · '}
               {t('mode.sampleNote')}
             </p>
-            <p className="enter-2 max-w-[560px] text-[15px] text-[var(--muted)]">
+            <p className="enter-2 hero-byline max-w-[560px] text-[15px] text-[var(--muted)]">
+              <img src={avatar} alt="" width={48} height={48} className="hero-avatar" />
               {AUTHOR.linkedin ? (
                 <a
                   href={AUTHOR.linkedin}
@@ -87,7 +87,10 @@ export function ModeScreen({
               )}
             </p>
           </div>
-          <HeroLoop />
+          <div className="hero-visual">
+            <HeroEvidence />
+            <HeroLoop />
+          </div>
         </div>
       </section>
 
@@ -127,6 +130,10 @@ export function ModeScreen({
       </section>
 
       <div className="reveal section page-wrap">
+        <RedFlags />
+      </div>
+
+      <div className="reveal section page-wrap">
         <WhyNow />
       </div>
 
@@ -162,17 +169,17 @@ export function ModeScreen({
         </div>
       </section>
 
-      <div className="reveal section page-wrap">
+      {/* Desktop: results and costs side by side, so the lower half is not a column of text on the
+          left with empty space on the right (audit 2026-12-01). The person comes before the ask. */}
+      <div className="reveal section page-wrap duo">
         <EvalResults />
-      </div>
-      <div className="reveal section page-wrap">
         <CostsBlock />
       </div>
       <div className="reveal section page-wrap">
-        <PilotOffer />
+        <OwnerBlock />
       </div>
       <div className="reveal section page-wrap">
-        <OwnerBlock />
+        <PilotOffer />
       </div>
       {onWeb.quotes.length ? (
         <div className="reveal section page-wrap">

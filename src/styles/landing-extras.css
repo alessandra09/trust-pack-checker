@@ -1,0 +1,272 @@
+/* Landing additions from the site audits (2026-11-30, 2026-12-01): hero evidence card, owner
+   portrait, red flags, small fixes. Kept out of index.css, which
+   is already long. Mobile: the card sits above the screen recording, fully readable. Desktop: it
+   overlaps the recording's top left edge like a note pinned to the screen. */
+@layer components {
+  .hero-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+  .hero-evidence {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border: 1px solid var(--paper-rule);
+    border-left: 4px solid var(--accent);
+    box-shadow: var(--shadow-lg);
+    overflow-wrap: anywhere;
+  }
+  .hero-evidence-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-evidence-q {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .hero-evidence-quote {
+    margin: 0;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .hero-evidence-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+  }
+  .hero-evidence-src {
+    font-size: 13px;
+    font-style: normal;
+    color: var(--muted);
+  }
+  .hero-evidence-check {
+    font-size: 13px;
+    color: var(--found-fg);
+    border-top: 1px dashed var(--paper-rule);
+    padding-top: var(--space-2);
+  }
+  /* The "Found in text" chip lights up once the marker has crossed the quote. */
+  .hero-evidence .status-chip {
+    animation: chip-flash 300ms var(--ease) 900ms both;
+  }
+  .motion-armed .hero-evidence:not(.is-visible) .status-chip {
+    animation-play-state: paused;
+  }
+  @media (min-width: 1024px) {
+    .hero-visual {
+      gap: 0;
+    }
+    .hero-evidence {
+      z-index: 1;
+      width: min(400px, 88%);
+      margin-left: -2rem;
+      margin-bottom: -2.5rem;
+    }
+  }
+
+  /* Small buttons that sit alone on a line get a 24px or larger tap area (WCAG 2.5.8). */
+  button.btn-link {
+    min-height: 24px;
+  }
+}
+
+/* Dark mode: the headline marker was a muddy olive (#5a4812) on the phone screenshot. A brighter
+   gold keeps the white headline readable (large text, 3:1) and reads as a highlighter. */
+:root.dark .hl::before {
+  background-color: #94720f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .hl::before {
+    background-color: #94720f;
+  }
+}
+
+/* Owner portrait (2026-12-01). The blue block behind the photo echoes the blue chair in her photo
+   and the site accent; in dark mode the photo is dimmed a little so it does not glare. */
+@layer components {
+  .hero-byline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .hero-avatar {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 4px var(--accent);
+  }
+  .owner-card {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+    max-width: 760px;
+  }
+  .owner-photo {
+    position: relative;
+    margin: 0;
+    width: min(260px, 70vw);
+  }
+  .owner-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(14px, 14px);
+    border-radius: var(--radius-lg);
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+  }
+  .owner-photo img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+  @media (min-width: 640px) {
+    .owner-card {
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--space-12);
+    }
+    .owner-photo {
+      width: calc(100% - 14px);
+    }
+  }
+}
+:root.dark .owner-photo img {
+  filter: brightness(0.92);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .owner-photo img {
+    filter: brightness(0.92);
+  }
+}
+
+/* "Best passage found": the closest sentence is marked, but with a dashed underline and a lighter
+   fill, so it never looks like a verified quote. */
+@layer components {
+  .quote-hl.is-tentative {
+    background-image: linear-gradient(
+      transparent 14%,
+      color-mix(in srgb, var(--quote-bg) 55%, transparent) 14%,
+      color-mix(in srgb, var(--quote-bg) 55%, transparent) 90%,
+      transparent 90%
+    );
+    text-decoration: underline dashed var(--muted);
+    text-underline-offset: 3px;
+  }
+}
+
+/* "5 red flags in a DPA" (2026-12-01): numbered cards like margin notes on a contract. */
+@layer components {
+  .flags {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr);
+    counter-reset: none;
+  }
+  @media (min-width: 768px) {
+    .flags {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .flags {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .flag-card {
+      grid-column: span 2;
+    }
+    .flag-card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+  }
+  .flag-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--conflict-fg);
+  }
+  .flag-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .flag-num {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    line-height: 1;
+    color: var(--conflict-fg);
+  }
+  .flag-article {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--surface-2);
+    border-radius: 9999px;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+  .flag-law {
+    margin-top: auto;
+    font-size: 14px;
+    border-top: 1px dashed var(--border);
+    padding-top: var(--space-3);
+  }
+  .flag-law summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 24px;
+  }
+  .flag-law p {
+    margin-top: var(--space-2);
+    color: var(--muted);
+  }
+}
+
+@layer components {
+  .duo {
+    display: grid;
+    gap: var(--section, 4rem);
+  }
+  @media (min-width: 1024px) {
+    .duo {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-12);
+      align-items: start;
+    }
+    .duo > section:last-child {
+      padding: var(--space-8);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+  }
+}

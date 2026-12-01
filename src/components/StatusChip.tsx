@@ -10,14 +10,27 @@ const STYLE: Record<Status, { icon: string; cls: string }> = {
   NEEDS_HUMAN: { icon: '?', cls: 'bg-[var(--human-bg)] text-[var(--human-fg)]' },
 }
 
-export function StatusChip({ status, count }: { status: Status; count?: number }) {
-  const s = STYLE[status]
+// No-AI answers that are only a keyword match (owner's approval 2026-12-01): "Best passage found",
+// blue like search hits, never the green of a verified quote. The status itself stays PARTIAL.
+const BEST = { icon: '→', cls: 'bg-[var(--hit-bg)] text-[var(--text)]' }
+
+export function StatusChip({
+  status,
+  count,
+  best = false,
+}: {
+  status: Status
+  count?: number
+  best?: boolean
+}) {
+  const isBest = best && status === 'PARTIAL'
+  const s = isBest ? BEST : STYLE[status]
   return (
     <span
       className={`status-chip inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[14px] font-medium whitespace-nowrap ${s.cls}`}
     >
       <span aria-hidden="true">{s.icon}</span>
-      {t(`status.${status}`)}
+      {isBest ? t('status.BEST_PASSAGE') : t(`status.${status}`)}
       {count !== undefined ? <span className="tabular-nums">· {count}</span> : null}
     </span>
   )
