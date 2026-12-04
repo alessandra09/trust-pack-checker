@@ -8,6 +8,7 @@ import { CasesPage } from './CasesPage.tsx'
 import { Art28Page, QuestionnairePage } from './GuidePages.tsx'
 import { PilotPage } from './PilotPage.tsx'
 import { ReviewPage } from './ReviewPage.tsx'
+import { EuDealsPage, EuPackPage } from './EuDealsPage.tsx'
 import { TextPage } from './TextPage.tsx'
 
 export type StaticPage = {
@@ -41,7 +42,13 @@ export function staticPages(
     page('questionnaire', 'page.questionnaire.title', 'page.questionnaire.description', () => (
       <QuestionnairePage />
     )),
-    ...(paid ? [page('review', 'review.title', 'review.description', () => <ReviewPage />)] : []),
+    ...(paid
+      ? [
+          page('review', 'review.title', 'review.description', () => <ReviewPage />),
+          page('euDeals', 'eu.title', 'eu.description', () => <EuDealsPage />),
+          page('euPack', 'eu.pack.title', 'eu.pack.description', () => <EuPackPage />),
+        ]
+      : []),
     ...(shown.length > 0
       ? [page('cases', 'cases.title', 'cases.description', () => <CasesPage cases={shown} />)]
       : []),

@@ -10,7 +10,16 @@ export const BASE: string = (import.meta as Meta).env?.BASE_URL ?? nodeBase ?? '
 export const SITE_URL = 'https://alessandra09.github.io/trust-pack-checker/'
 
 export type PageId =
-  'pilot' | 'privacy' | 'terms' | 'about' | 'art28' | 'questionnaire' | 'review' | 'cases'
+  | 'pilot'
+  | 'privacy'
+  | 'terms'
+  | 'about'
+  | 'art28'
+  | 'questionnaire'
+  | 'review'
+  | 'cases'
+  | 'euDeals'
+  | 'euPack'
 
 export const PAGE_PATH: Record<PageId, string> = {
   pilot: 'pilot/',
@@ -23,6 +32,9 @@ export const PAGE_PATH: Record<PageId, string> = {
   review: 'review/',
   /** Case studies (SPRINT4): built only when an approved case exists. */
   cases: 'cases/',
+  /** Procurement Readiness Pack (SPRINT4 task 8): built only when PAID_OFFERS_VISIBLE is true. */
+  euDeals: 'eu-deals/',
+  euPack: 'eu-deals/sample-pack/',
 }
 
 export const SAMPLE_REPORT_PATH = 'sample-report/'

@@ -34,6 +34,9 @@ paid is visible on the site until step 8.
 9. **Older pilot one-pager** (`docs/pilot-kit/09_one_pager.html`) has a speed claim in its title. SPRINT4 allows no time claims without measured data. Replace with the new offer sheet
    (10) or change the title? Answer: [REPLACE / KEEP]
 
+10. **Procurement Readiness Pack price** (`/eu-deals`). The page uses the sprint's default "from USD 250 for the first pilot clients, then from USD 400" (`src/data/eudeals.json`). Keep or set your own? Answer: [KEEP / PRICES]
+11. **Ukrainian version of `/eu-deals`.** Not made: legal text is not machine-translated. Write it yourself if you want one.
+
 ## Turning paid offers on (after 1 to 4 are answered and you say "yes")
 
 1. GitHub repository > Settings > Secrets and variables > Actions > Variables: add

@@ -1,5 +1,10 @@
 # Changelog
 
+## Sprint 4, task 8: Procurement Readiness Pack (2026-12-04, not deployed)
+
+- `/eu-deals` (flag on only): offer for non-EU SaaS and IT outsourcing teams whose EU clients ask for a DPA, a sub-processor list or a security questionnaire. Problem sentence, fixed four-part scope, "from USD 250 for the first pilot clients, then from USD 400" (`src/data/eudeals.json`), 3 to 5 working days, what it is not, how it works, what I need from you, one primary button "Request a pilot" (prefilled email). Linked from `/review`.
+- `/eu-deals/sample-pack/`: the pack for a fictional company, built by `buildPack` (`src/core/pack/pack.ts`) only from the intake in `src/data/sample-eu-pack.json`; every missing fact reads "To be confirmed by your technical team". Starter record follows the Art. 30(2) GDPR field list; part 1 links to the DPA sample report. Labelled "Synthetic sample, not a real client." at the top and bottom.
+
 ## Sprint 4: paid review service, behind a switch (2026-12-04, not deployed)
 
 - Safety switch: build flag `PAID_OFFERS_VISIBLE` (default off). Off, the landing page and footer render byte for byte as on the live site (baseline test); `/review` and the paid sample are not built. The deploy build reads the repository variable `PAID_OFFERS_VISIBLE`; CI also builds and tests the "on" state on every run.

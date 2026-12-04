@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "note": "Fictional client for the Procurement Readiness Pack sample (SPRINT4 task 8). Every company, name and address is invented. Facts not listed here appear in the pack as gaps.",
+  "company": "Larchwood Labs (fictional)",
+  "ropa": {
+    "processor": {
+      "text": "Larchwood Labs LLC, Kyiv, Ukraine. Contact: privacy@larchwood.example. No data protection officer appointed.",
+      "source": "Intake form, question 1"
+    },
+    "categories": {
+      "text": "Hosting and support of a project management service: account data of customer staff, content users upload, support tickets.",
+      "source": "Intake form, question 4"
+    },
+    "transfers": {
+      "text": "Data is hosted in the EEA. Support engineers in Ukraine reach it remotely.",
+      "source": "Intake form, question 6"
+    }
+  },
+  "subprocessors": [
+    {
+      "name": "Cloudharbor Hosting GmbH (fictional)",
+      "purpose": "Hosting",
+      "location": "Germany",
+      "safeguard": "Not needed: EEA",
+      "contract": "DPA signed 2025-03-01"
+    },
+    {
+      "name": "Mailwick Inc. (fictional)",
+      "purpose": "Transactional email",
+      "location": "United States",
+      "contract": "Vendor DPA accepted online"
+    },
+    {
+      "name": "Deskline Support Ltd (fictional)",
+      "purpose": "Support ticket system",
+      "location": "Ireland",
+      "safeguard": "Not needed: EEA"
+    }
+  ],
+  "facts": {
+    "hosting": {
+      "text": "Cloudharbor Hosting, Frankfurt region, Germany.",
+      "source": "Architecture note, section 2"
+    },
+    "encryptionInTransit": {
+      "text": "TLS 1.2 or higher on all public endpoints.",
+      "source": "Security policy, section 4"
+    },
+    "mfa": {
+      "text": "Yes. Production access needs an authenticator app or a hardware key.",
+      "source": "Security policy, section 6"
+    },
+    "breachNotice": {
+      "text": "Without undue delay and within 48 hours of becoming aware of it.",
+      "source": "Larchwood DPA, section 9"
+    },
+    "aiTraining": {
+      "text": "No. Customer data is not used to train AI or machine learning models.",
+      "source": "Larchwood DPA, section 12"
+    },
+    "privacyContact": { "text": "privacy@larchwood.example", "source": "Intake form, question 1" }
+  }
+}

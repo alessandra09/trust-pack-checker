@@ -130,3 +130,14 @@ Internal link check passes for both builds. Spellcheck passes.
 Lighthouse (mobile, production build, 2026-12-04; performance, accessibility, best practices, SEO): landing 94 / 100 / 96 / 100 with the flag on and 94 / 100 / 96 / 100 with it off (same build machine, so the 94 is this machine, not this sprint; 2026-11-30 measured 93 to 100 on the same page); `/review` 99 / 100 / 96 / 100; paid sample report 100 / 100 / 100 / 82, the same as the existing sample report (standalone report file without a meta description). Best practices stays at 96 for the known CSP issue item.
 
 Screenshots (flag on) at 360, 768 and 1280 px, light, plus dark at 1280: `docs/design/sprint4/`.
+
+### Sprint 4, task 8 (2026-12-04)
+
+| Check                                                                                                                                                                                                                | Result |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Flag off: no `/eu-deals` or sample pack page, no link (unit + e2e)                                                                                                                                                   | PASS   |
+| `/eu-deals`: one primary button, every USD price preceded by "from", disclaimers, "Not a security audit", axe clean and no horizontal scroll at 360, 768, 1280 px                                                    | PASS   |
+| Sample pack: every answer is a supplied fact or the gap text (8 gaps); the page shows exactly `buildPack` output; a client who supplied nothing gets only gaps; label top and bottom; axe clean at 360, 768, 1280 px | PASS   |
+| Banned words (verified, compliant, certified, guaranteed, safe, approved, expert) on both pages                                                                                                                      | PASS   |
+
+Lighthouse mobile: `/eu-deals` 99 / 100 / 96 / 100, sample pack 98 / 100 / 96 / 100. First run found two axe issues, fixed: a footer link wrapped into a too-small tap target at 768 px (the link now lives on `/review`, footer unchanged), and scrollable table wrappers (tables now wrap their text). Screenshots: `docs/design/sprint4/eu-*.png`.

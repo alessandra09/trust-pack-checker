@@ -9,6 +9,12 @@ export function reviewMailto(email: string = AUTHOR.email): string {
   return `mailto:${email}?subject=${q(t('review.mail.subject'))}&body=${q(t('review.mail.body'))}`
 }
 
+/** Procurement Readiness Pack pilot request (SPRINT4 task 8). */
+export function euDealsMailto(email: string = AUTHOR.email): string {
+  const q = (s: string) => encodeURIComponent(s)
+  return `mailto:${email}?subject=${q(t('eu.mail.subject'))}&body=${q(t('eu.mail.body'))}`
+}
+
 export type Offer = (typeof offers.offers)[number]
 
 /** "from EUR 149 per document": a price is never shown without "from" (SPRINT4 section 1). */

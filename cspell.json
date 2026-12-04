@@ -39,7 +39,12 @@
     "Ridgeway",
     "subline",
     "SUBPROC",
-    "yesnounknown"
+    "yesnounknown",
+    "Larchwood",
+    "Cloudharbor",
+    "Mailwick",
+    "Deskline",
+    "subprocessors"
   ],
   "//": "words: real terms and names. ignoreWords: ids, i18n keys and fictional sample company names."
 }

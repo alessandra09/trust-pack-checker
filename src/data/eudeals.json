@@ -1,0 +1,80 @@
+{
+  "owner": "Oleksandra Hordieieva",
+  "decided": "2026-12-04",
+  "note": "Procurement Readiness Pack (SPRINT4 task 8). Prices are the sprint's default text until the owner sets them; shown only when PAID_OFFERS_VISIBLE is true.",
+  "price": { "currency": "USD", "pilotFrom": 250, "from": 400 },
+  "turnaroundWorkingDays": { "min": 3, "max": 5 },
+  "gapText": "To be confirmed by your technical team",
+  "ropa": {
+    "article": "Art. 30(2) GDPR (records kept by a processor)",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "lastVerified": "2026-12-04",
+    "fields": [
+      {
+        "id": "processor",
+        "label": "Name and contact details of the processor, its representative and data protection officer, if any"
+      },
+      {
+        "id": "controllers",
+        "label": "Name and contact details of each controller on whose behalf the processor acts"
+      },
+      {
+        "id": "categories",
+        "label": "Categories of processing carried out on behalf of each controller"
+      },
+      {
+        "id": "transfers",
+        "label": "Transfers to a third country or an international organisation, and the safeguards"
+      },
+      {
+        "id": "security",
+        "label": "General description of the technical and organisational security measures, where possible"
+      }
+    ]
+  },
+  "registerColumns": ["name", "purpose", "location", "safeguard", "contract"],
+  "questions": [
+    { "id": "EQ1", "text": "Where is customer data stored and hosted?", "fact": "hosting" },
+    { "id": "EQ2", "text": "Is customer data encrypted at rest?", "fact": "encryptionAtRest" },
+    {
+      "id": "EQ3",
+      "text": "Is customer data encrypted in transit?",
+      "fact": "encryptionInTransit"
+    },
+    {
+      "id": "EQ4",
+      "text": "Do staff need multi-factor authentication to reach production systems?",
+      "fact": "mfa"
+    },
+    {
+      "id": "EQ5",
+      "text": "How quickly do you tell customers about a personal data breach?",
+      "fact": "breachNotice"
+    },
+    {
+      "id": "EQ6",
+      "text": "Do you have a written incident response plan?",
+      "fact": "incidentPlan"
+    },
+    {
+      "id": "EQ7",
+      "text": "How often is customer data backed up, and where are backups kept?",
+      "fact": "backups"
+    },
+    {
+      "id": "EQ8",
+      "text": "Do you use customer data to train AI or machine learning models?",
+      "fact": "aiTraining"
+    },
+    {
+      "id": "EQ9",
+      "text": "Which security audit reports or certifications can you share?",
+      "fact": "audits"
+    },
+    {
+      "id": "EQ10",
+      "text": "Who is your contact for data protection questions?",
+      "fact": "privacyContact"
+    }
+  ]
+}

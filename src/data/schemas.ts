@@ -255,3 +255,52 @@ export const caseSchema = z
 
 export const casesFileSchema = z.array(caseSchema)
 export type Case = z.infer<typeof caseSchema>
+
+// Procurement Readiness Pack (SPRINT4 task 8). The RoPA field list follows Art. 30(2) GDPR.
+const supplied = z.object({ text: z.string().min(3), source: z.string().min(3) })
+export type Supplied = z.infer<typeof supplied>
+
+export const euDealsFileSchema = z.object({
+  owner: z.string().min(1),
+  decided: isoDate,
+  note: z.string().min(1),
+  price: z.object({
+    currency: z.enum(['USD', 'EUR']),
+    pilotFrom: z.number().int().positive(),
+    from: z.number().int().positive(),
+  }),
+  turnaroundWorkingDays: z.object({ min: z.number().int().positive(), max: z.number().int() }),
+  gapText: z.string().min(10),
+  ropa: z.object({
+    article: z.string().min(5),
+    source: z.url(),
+    lastVerified: isoDate,
+    fields: z.array(z.object({ id: z.string().min(2), label: z.string().min(10) })).min(1),
+  }),
+  registerColumns: z.array(z.enum(['name', 'purpose', 'location', 'safeguard', 'contract'])),
+  questions: z
+    .array(
+      z.object({ id: z.string().regex(/^EQ\d+$/), text: z.string().min(10), fact: z.string() }),
+    )
+    .min(1),
+})
+
+/** What a client supplied for the pack: only these facts may appear as answers. */
+export const packIntakeSchema = z.object({
+  synthetic: z.boolean(),
+  note: z.string().min(1),
+  company: z.string().min(1),
+  ropa: z.record(z.string(), supplied),
+  subprocessors: z.array(
+    z.object({
+      name: z.string().min(2),
+      purpose: z.string().optional(),
+      location: z.string().optional(),
+      safeguard: z.string().optional(),
+      contract: z.string().optional(),
+    }),
+  ),
+  facts: z.record(z.string(), supplied),
+})
+export type PackIntake = z.infer<typeof packIntakeSchema>
+export type EuDeals = z.infer<typeof euDealsFileSchema>

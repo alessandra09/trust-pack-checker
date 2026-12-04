@@ -56,6 +56,13 @@ Acceptance: flag off equals current page; flag on shows the changes; snapshot te
 
 Link check, spellcheck, axe, Lighthouse, screenshots at 360, 768, 1280 in `docs/design/`. Update README, CHANGELOG, `docs/QA_REPORT.md` for tasks 1 to 6, and `docs/OWNER_TODO.md`.
 
+### Task 8. Offer page for SaaS and IT outsourcing teams that sell to the EU (`/eu-deals`, behind the same flag)
+
+Audience: founders, CEOs and COOs of Ukrainian and other non-EU SaaS or IT outsourcing companies whose EU clients ask for a DPA, a sub-processor list or a security questionnaire before signing. Language: English page; the owner may add a Ukrainian version later (do not machine-translate legal text).
+Content: (a) one-sentence problem: "Your EU client's procurement team is waiting for your data protection paperwork." (b) The offer "Procurement Readiness Pack", fixed scope, delivered in 3 to 5 working days, from a stated price (owner sets; default text "from USD 250 for the first pilot clients, then from USD 400"): 1. check of your DPA (or the client's DPA) against Art. 28 with a quote and page for every finding, and what to ask for; 2. a starter Record of Processing Activities from information you provide; 3. a sub-processor register template filled with what you provide; 4. a structured answer bank for security questionnaires, built ONLY from facts and documents you give us, with every gap marked "to be confirmed by your technical team". (c) "What this is not": not legal advice, not a certification, not a security audit, no statement about your technical controls that you have not supplied. (d) How it works in four steps and what we need from you. (e) One primary button "Request a pilot" (mailto with prefilled subject). (f) Sample pack page using synthetic data, clearly labelled.
+Honesty rules: no "verified", "compliant", "certified", "guaranteed"; no claim about security expertise; no client names or case numbers until real and approved.
+Acceptance: hidden when the flag is off; one primary button per viewport; axe clean; Lighthouse held; sample pack content equals what a client would receive; forbidden-word test passes.
+
 ## 4. Stop conditions and final report
 
 Stop and ask only for: a new dependency, a legal wording decision, or a failing check you cannot fix in two attempts. Final report (maximum 20 lines): what shipped per task (one line each), Lighthouse scores, what is behind the flag, blockers, and what the owner must do (maximum five items). Do not deploy until the owner says yes.

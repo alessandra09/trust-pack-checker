@@ -76,7 +76,7 @@ Export, then "Report (Word, with comments)", gives the same report as the HTML e
 
 Sprint 4 adds a paid review offer: the `/review` page, "from" prices in `src/data/offers.json`, a
 paid sample report (`content/sample-dpa-review/`, served at `/sample-report/`), and a hidden case
-study page built from `src/data/cases.json`. All of it is behind the build flag
+study page built from `src/data/cases.json`, plus `/eu-deals` (Procurement Readiness Pack for non-EU teams selling to the EU) with a synthetic sample pack. All of it is behind the build flag
 `PAID_OFFERS_VISIBLE` (default off). Off, the site is the free tool and free pilot, byte for byte
 as before (unit test against `tests/unit/baseline/`). Build with `PAID_OFFERS_VISIBLE=true npm run
 build` to see it locally; the deployed site uses the repository variable of the same name. The
