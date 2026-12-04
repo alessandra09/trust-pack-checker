@@ -51,7 +51,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <a href="#main" className="skip-link">
         {t('nav.skip')}
       </a>
-      <header className="app-header flex items-center gap-4 px-6 py-3">
+      <header className="app-header flex items-center gap-3 px-4 py-3 min-[420px]:gap-4 min-[420px]:px-6">
         <a
           href={BASE}
           className="flex min-w-0 items-center gap-2.5 text-[16px] font-semibold tracking-tight whitespace-nowrap"
@@ -85,9 +85,9 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export function PageTitle({ children }: { children: ReactNode }) {
-  return <h1 className="text-[32px] leading-tight font-semibold tracking-tight">{children}</h1>
+  return <h1 className="page-title">{children}</h1>
 }
 
 export function H2({ children }: { children: ReactNode }) {
-  return <h2 className="pt-4 text-[20px] font-semibold">{children}</h2>
+  return <h2 className="page-h2">{children}</h2>
 }

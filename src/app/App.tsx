@@ -109,8 +109,8 @@ export function App() {
       <a href="#main" className="skip-link">
         {t('nav.skip')}
       </a>
-      <header className="app-header flex items-center gap-4 px-6 py-3">
-        <span className="flex min-w-0 items-center gap-2.5 text-[16px] font-semibold tracking-tight whitespace-nowrap">
+      <header className="app-header flex items-center gap-3 px-4 py-3 min-[420px]:gap-4 min-[420px]:px-6">
+        <span className="flex min-w-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight whitespace-nowrap min-[420px]:text-[16px]">
           <BrandMark size={28} />
           {t('app.name')}
         </span>

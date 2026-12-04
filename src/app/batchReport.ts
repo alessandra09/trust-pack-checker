@@ -2,7 +2,7 @@ import { statusOf, totals, STATUSES, type BatchRow } from '../core/batch/batch.t
 import type { Status } from '../core/types.ts'
 import { art28 } from '../data/load.ts'
 import { t, type MessageKey } from '../i18n/t.ts'
-import { whatToAsk } from './report.ts'
+import { REPORT_FONTS, whatToAsk } from './report.ts'
 
 // Batch HTML report (SPRINT3 task 2): self-contained, no script, every value escaped.
 const esc = (s: string) =>
@@ -51,7 +51,7 @@ export function buildBatchReport(rows: BatchRow[], measured: string, date: strin
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>${esc(t('batch.title'))}</title>
-<style>body{font:14px/1.5 system-ui,sans-serif;margin:24px;color:#1b1a17}table{border-collapse:collapse;font-size:12px}th,td{border:1px solid #cfc8b8;padding:4px 6px;text-align:left;vertical-align:top}.NOT_FOUND{background:#e7e5e0}.CONFLICT{background:#fbe0dc}.PARTIAL{background:#fbefc9}.FOUND{background:#dcf2e3}.muted{color:#5a564d}.wta{margin:6px 0}</style></head><body>
+<style>body{font:14px/1.5 ${REPORT_FONTS.sans};margin:24px;color:#1b1a17}h1,h2,h3{font-family:${REPORT_FONTS.serif};font-weight:600}table{border-collapse:collapse;font-size:12px}th,td{border:1px solid #cfc8b8;padding:4px 6px;text-align:left;vertical-align:top}.NOT_FOUND{background:#e7e5e0}.CONFLICT{background:#fbe0dc}.PARTIAL{background:#fbefc9}.FOUND{background:#dcf2e3}.muted{color:#5a564d}.wta{margin:6px 0}</style></head><body>
 <h1>${esc(t('batch.title'))}</h1>
 <p class="muted">${esc(t('report.date'))}: ${esc(date)}</p>
 <p>${esc(measured)}</p>

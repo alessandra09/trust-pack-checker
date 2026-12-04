@@ -72,7 +72,13 @@ export function ReviewScreen({
     onEdit: () => setEditRequest((n) => n + 1),
     onHelp: () => setHelp(true),
   })
+  // Keep the selected row in view when it changes (keys j/k), but not for the first automatic
+  // selection: on a phone the page itself scrolls, and that jumped past the summary and tabs.
+  const prevSelected = useRef(state.selected)
   useEffect(() => {
+    const prev = prevSelected.current
+    prevSelected.current = state.selected
+    if (!prev || prev === state.selected) return
     document
       .querySelector(`[data-item-id="${CSS.escape(state.selected ?? '')}"]`)
       ?.scrollIntoView({ block: 'nearest' })

@@ -21,7 +21,7 @@ export function ShortcutsDialog({ open, onClose }: { open: boolean; onClose: () 
   }, [open])
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby="shortcuts-title" className="dialog">
-      <h2 id="shortcuts-title" className="text-[18px] font-semibold">
+      <h2 id="shortcuts-title" className="ui-title text-[18px] font-semibold">
         {t('shortcuts.title')}
       </h2>
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">

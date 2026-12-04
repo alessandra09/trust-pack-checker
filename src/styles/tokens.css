@@ -43,17 +43,27 @@
   --shadow-lg: 0 2px 4px rgb(40 32 16 / 0.05), 0 18px 40px rgb(40 32 16 / 0.08);
   --glow: rgb(30 58 138 / 0.08);
 
-  /* Type: serif for headlines, sans for UI and body, system mono only for keys and ids. */
+  /* Type system (typography pass 2026-12-04): three self-hosted families on every page.
+     Serif (Source Serif 4) = editorial headings: every h1 and h2, big numbers, quotes.
+     Sans (Inter) = body, UI, buttons, h3 and smaller panel titles (.ui-title).
+     Mono (IBM Plex Mono) = citations, page tags, status labels, keys and ids. */
   --font-serif: 'Source Serif 4', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  /* Self-hosted mono, only for citations, page tags and status labels. */
-  --font-cite: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-cite: var(--font-mono);
+  /* One scale for every page (fluid between 390 and 1280 px). */
+  --text-xs: 13px;
   --text-sm: 14px;
   --text-md: 16px;
   --text-lg: 20px;
+  --text-h3: 1.125rem;
+  --text-h2-page: clamp(1.375rem, 2.2vw, 1.625rem);
+  --text-h2: clamp(1.625rem, 3vw, 2.125rem);
+  --text-h1: clamp(2rem, 4.6vw, 3.25rem);
   --text-display: clamp(2.5rem, 5.2vw, 4.25rem);
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
 
   /* Spacing (4 px base), layout, radius */
   --space-1: 4px;

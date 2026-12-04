@@ -60,7 +60,7 @@ export function EvidencePanel({ analysis, qid, dispatch, editRequest }: Props) {
           <span className="font-mono text-[14px] text-[var(--muted)]">{q.qid}</span>
           <StatusChip status={a.status} best={best} />
         </div>
-        <h2 className="text-[18px] font-semibold">{q.text}</h2>
+        <h2 className="ui-title text-[18px] font-semibold">{q.text}</h2>
       </div>
 
       {a.libraryAnswer ? (

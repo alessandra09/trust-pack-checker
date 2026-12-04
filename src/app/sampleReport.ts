@@ -24,5 +24,6 @@ export function sampleReport(dpaText: string, answersCsv: string): string {
     documents: [DPA, ANSWERS],
     date: SAMPLE_REPORT_DATE,
     sample: { backHref: '../' },
+    webFonts: true,
   })
 }

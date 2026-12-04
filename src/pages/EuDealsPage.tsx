@@ -36,11 +36,11 @@ export function EuDealsPage() {
   return (
     <>
       <PageTitle>{t('eu.title')}</PageTitle>
-      <p className="text-[20px] font-medium">{t('eu.problem')}</p>
+      <p className="lede">{t('eu.problem')}</p>
       <p>{t('eu.audience')}</p>
       <p className="font-medium">{t('review.disclaimer')}</p>
       <div className="tile glass gap-2">
-        <p className="text-[20px] font-semibold">{euPrice()}</p>
+        <p className="price-line">{euPrice()}</p>
         <p className="text-[14px] text-[var(--muted)]">
           {tf('eu.turnaround', {
             min: String(euDeals.turnaroundWorkingDays.min),

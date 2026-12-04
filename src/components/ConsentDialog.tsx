@@ -23,7 +23,7 @@ export function ConsentDialog({ estimate, onSend, onNoAi }: Props) {
       aria-labelledby="consent-title"
       className="dialog max-w-lg"
     >
-      <h2 id="consent-title" className="text-[18px] font-semibold">
+      <h2 id="consent-title" className="ui-title text-[18px] font-semibold">
         {t('consent.title')}
       </h2>
       <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-[14px]">

@@ -46,7 +46,7 @@ function Sources() {
 function Cta({ title, body }: { title: MessageKey; body: MessageKey }) {
   return (
     <section className="tile glass mt-4 gap-2">
-      <h2 className="text-[20px] font-semibold">{t(title)}</h2>
+      <h2 className="page-h2 !pt-0">{t(title)}</h2>
       <p>{t(body)}</p>
       <a href={BASE} className="btn-primary self-start">
         {t('page.art28.ctaLink')}

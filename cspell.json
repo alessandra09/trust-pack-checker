@@ -29,9 +29,14 @@
     "aiact",
     "aivendor",
     "Brightpath",
+    "Cloudharbor",
+    "Deskline",
     "euai",
     "EUREP",
     "Harbourline",
+    "Larchwood",
+    "lede",
+    "Mailwick",
     "mosscap",
     "Northwind",
     "onweb",
@@ -39,12 +44,9 @@
     "Ridgeway",
     "subline",
     "SUBPROC",
-    "yesnounknown",
-    "Larchwood",
-    "Cloudharbor",
-    "Mailwick",
-    "Deskline",
-    "subprocessors"
+    "subprocessors",
+    "wght",
+    "yesnounknown"
   ],
   "//": "words: real terms and names. ignoreWords: ids, i18n keys and fictional sample company names."
 }

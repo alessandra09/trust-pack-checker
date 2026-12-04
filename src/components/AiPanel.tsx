@@ -15,7 +15,7 @@ export function AiPanel({ enabled, onEnabled, apiKey, onKey, remember, onRemembe
   const ids = { title: useId(), key: useId(), warn: useId() }
   return (
     <section className="panel p-5" aria-labelledby={ids.title}>
-      <h2 id={ids.title} className="font-semibold">
+      <h2 id={ids.title} className="ui-title font-semibold">
         {t('ai.title')}
       </h2>
       <p className="mt-1 text-[14px] text-[var(--muted)]">{t('ai.body')}</p>
