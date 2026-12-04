@@ -32,6 +32,8 @@ test.describe('paid offers off (default)', () => {
     await expect(page.locator('body')).not.toContainText(/EUR \d/)
     await page.goto('/sample-report/')
     await expect(page.locator('body')).not.toContainText('Synthetic sample, not a real client')
+    await page.goto('/eu-deals/')
+    await expect(page.getByRole('heading', { name: 'Procurement Readiness Pack' })).toHaveCount(0)
   })
 })
 
@@ -73,4 +75,24 @@ test.describe('paid offers on', () => {
     await page.getByRole('link', { name: 'Download the sample report (HTML)' }).click()
     expect((await download).suggestedFilename()).toBe('trust-pack-checker-sample-dpa-review.html')
   })
+
+  for (const width of [360, 768, 1280]) {
+    test(`/eu-deals and its sample pack at ${width}px: one primary button, axe clean`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('/eu-deals/')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Procurement Readiness Pack')
+      await expect(page.locator('.btn-primary')).toHaveCount(1)
+      const href = (await page.locator('.btn-primary').getAttribute('href')) ?? ''
+      expect(href).toMatch(/^mailto:oleksandrahordieieva\+pilot@gmail\.com\?subject=Procurement/)
+      await axeClean(page)
+      await page.getByRole('link', { name: 'See a sample pack' }).click()
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        'Sample Procurement Readiness Pack',
+      )
+      await expect(page.getByText('To be confirmed by your technical team').first()).toBeVisible()
+      await axeClean(page)
+    })
+  }
 })

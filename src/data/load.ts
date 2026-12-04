@@ -8,10 +8,14 @@ import datesRaw from './dates.json'
 import redFlagsRaw from './redflags.json'
 import casesRaw from './cases.json'
 import offersRaw from './offers.json'
+import euDealsRaw from './eudeals.json'
+import sampleEuPackRaw from './sample-eu-pack.json'
 import {
   aiQuestionsFileSchema,
   aiVendorFileSchema,
   casesFileSchema,
+  euDealsFileSchema,
+  packIntakeSchema,
   offersFileSchema,
   type Case,
   onWebFileSchema,
@@ -42,6 +46,9 @@ export const dates = datesFileSchema.parse(datesRaw)
 export const redFlags = redFlagsFileSchema.parse(redFlagsRaw)
 export const offers = offersFileSchema.parse(offersRaw)
 export const cases = casesFileSchema.parse(casesRaw)
+export const euDeals = euDealsFileSchema.parse(euDealsRaw)
+/** The fictional client behind the Procurement Readiness Pack sample (SPRINT4 task 8). */
+export const sampleEuPack = packIntakeSchema.parse(sampleEuPackRaw)
 
 /** Cases the client agreed to show (SPRINT4 task 3). The /cases page and its links need one or more. */
 export const approvedCases = (list: Case[] = cases): Case[] => list.filter((c) => c.approved)

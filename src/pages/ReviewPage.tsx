@@ -3,7 +3,7 @@ import { EmailLine } from '../components/EmailLine.tsx'
 import { priceLabel, reviewMailto, turnaroundLabel } from '../app/reviewRequest.ts'
 import { t, tf, type MessageKey } from '../i18n/t.ts'
 import { H2, PageTitle } from './Layout.tsx'
-import { href, SAMPLE_REPORT_FILE, SAMPLE_REPORT_PATH } from './paths.ts'
+import { href, PAGE_PATH, SAMPLE_REPORT_FILE, SAMPLE_REPORT_PATH } from './paths.ts'
 
 // Request-a-review page (SPRINT4 task 1). Rendered only when PAID_OFFERS_VISIBLE is true
 // (src/pages/registry.tsx). One primary button on the page; every price says "from".
@@ -73,6 +73,12 @@ export function ReviewPage({ retentionConfirmed = offers.retentionConfirmed }) {
         <span className="text-[14px] text-[var(--muted)]">·</span>{' '}
         <a href={href(SAMPLE_REPORT_FILE)} download className="btn-link">
           {t('review.sampleDownload')}
+        </a>
+      </p>
+      <p>
+        {t('review.euLead')}{' '}
+        <a href={href(PAGE_PATH.euDeals)} className="btn-link">
+          {t('review.euLink')}
         </a>
       </p>
       <p className="font-medium">{t('review.disclaimer')}</p>
