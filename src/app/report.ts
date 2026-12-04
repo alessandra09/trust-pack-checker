@@ -16,8 +16,12 @@ export type ReportInput = {
   mode: Mode
   documents: string[]
   date: string
-  /** Sample report only: banner text and a link back to the site. */
-  sample?: { backHref: string }
+  /** Sample report only: banner text and a link back to the site (none in a downloaded copy). */
+  sample?: { backHref?: string; banner?: MessageKey }
+  /** Paid review (SPRINT4): "Reviewed by {name} using Trust Pack Checker." under the title. */
+  reviewedBy?: string
+  /** Printed on every page, top and bottom (SPRINT4 sample: "Synthetic sample, not a real client."). */
+  pageLabel?: MessageKey
 }
 
 const esc = (s: string) =>
@@ -109,7 +113,15 @@ function asksSection(a: Analysis): string {
   return `<ol>${[...new Set(asks)].map((q) => `<li>${esc(q)}</li>`).join('')}</ol>`
 }
 
-export function buildReport({ analysis: a, mode, documents, date, sample }: ReportInput): string {
+export function buildReport({
+  analysis: a,
+  mode,
+  documents,
+  date,
+  sample,
+  reviewedBy,
+  pageLabel,
+}: ReportInput): string {
   const vendor = mode === 'client'
   const all = [
     ...a.findings.map((f) => f.status),
@@ -131,22 +143,27 @@ export function buildReport({ analysis: a, mode, documents, date, sample }: Repo
     !vendor && a.questions.length > 0 ? section(tx('report.answersTitle'), answersSection(a)) : '',
     section(tx('notChecked.title'), `<p>${tx('notChecked.body')}</p>`),
   ]
+  const back = sample?.backHref ? ` <a href="${esc(sample.backHref)}">${tx('report.back')}</a>` : ''
   const banner = sample
-    ? `<p class="banner">${tx('report.sampleBanner')} <a href="${esc(sample.backHref)}">${tx('report.back')}</a></p>`
+    ? `<p class="banner">${tx(sample.banner ?? 'report.sampleBanner')}${back}</p>`
+    : ''
+  const label = pageLabel ? `<p class="pagelabel">${tx(pageLabel)}</p>` : ''
+  const reviewer = reviewedBy
+    ? `\n<p class="reviewer">${esc(tf('report.reviewedBy', { name: reviewedBy }))}</p>`
     : ''
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>${tx('report.title')}</title>
-<style>${STYLE}</style></head><body>
-${banner}
-<header><h1>${LOGO}${tx('report.title')}</h1>
+<style>${STYLE}${reviewedBy || pageLabel ? PAID_STYLE : ''}</style></head><body>
+${label}${banner}
+<header><h1>${LOGO}${tx('report.title')}</h1>${reviewer}
 <p class="muted">${tx('report.date')}: ${esc(date)} · ${tx('report.mode')}: ${tx(vendor ? 'report.mode.client' : 'report.mode.company')}</p>
 <p class="muted">${tx('report.documents')}: ${documents.map(esc).join(', ')}</p>${a.runMs !== undefined ? `\n<p class="muted">${esc(tf('run.measured', { s: seconds(a.runMs) }))}</p>` : ''}
 <p class="muted">${esc(tf('report.version', { tool: TOOL_VERSION, prompt: PROMPT_VERSION }))}</p>
 <p class="note">${tx('report.disclaimer')} ${tx('report.method')}</p></header>
 ${parts.filter(Boolean).join('\n')}
-<footer class="muted">${tx('report.disclaimer')}</footer>
+<footer class="muted">${tx('report.disclaimer')}</footer>${pageLabel ? `\n<p class="pagelabel every">${tx(pageLabel)}</p>` : ''}
 </body></html>
 `
 }
@@ -175,3 +192,9 @@ cite{display:block;margin-top:2px;font:12px/1.5 ui-monospace,'SF Mono',Menlo,Con
 article{border-bottom:1px solid #e6e1d5;padding-bottom:8px}footer{margin-top:32px;font-size:12px}
 @media (max-width:600px){body{padding:0 12px}th,td{padding:6px 4px;overflow-wrap:anywhere}td:nth-child(2){white-space:normal}.pair{grid-template-columns:1fr}}
 @media print{body{margin:0;max-width:none;background:#fff}.banner a{display:none}article,tr,blockquote{break-inside:avoid}h2{break-after:avoid}.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`
+
+// Paid review extras (SPRINT4), added only to reports that use them so earlier reports stay the same.
+// The bottom label repeats on every printed page.
+const PAID_STYLE = `
+.pagelabel{font:500 12px/1.5 ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:#5a564d;text-transform:uppercase;letter-spacing:.04em;margin:8px 0}.reviewer{font-weight:600;margin:4px 0}
+@media print{.every{position:fixed;bottom:0;left:0;right:0;margin:0;background:#fff;text-align:center}body{padding-bottom:24px}}`
