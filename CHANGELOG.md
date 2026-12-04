@@ -1,5 +1,16 @@
 # Changelog
 
+## Sprint 4: paid review service, behind a switch (2026-12-04, not deployed)
+
+- Safety switch: build flag `PAID_OFFERS_VISIBLE` (default off). Off, the landing page and footer render byte for byte as on the live site (baseline test); `/review` and the paid sample are not built. The deploy build reads the repository variable `PAID_OFFERS_VISIBLE`; CI also builds and tests the "on" state on every run.
+- `/review`: what you get, the three offers with "from" prices and turnaround (`src/data/offers.json`), how it works in four steps, what stays private (the retention promise stays hidden until the owner confirms it), FAQ, one primary button "Request a review" that opens a prefilled email.
+- Paid sample report: the tool's HTML export of a fictional DPA from `eval/fixtures/batch35` (3 pages), with the reviewer's selections recorded in `content/sample-dpa-review/review.json` and checked word for word, the line "Reviewed by Oleksandra Hordieieva using Trust Pack Checker", and "Synthetic sample, not a real client" at the top and bottom (repeated on every printed page). Page at `/sample-report/` plus a file to download (flag on only).
+- Case studies: `src/data/cases.json` (empty) with schema validation, `/cases` page and footer link only when an approved case exists; `permissionRef` is never rendered. Template and permission email in `docs/pilot-kit/CASE_TEMPLATE.md`.
+- Legal drafts (not published): `docs/legal-drafts/PAID_REVIEW_TERMS.md` and `PAID_REVIEW_PRIVACY.md`, liability marked "TO BE REVIEWED BY A LAWYER", owner fields in brackets.
+- Pilot kit: offer sheet (HTML + one-page PDF), "How much?" reply, invoice template (FOP, EUR or USD, no tax advice), review tracker with the Sprint 4 columns.
+- Landing (flag on): "Paid reviews" text link under the hero; "What it costs" says pilot reviews are free for feedback and written permission to quote, paid reviews from EUR 149 per document.
+- `docs/OWNER_TODO.md`: nine questions (retention days, refund policy, lawyer sign-off on the 20 rules, invoice timing and more) and how to turn the switch on.
+
 ## iPhone Safari fixes and brand identity (2026-12-01, not deployed yet)
 
 - Header "Free review" button: shown and hidden with `display` only (the opacity and visibility fade left iOS Safari painting a blue pill with a black block in dark mode); its colours and text fill are set on the button; the sticky header has a solid background.
