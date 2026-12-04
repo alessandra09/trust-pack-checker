@@ -31,8 +31,17 @@ jobs:
       - run: npm run e2e
         env:
           BASE_PATH: /
+      # SPRINT4 safety switch: the paid offer build is checked on every run, but the site is built
+      # with it only when the repository variable PAID_OFFERS_VISIBLE is "true" (owner's switch).
+      - name: Paid offers on (build, links, e2e)
+        run: npm run build && npm run check-links && npx playwright test paid.spec.ts --project=chromium
+        env:
+          BASE_PATH: /
+          PAID_OFFERS_VISIBLE: 'true'
       - name: Build for GitHub Pages
         run: npm run build
+        env:
+          PAID_OFFERS_VISIBLE: ${{ vars.PAID_OFFERS_VISIBLE }}
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

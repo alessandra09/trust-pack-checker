@@ -15,6 +15,7 @@ import { WhyNow } from '../components/WhyNow.tsx'
 import { RedFlags } from '../components/RedFlags.tsx'
 import { CostsBlock, OnWebBlock, OwnerBlock } from '../components/TrustBlocks.tsx'
 import { href, PAGE_PATH, SAMPLE_REPORT_PATH } from '../pages/paths.ts'
+import { PAID_OFFERS_VISIBLE } from '../app/flags.ts'
 
 // Landing (DESIGN2 section 4, owner's conversion pass, redesign 2026-11-30): hero with a loop of the
 // real app and two equal calls to action, proof strip, how it works, why now (AI Act dates), use
@@ -38,10 +39,13 @@ export function ModeScreen({
   onMode,
   onSample,
   onBatch,
+  paid = PAID_OFFERS_VISIBLE,
 }: {
   onMode: (m: Mode) => void
   onSample: (m: Mode) => void
   onBatch: () => void
+  /** SPRINT4 safety switch: paid review link and prices. */
+  paid?: boolean
 }) {
   const root = useRef<HTMLDivElement>(null)
   const ctas = useRef<HTMLDivElement>(null)
@@ -71,6 +75,13 @@ export function ModeScreen({
               {' · '}
               {t('mode.sampleNote')}
             </p>
+            {paid ? (
+              <p className="enter-2 text-[14px]">
+                <a href={href(PAGE_PATH.review)} className="btn-link">
+                  {t('nav.paid')}
+                </a>
+              </p>
+            ) : null}
             <p className="enter-2 hero-byline max-w-[560px] text-[15px] text-[var(--muted)]">
               {OWNER_PHOTO ? (
                 <img
@@ -172,7 +183,7 @@ export function ModeScreen({
           left with empty space on the right (audit 2026-12-01). The person comes before the ask. */}
       <div className="reveal section page-wrap duo">
         <EvalResults />
-        <CostsBlock />
+        <CostsBlock paid={paid} />
       </div>
       <div className="reveal section page-wrap">
         <OwnerBlock />
