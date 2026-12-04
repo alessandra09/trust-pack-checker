@@ -15,3 +15,7 @@ eval/packs/pack-n3/docs/dpa.md
 # written by npm run eval
 eval/results/latest.json
 eval/fixtures/batch35/
+content/sample-dpa-review/index.html
+content/sample-dpa-review/download.html
+SPRINT4.md
+tests/unit/baseline/

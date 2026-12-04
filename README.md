@@ -72,6 +72,18 @@ Export, then "Report (Word, with comments)", gives the same report as the HTML e
 - Status colours from the HTML report are not carried over; the status is written as text.
 - Checked on 2026-11-28: the file passes validation against the Office Open XML schemas (ISO/IEC 29500 plus Microsoft's Word 2010 and 2012 extensions); every comment has a matching start, end and reference; it reopens in python-docx and in LibreOffice 24.2 with all comments, including comments inside table cells, and survives a LibreOffice save. It has not yet been opened in Microsoft Word itself.
 
+## Paid reviews (behind a switch)
+
+Sprint 4 adds a paid review offer: the `/review` page, "from" prices in `src/data/offers.json`, a
+paid sample report (`content/sample-dpa-review/`, served at `/sample-report/`), and a hidden case
+study page built from `src/data/cases.json`. All of it is behind the build flag
+`PAID_OFFERS_VISIBLE` (default off). Off, the site is the free tool and free pilot, byte for byte
+as before (unit test against `tests/unit/baseline/`). Build with `PAID_OFFERS_VISIBLE=true npm run
+build` to see it locally; the deployed site uses the repository variable of the same name. The
+case study page appears only when `cases.json` holds a case with `approved: true`. Drafts of the
+paid review terms are in `docs/legal-drafts/` (not published); open questions for the owner are in
+`docs/OWNER_TODO.md`.
+
 ## Limits and privacy
 
 See [docs/LIMITATIONS.md](docs/LIMITATIONS.md), [docs/PRIVACY.md](docs/PRIVACY.md) and [docs/METHOD.md](docs/METHOD.md).

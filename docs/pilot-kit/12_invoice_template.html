@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Invoice [NUMBER]</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'"
+    />
+    <!--
+      Invoice template for paid reviews (SPRINT4 task 5). Every [FIELD IN CAPITALS] is for the owner
+      to fill. This template gives no tax advice: ask your accountant which tax notes, codes and
+      bank details an invoice from your FOP to a foreign client must carry.
+      Fill it, then print to PDF (A4) from the browser.
+    -->
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm;
+      }
+      body {
+        font:
+          13px/1.5 system-ui,
+          sans-serif;
+        color: #1b1a17;
+        max-width: 760px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: 24px;
+        margin: 0 0 12px;
+      }
+      .fill {
+        background: #fff6d1;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 6px 8px;
+        border-bottom: 1px solid #e6e1d5;
+        vertical-align: top;
+      }
+      th {
+        font-size: 12px;
+        color: #5a564d;
+      }
+      .total td {
+        font-weight: 600;
+        border-bottom: 2px solid #1b1a17;
+      }
+      h2 {
+        font-size: 13px;
+        text-transform: uppercase;
+        color: #5a564d;
+        margin: 0 0 4px;
+      }
+      p {
+        margin: 2px 0;
+      }
+      @media print {
+        .fill {
+          background: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Invoice <span class="fill">[NUMBER]</span></h1>
+    <p>Date: <span class="fill">[YYYY-MM-DD]</span></p>
+    <p>Due date: <span class="fill">[YYYY-MM-DD]</span></p>
+
+    <div class="grid" style="margin-top: 16px">
+      <div>
+        <h2>From</h2>
+        <p>FOP <span class="fill">[FULL NAME AS REGISTERED]</span></p>
+        <p>Tax number: <span class="fill">[TAX NUMBER]</span></p>
+        <p>Address: <span class="fill">[REGISTERED ADDRESS]</span></p>
+        <p>Email: oleksandrahordieieva+pilot@gmail.com</p>
+      </div>
+      <div>
+        <h2>Bill to</h2>
+        <p><span class="fill">[CLIENT COMPANY NAME]</span></p>
+        <p>Address: <span class="fill">[CLIENT ADDRESS]</span></p>
+        <p>VAT or company number: <span class="fill">[IF THE CLIENT GAVE ONE]</span></p>
+        <p>Contact: <span class="fill">[NAME, EMAIL]</span></p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Quantity</th>
+          <th>Unit price</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Checklist-based DPA review, report delivered on
+            <span class="fill">[YYYY-MM-DD]</span>, as quoted on
+            <span class="fill">[QUOTE DATE]</span>
+          </td>
+          <td><span class="fill">[N]</span> documents</td>
+          <td><span class="fill">[PRICE]</span></td>
+          <td><span class="fill">[AMOUNT]</span></td>
+        </tr>
+        <tr class="total">
+          <td colspan="3">Total</td>
+          <td><span class="fill">[TOTAL]</span> <span class="fill">[EUR or USD]</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Payment details</h2>
+    <p>Currency: <span class="fill">[EUR or USD]</span></p>
+    <p>Beneficiary: <span class="fill">[ACCOUNT NAME]</span></p>
+    <p>IBAN: <span class="fill">[IBAN FOR THIS CURRENCY]</span></p>
+    <p>
+      Bank: <span class="fill">[BANK NAME, ADDRESS]</span> SWIFT/BIC:
+      <span class="fill">[SWIFT]</span>
+    </p>
+    <p>
+      Intermediary bank, if your bank needs one:
+      <span class="fill">[DETAILS OR DELETE THIS LINE]</span>
+    </p>
+    <p>Payment reference: Invoice <span class="fill">[NUMBER]</span></p>
+    <p style="margin-top: 12px">
+      <span class="fill">[TAX NOTE, IF YOUR ACCOUNTANT SAYS ONE IS NEEDED]</span>
+    </p>
+    <p style="margin-top: 12px">
+      The service is a checklist-based review of what the document says. It is not legal advice and
+      not a certification.
+    </p>
+  </body>
+</html>

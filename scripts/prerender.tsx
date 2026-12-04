@@ -1,9 +1,10 @@
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { Layout } from '../src/pages/Layout.tsx'
-import { SAMPLE_REPORT_PATH, SITE_URL } from '../src/pages/paths.ts'
+import { SAMPLE_REPORT_FILE, SAMPLE_REPORT_PATH, SITE_URL } from '../src/pages/paths.ts'
+import { PAID_OFFERS_VISIBLE } from '../src/app/flags.ts'
 import { STATIC_PAGES } from '../src/pages/registry.tsx'
 import { headTags } from '../src/pages/head.ts'
 
@@ -30,6 +31,13 @@ for (const p of STATIC_PAGES) {
 }
 rmSync('dist/pages.html')
 
+// SPRINT4 task 2: with paid offers on, /sample-report/ is the paid DPA review sample, plus a copy to
+// download. With the flag off the free pilot sample from public/ stays as it was.
+if (PAID_OFFERS_VISIBLE) {
+  copyFileSync('content/sample-dpa-review/index.html', `dist/${SAMPLE_REPORT_PATH}index.html`)
+  copyFileSync('content/sample-dpa-review/download.html', `dist/${SAMPLE_REPORT_FILE}`)
+}
+
 // Sitemap: the landing page, every static page and the sample report.
 const paths = ['', ...STATIC_PAGES.map((p) => p.path), SAMPLE_REPORT_PATH]
 writeFileSync(
@@ -38,4 +46,6 @@ writeFileSync(
     .map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`)
     .join('\n')}\n</urlset>\n`,
 )
-process.stdout.write(`prerendered ${STATIC_PAGES.length} pages for ${SITE_URL}\n`)
+process.stdout.write(
+  `prerendered ${STATIC_PAGES.length} pages for ${SITE_URL} (paid offers ${PAID_OFFERS_VISIBLE ? 'on' : 'off'})\n`,
+)

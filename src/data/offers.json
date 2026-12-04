@@ -1,0 +1,30 @@
+{
+  "owner": "Oleksandra Hordieieva",
+  "decided": "2026-12-04",
+  "note": "Prices are hypotheses from SPRINT4.md section 1 and are always shown as 'from'. Shown only when PAID_OFFERS_VISIBLE is true.",
+  "currency": "EUR",
+  "offers": [
+    {
+      "id": "dpa-review",
+      "fromPrice": 149,
+      "unit": "document",
+      "documents": 1,
+      "turnaroundHours": 48
+    },
+    {
+      "id": "batch-10",
+      "fromPrice": 590,
+      "unit": "batch",
+      "documents": 10,
+      "turnaroundHours": null
+    },
+    {
+      "id": "readiness",
+      "fromPrice": 199,
+      "unit": "document",
+      "documents": 1,
+      "turnaroundHours": null
+    }
+  ],
+  "retentionConfirmed": false
+}

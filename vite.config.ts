@@ -53,6 +53,8 @@ function fontPreloadPlugin(): Plugin {
 // BASE_PATH lets GitHub Pages serve the app from /<repo>/.
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
+  // PAID_OFFERS_VISIBLE (SPRINT4 safety switch, src/app/flags.ts) reaches import.meta.env.
+  envPrefix: ['VITE_', 'PAID_OFFERS_VISIBLE'],
   plugins: [react(), tailwindcss(), cspPlugin(), landingHeadPlugin(), fontPreloadPlugin()],
   build: {
     // pages.html is the template for the prerendered static pages (scripts/prerender.tsx).

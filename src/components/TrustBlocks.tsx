@@ -1,5 +1,7 @@
 import { AUTHOR } from '../app/config.ts'
-import { onWeb } from '../data/load.ts'
+import { PAID_OFFERS_VISIBLE } from '../app/flags.ts'
+import { offers, onWeb } from '../data/load.ts'
+import { href, PAGE_PATH } from '../pages/paths.ts'
 import { t, tf } from '../i18n/t.ts'
 import { OWNER_PHOTO } from '../app/ownerPhoto.ts'
 
@@ -10,7 +12,8 @@ import { OWNER_PHOTO } from '../app/ownerPhoto.ts'
 // colours untouched. A small rounded square with a hairline border (owner's spec 2026-12-01); left out
 // entirely when the source is missing or under 400 px (src/core/owner/photo.ts).
 
-export function CostsBlock() {
+export function CostsBlock({ paid = PAID_OFFERS_VISIBLE }: { paid?: boolean }) {
+  if (paid) return <PaidCosts />
   return (
     <section aria-labelledby="costs-title" className="flex max-w-[640px] flex-col gap-3">
       <span className="kicker">{t('costs.kicker')}</span>
@@ -27,6 +30,32 @@ export function CostsBlock() {
               {AUTHOR.email}
             </a>
           ) : null}
+        </li>
+      </ul>
+    </section>
+  )
+}
+
+// SPRINT4 task 6 (flag on): tool free, pilot free for feedback and permission to quote, paid from
+// the lowest "from" price per document in src/data/offers.json.
+function PaidCosts() {
+  const from = Math.min(
+    ...offers.offers.filter((o) => o.unit === 'document').map((o) => o.fromPrice),
+  )
+  return (
+    <section aria-labelledby="costs-title" className="flex max-w-[640px] flex-col gap-3">
+      <span className="kicker">{t('costs.kicker')}</span>
+      <h2 id="costs-title" className="h2">
+        {t('costs.title')}
+      </h2>
+      <ul className="flex list-disc flex-col gap-1 pl-5">
+        <li>{t('costs.tool')}</li>
+        <li>{t('costs.pilotPaid')}</li>
+        <li>
+          {tf('costs.paidFrom', { currency: offers.currency, price: String(from) })}{' '}
+          <a className="underline underline-offset-4" href={href(PAGE_PATH.review)}>
+            {t('costs.paidLink')}
+          </a>
         </li>
       </ul>
     </section>

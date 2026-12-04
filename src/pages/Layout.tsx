@@ -3,11 +3,22 @@ import { BrandMark } from '../components/BrandMark.tsx'
 import type { ReactNode } from 'react'
 import { t } from '../i18n/t.ts'
 import { BASE, href, PAGE_PATH, SAMPLE_REPORT_PATH } from './paths.ts'
+import { PAID_OFFERS_VISIBLE } from '../app/flags.ts'
+import { approvedCases } from '../data/load.ts'
 
 // Shell for the prerendered static pages (pilot, privacy, terms, about, guides).
-export function SiteFooterLinks() {
+export function SiteFooterLinks({
+  paid = PAID_OFFERS_VISIBLE,
+  cases = approvedCases().length > 0,
+}: {
+  paid?: boolean
+  cases?: boolean
+}) {
   const links: [string, string][] = [
     [href(PAGE_PATH.pilot), t('nav.pilot')],
+    // SPRINT4: paid reviews only with the flag on; case studies only once one is approved.
+    ...(paid ? ([[href(PAGE_PATH.review), t('nav.paid')]] as [string, string][]) : []),
+    ...(cases ? ([[href(PAGE_PATH.cases), t('nav.cases')]] as [string, string][]) : []),
     [href(SAMPLE_REPORT_PATH), t('nav.sample')],
     [`${BASE}#how-it-was-tested`, t('nav.tested')],
     [href(PAGE_PATH.art28), t('page.art28.short')],

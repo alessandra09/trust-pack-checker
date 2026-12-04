@@ -192,3 +192,66 @@ export const redFlagsFileSchema = z.object({
     )
     .length(5),
 })
+
+// Paid review offers (SPRINT4): prices are hypotheses, shown only as "from" and only behind the flag.
+export const offersFileSchema = z.object({
+  owner: z.string().min(1),
+  decided: isoDate,
+  note: z.string().min(1),
+  currency: z.enum(['EUR']),
+  offers: z
+    .array(
+      z.object({
+        id: z.enum(['dpa-review', 'batch-10', 'readiness']),
+        fromPrice: z.number().int().positive(),
+        unit: z.enum(['document', 'batch']),
+        documents: z.number().int().positive(),
+        turnaroundHours: z.number().int().positive().nullable(),
+      }),
+    )
+    .length(3),
+  /** The owner confirmed the retention wording for paid reviews (docs/OWNER_TODO.md). */
+  retentionConfirmed: z.boolean(),
+})
+
+// Case studies (SPRINT4 task 3): real paid or pilot reviews only, each shown only once approved.
+const caseFindingSchema = z.object({
+  check: z.string().min(3),
+  status: z.enum(['FOUND', 'PARTIAL', 'NOT_FOUND', 'CONFLICT']),
+  quote: z.string().min(10),
+  page: z.number().int().positive(),
+})
+
+export const caseSchema = z
+  .object({
+    id: z.string().regex(/^case-\d{3}$/),
+    /** The client agreed in writing that this case may be shown. */
+    approved: z.boolean(),
+    clientType: z.string().min(5),
+    documents: z.number().int().positive(),
+    /** Measured by the tool ("Analysed in N seconds"). */
+    toolRunSeconds: z.number().positive(),
+    /** Measured by the owner, in minutes. */
+    ownerReviewMinutes: z.number().int().positive(),
+    /** Empty, or two to three findings the client agreed to show. */
+    findings: z.array(caseFindingSchema).max(3),
+    nextStep: z.string().min(10),
+    quote: z
+      .object({
+        text: z.string().min(10),
+        name: z.string().min(1),
+        role: z.string().min(1),
+        permissionDate: isoDate,
+      })
+      .optional(),
+    /** Where the written permission is kept (e.g. "email 2027-01-12"). Never rendered. */
+    permissionRef: z.string().min(3),
+    date: isoDate,
+  })
+  .refine((c) => c.findings.length === 0 || c.findings.length >= 2, {
+    message: 'A case shows no findings or two to three findings.',
+    path: ['findings'],
+  })
+
+export const casesFileSchema = z.array(caseSchema)
+export type Case = z.infer<typeof caseSchema>

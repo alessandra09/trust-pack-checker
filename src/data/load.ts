@@ -6,9 +6,14 @@ import art28Raw from './art28.rules.json'
 import consistencyRaw from './consistency.rules.json'
 import datesRaw from './dates.json'
 import redFlagsRaw from './redflags.json'
+import casesRaw from './cases.json'
+import offersRaw from './offers.json'
 import {
   aiQuestionsFileSchema,
   aiVendorFileSchema,
+  casesFileSchema,
+  offersFileSchema,
+  type Case,
   onWebFileSchema,
   asksFileSchema,
   consistencyFileSchema,
@@ -35,6 +40,11 @@ export const consistency = consistencyFileSchema.parse(consistencyRaw)
 export const aiQuestions = aiQuestionsFileSchema.parse(aiRaw)
 export const dates = datesFileSchema.parse(datesRaw)
 export const redFlags = redFlagsFileSchema.parse(redFlagsRaw)
+export const offers = offersFileSchema.parse(offersRaw)
+export const cases = casesFileSchema.parse(casesRaw)
+
+/** Cases the client agreed to show (SPRINT4 task 3). The /cases page and its links need one or more. */
+export const approvedCases = (list: Case[] = cases): Case[] => list.filter((c) => c.approved)
 
 /** The "What to ask for" entry for an Art. 28 rule, if there is one. */
 export const askFor = (ruleId: string) => art28Asks.asks.find((a) => a.id === ruleId)
