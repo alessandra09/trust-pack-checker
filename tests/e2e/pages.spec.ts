@@ -137,3 +137,17 @@ test('SEO basics: one h1, description, canonical, social card, JSON-LD, sitemap,
   const imgs = await page.locator('img:not([alt])').count()
   expect(imgs).toBe(0)
 })
+
+// Design pass 2026-12-05: every page has the theme button, and the choice carries over to the landing.
+test('theme button on a static page switches to dark and the landing keeps it', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/pilot/')
+  await page.getByRole('button', { name: 'Toggle dark mode' }).click()
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+  expect(bg).toBe('rgb(20, 20, 19)')
+})

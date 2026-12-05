@@ -43,7 +43,7 @@ function Mapping({ state, dispatch }: Pick<Props, 'state' | 'dispatch'>) {
     dispatch({ type: 'mapping', mapping: { ...base, ...patch } })
   return (
     <section className="panel p-5" aria-labelledby={`${ids.q}-title`}>
-      <h2 id={`${ids.q}-title`} className="font-semibold">
+      <h2 id={`${ids.q}-title`} className="ui-title font-semibold">
         {t('upload.mapping.title')}
       </h2>
       <p className="mt-1 text-[14px] text-[var(--muted)]" role="status">
@@ -117,9 +117,7 @@ export function UploadScreen({ state, dispatch, onRun, running, aiPanel, progres
   const slots = client ? DOC_SLOTS.filter((s) => s.id === 'dpa') : DOC_SLOTS
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-6 py-12">
-      <h1 className="enter text-[32px] font-semibold tracking-tight">
-        {t(client ? 'upload.titleClient' : 'upload.title')}
-      </h1>
+      <h1 className="page-title enter">{t(client ? 'upload.titleClient' : 'upload.title')}</h1>
       <div className="grid gap-4 md:grid-cols-2">
         {slots.map((slot) => (
           <DropZone
@@ -151,7 +149,7 @@ export function UploadScreen({ state, dispatch, onRun, running, aiPanel, progres
           onRemove={() => dispatch({ type: 'file', slot: 'questionnaire', file: undefined })}
         />
         <aside className="rounded-[10px] border border-[var(--border)] bg-[var(--accent-soft)] p-5 text-[14px]">
-          <h2 className="flex items-center gap-2 font-semibold">
+          <h2 className="ui-title flex items-center gap-2 font-semibold">
             <Icon name="lock" size={16} />
             {t('privacy.title')}
           </h2>

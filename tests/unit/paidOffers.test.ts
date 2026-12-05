@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { parseFlag, PAID_OFFERS_VISIBLE } from '../../src/app/flags.ts'
 import { priceLabel, reviewMailto } from '../../src/app/reviewRequest.ts'
 import { offers } from '../../src/data/load.ts'
@@ -19,6 +19,16 @@ const baseline = (name: string) => readFileSync(`tests/unit/baseline/${name}`, '
 const PRICE = /\b(EUR|€|USD|\$)\s?\d/
 
 describe('PAID_OFFERS_VISIBLE flag', () => {
+  // The landing's AI Act timeline counts days to the next date, so the baseline (taken on
+  // 2026-12-04) only matches on that day. Pin the clock to it (bug found 2026-12-05: this test
+  // failed every day after the baseline was taken).
+  beforeAll(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-04T12:00:00'))
+  })
+  afterAll(() => {
+    vi.useRealTimers()
+  })
   it('is on only for the exact text "true", and off by default', () => {
     expect(parseFlag('true')).toBe(true)
     for (const v of [undefined, '', 'false', '1', 'TRUE', 'yes']) expect(parseFlag(v)).toBe(false)

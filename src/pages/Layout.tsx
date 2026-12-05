@@ -1,5 +1,6 @@
 import { AUTHOR } from '../app/config.ts'
 import { BrandMark } from '../components/BrandMark.tsx'
+import { ThemeToggle } from '../components/ThemeToggle.tsx'
 import type { ReactNode } from 'react'
 import { t } from '../i18n/t.ts'
 import { BASE, href, PAGE_PATH, SAMPLE_REPORT_PATH } from './paths.ts'
@@ -51,7 +52,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <a href="#main" className="skip-link">
         {t('nav.skip')}
       </a>
-      <header className="app-header flex items-center gap-4 px-6 py-3">
+      <header className="app-header flex items-center gap-3 px-4 py-3 min-[420px]:gap-4 min-[420px]:px-6">
         <a
           href={BASE}
           className="flex min-w-0 items-center gap-2.5 text-[16px] font-semibold tracking-tight whitespace-nowrap"
@@ -60,14 +61,17 @@ export function Layout({ children }: { children: ReactNode }) {
           <BrandMark size={28} />
           {t('app.name')}
         </a>
-        {AUTHOR.email ? (
-          <a
-            href={`mailto:${AUTHOR.email}`}
-            className="ml-auto inline-flex min-h-11 items-center text-[14px] text-[var(--muted)] hover:text-[var(--text)]"
-          >
-            {t('nav.email')}
-          </a>
-        ) : null}
+        <div className="ml-auto flex items-center gap-3 min-[420px]:gap-4">
+          {AUTHOR.email ? (
+            <a
+              href={`mailto:${AUTHOR.email}`}
+              className="inline-flex min-h-11 items-center text-[14px] text-[var(--muted)] hover:text-[var(--text)]"
+            >
+              {t('nav.email')}
+            </a>
+          ) : null}
+          <ThemeToggle />
+        </div>
       </header>
       <main id="main" className="flex-1">
         <article className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-6 py-12 leading-relaxed">
@@ -85,9 +89,9 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export function PageTitle({ children }: { children: ReactNode }) {
-  return <h1 className="text-[32px] leading-tight font-semibold tracking-tight">{children}</h1>
+  return <h1 className="page-title">{children}</h1>
 }
 
 export function H2({ children }: { children: ReactNode }) {
-  return <h2 className="pt-4 text-[20px] font-semibold">{children}</h2>
+  return <h2 className="page-h2">{children}</h2>
 }

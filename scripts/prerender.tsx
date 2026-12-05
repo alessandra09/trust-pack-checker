@@ -7,6 +7,7 @@ import { SAMPLE_REPORT_FILE, SAMPLE_REPORT_PATH, SITE_URL } from '../src/pages/p
 import { PAID_OFFERS_VISIBLE } from '../src/app/flags.ts'
 import { STATIC_PAGES } from '../src/pages/registry.tsx'
 import { headTags } from '../src/pages/head.ts'
+import { REPORT_FONT_FILES } from '../src/app/report.ts'
 
 // After `vite build`: fills dist/pages.html once per static page and writes dist/<path>index.html,
 // so each page has its own title and description and reads without JavaScript.
@@ -37,6 +38,11 @@ if (PAID_OFFERS_VISIBLE) {
   copyFileSync('content/sample-dpa-review/index.html', `dist/${SAMPLE_REPORT_PATH}index.html`)
   copyFileSync('content/sample-dpa-review/download.html', `dist/${SAMPLE_REPORT_FILE}`)
 }
+
+// Typography pass: the sample reports are standalone files that load the site's fonts from ../fonts/
+// (same origin; the files keep CSP default-src 'none' plus font-src 'self').
+mkdirSync('dist/fonts', { recursive: true })
+for (const f of REPORT_FONT_FILES) copyFileSync(`src/assets/fonts/${f}`, `dist/fonts/${f}`)
 
 // Sitemap: the landing page, every static page and the sample report.
 const paths = ['', ...STATIC_PAGES.map((p) => p.path), SAMPLE_REPORT_PATH]

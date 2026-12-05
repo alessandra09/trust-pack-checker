@@ -8,7 +8,7 @@ export function PilotPage() {
   return (
     <>
       <PageTitle>{t('page.pilot.title')}</PageTitle>
-      <p className="text-[18px]">{t('page.pilot.intro')}</p>
+      <p className="lede">{t('page.pilot.intro')}</p>
       <dl className="grid gap-4 sm:grid-cols-2">
         {(['get', 'send', 'time', 'return'] as const).map((k) => (
           <div key={k} className="tile glass gap-1">

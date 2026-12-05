@@ -14,7 +14,7 @@ export function ReviewPage({ retentionConfirmed = offers.retentionConfirmed }) {
   return (
     <>
       <PageTitle>{t('review.title')}</PageTitle>
-      <p className="text-[18px]">{t('review.intro')}</p>
+      <p className="lede">{t('review.intro')}</p>
       <ul className="flex list-disc flex-col gap-1 pl-5">
         <li>{tf('review.get1', RULE_COUNTS)}</li>
         <li>{t('review.get2')}</li>
@@ -38,7 +38,7 @@ export function ReviewPage({ retentionConfirmed = offers.retentionConfirmed }) {
             <h3 className="text-[18px] font-semibold tracking-tight">
               {t(`review.offer.${o.id}.title` as MessageKey)}
             </h3>
-            <p className="text-[20px] font-semibold">{priceLabel(o)}</p>
+            <p className="price-line !text-[1.25rem]">{priceLabel(o)}</p>
             <p className="text-[14px] text-[var(--muted)]">{turnaroundLabel(o)}</p>
             <p className="text-[15px]">{t(`review.offer.${o.id}.for` as MessageKey)}</p>
           </li>

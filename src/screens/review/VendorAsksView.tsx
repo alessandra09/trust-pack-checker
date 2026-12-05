@@ -33,7 +33,7 @@ export function vendorAsks(analysis: Analysis): { answers: Ask[]; contract: Ask[
 function AskList({ title, asks }: { title: string; asks: Ask[] }) {
   return (
     <section>
-      <h2 className="text-[18px] font-semibold">{title}</h2>
+      <h2 className="ui-title text-[18px] font-semibold">{title}</h2>
       {asks.length ? (
         <ol className="mt-2 flex list-decimal flex-col gap-2 pl-6">
           {asks.map((a) => (

@@ -63,7 +63,7 @@ export function AiActView({ answers, onChange }: Props) {
         onSubmit={(e) => e.preventDefault()}
       >
         <div>
-          <h2 className="text-[18px] font-semibold">{t('aiact.formTitle')}</h2>
+          <h2 className="ui-title text-[18px] font-semibold">{t('aiact.formTitle')}</h2>
           <p className="text-[14px] text-[var(--muted)]">{t('aiact.intro')}</p>
         </div>
         <Choice {...p} name="q1" legend={q('Q1')} options={yn} />
@@ -122,7 +122,7 @@ export function AiActView({ answers, onChange }: Props) {
 
       <div className="flex flex-col gap-6">
         <section aria-labelledby="aiact-flags">
-          <h2 id="aiact-flags" className="text-[18px] font-semibold">
+          <h2 id="aiact-flags" className="ui-title text-[18px] font-semibold">
             {t('aiact.flagsTitle')}
           </h2>
           <p className="text-[14px] text-[var(--muted)]">{t('aiact.noVerdict')}</p>
@@ -152,7 +152,7 @@ export function AiActView({ answers, onChange }: Props) {
           )}
         </section>
         <section aria-labelledby="aiact-disclosure">
-          <h2 id="aiact-disclosure" className="text-[18px] font-semibold">
+          <h2 id="aiact-disclosure" className="ui-title text-[18px] font-semibold">
             {t('aiact.disclosureTitle')}
           </h2>
           {text ? (
@@ -172,7 +172,7 @@ export function AiActView({ answers, onChange }: Props) {
           )}
         </section>
         <section aria-labelledby="aiact-dates">
-          <h2 id="aiact-dates" className="text-[18px] font-semibold">
+          <h2 id="aiact-dates" className="ui-title text-[18px] font-semibold">
             {t('aiact.datesTitle')}
           </h2>
           <ul className="mt-2 flex flex-col gap-2 text-[14px]">

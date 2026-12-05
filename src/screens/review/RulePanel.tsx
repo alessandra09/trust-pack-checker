@@ -45,7 +45,7 @@ export function RulePanel({
           <span className="text-[14px] text-[var(--muted)]">{t('evidence.goodPractice')}</span>
         ) : null}
       </div>
-      <h2 className="text-[18px] font-semibold">{rule.title}</h2>
+      <h2 className="ui-title text-[18px] font-semibold">{rule.title}</h2>
       <dl className="flex flex-col gap-2 text-[14px]">
         <dt className="font-semibold">{t('evidence.requirement')}</dt>
         <dd>{rule.requirement}</dd>

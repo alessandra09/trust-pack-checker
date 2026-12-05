@@ -18,7 +18,7 @@ import { AUTHOR } from './config.ts'
 import { timed } from '../core/timing/timing.ts'
 import { RunProgress } from '../components/RunProgress.tsx'
 import { ConsentDialog } from '../components/ConsentDialog.tsx'
-import { Icon } from '../components/Icon.tsx'
+import { ThemeToggle } from '../components/ThemeToggle.tsx'
 import { SiteFooterLinks } from '../pages/Layout.tsx'
 import { href, PAGE_PATH, SAMPLE_REPORT_PATH } from '../pages/paths.ts'
 import { DOC_SLOTS, type AppState, type Mode } from './types.ts'
@@ -35,29 +35,9 @@ function clientAnalysis(files: AppState['files'], mapping: AppState['mapping']) 
   })
 }
 
-type Theme = 'system' | 'light' | 'dark'
-
-function useTheme(): [boolean, () => void] {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem('theme') as Theme | null) ?? 'system',
-  )
-  useEffect(() => {
-    const root = document.documentElement
-    root.classList.toggle('dark', theme === 'dark')
-    root.classList.toggle('light', theme === 'light')
-    if (theme === 'system') localStorage.removeItem('theme')
-    else localStorage.setItem('theme', theme)
-  }, [theme])
-  const prefersDark =
-    typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches
-  const isDark = theme === 'dark' || (theme === 'system' && prefersDark)
-  return [isDark, () => setTheme(isDark ? 'light' : 'dark')]
-}
-
 export function App() {
   const [state, dispatch] = useReducer(reducer, initialState)
   const [running, setRunning] = useState(false)
-  const [isDark, toggleTheme] = useTheme()
   // Old hash links (#/privacy) from v1.3 now go to the static pages.
   useEffect(() => {
     const m = /^#\/(privacy|terms|contact)$/.exec(location.hash)
@@ -109,8 +89,8 @@ export function App() {
       <a href="#main" className="skip-link">
         {t('nav.skip')}
       </a>
-      <header className="app-header flex items-center gap-4 px-6 py-3">
-        <span className="flex min-w-0 items-center gap-2.5 text-[16px] font-semibold tracking-tight whitespace-nowrap">
+      <header className="app-header flex items-center gap-3 px-4 py-3 min-[420px]:gap-4 min-[420px]:px-6">
+        <span className="flex min-w-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight whitespace-nowrap min-[420px]:text-[16px]">
           <BrandMark size={28} />
           {t('app.name')}
         </span>
@@ -153,14 +133,7 @@ export function App() {
               {t('nav.startOver')}
             </button>
           ) : null}
-          <button
-            type="button"
-            className="btn-secondary btn-icon"
-            onClick={toggleTheme}
-            aria-label={t('theme.toggle')}
-          >
-            <Icon name={isDark ? 'sun' : 'moon'} size={18} />
-          </button>
+          <ThemeToggle />
         </div>
       </header>
       {state.step !== 'mode' ? (

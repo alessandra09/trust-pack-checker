@@ -42,7 +42,7 @@ export function BatchScreen({ onBack }: { onBack: () => void }) {
   return (
     <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-6 px-6 py-12">
       <div className="flex max-w-[640px] flex-col gap-2">
-        <h1 className="text-[32px] font-semibold tracking-tight">{t('batch.title')}</h1>
+        <h1 className="page-title">{t('batch.title')}</h1>
         <p className="text-[var(--muted)]">{t('batch.intro')}</p>
       </div>
       <div
@@ -89,7 +89,7 @@ export function BatchScreen({ onBack }: { onBack: () => void }) {
       {files.length > 0 ? (
         <section aria-labelledby="batch-files" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <h2 id="batch-files" className="text-[18px] font-semibold">
+            <h2 id="batch-files" className="ui-title text-[18px] font-semibold">
               {t('batch.files')} ({files.length})
             </h2>
             {running ? (

@@ -18,7 +18,7 @@ export function GapsView({ analysis }: { analysis: Analysis }) {
   return (
     <div className="flex flex-col gap-6">
       <section>
-        <h2 className="text-[18px] font-semibold">{t('gaps.questions')}</h2>
+        <h2 className="ui-title text-[18px] font-semibold">{t('gaps.questions')}</h2>
         {questions.length ? (
           <ul className="mt-2 list-disc pl-6">
             {questions.map((q) => (
@@ -32,7 +32,7 @@ export function GapsView({ analysis }: { analysis: Analysis }) {
         )}
       </section>
       <section>
-        <h2 className="text-[18px] font-semibold">{t('gaps.rules')}</h2>
+        <h2 className="ui-title text-[18px] font-semibold">{t('gaps.rules')}</h2>
         {missing.length ? (
           <ul className="mt-2 list-disc pl-6">
             {missing.map((r) => (

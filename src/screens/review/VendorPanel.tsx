@@ -36,7 +36,7 @@ export function VendorPanel({
           <StatusChip status={f.status} />
           {rule ? <span className="text-[14px] text-[var(--muted)]">{rule.title}</span> : null}
         </div>
-        <h2 className="text-[18px] font-semibold">{row?.question ?? f.qid}</h2>
+        <h2 className="ui-title text-[18px] font-semibold">{row?.question ?? f.qid}</h2>
         <p className="diff-line">{tf(`vendor.kind.${f.kind}` as MessageKey, f.detail)}</p>
       </div>
       <div className="grid gap-4 xl:grid-cols-2">

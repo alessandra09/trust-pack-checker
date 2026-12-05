@@ -288,3 +288,24 @@ test('landing shows the AI Act timeline, a sticky header button and a closing ca
     /sample-report\/$/,
   )
 })
+
+// Typography and bug pass 2026-12-04: on a phone the review opens at the top (the first automatic
+// selection no longer scrolls the page), the header brand and "Start over" do not touch, and every
+// row shows its review state inside the screen.
+test('review on a 360px phone opens at the top with nothing cut off', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'sets its own 360 px viewport')
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Try with sample data' }).first().click()
+  await expect(page.locator('[data-item-id]').first()).toBeVisible()
+  await settled(page)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  const brand = await page.locator('header').getByText('Trust Pack Checker').boundingBox()
+  const restart = await page.getByRole('button', { name: 'Start over' }).boundingBox()
+  expect((brand?.x ?? 0) + (brand?.width ?? 0) + 8).toBeLessThanOrEqual(restart?.x ?? 0)
+  const state = await page.locator('[data-item-id]').first().locator('span').last().boundingBox()
+  expect((state?.x ?? 0) + (state?.width ?? 0)).toBeLessThanOrEqual(360)
+})

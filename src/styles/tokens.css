@@ -3,28 +3,29 @@
    Fonts: see fonts.css (self-hosted, SIL Open Font License, licence texts in public/fonts). */
 
 :root {
-  /* Paper (light) */
-  --bg: #faf8f3;
-  --surface: #fffefb;
-  --surface-2: #f3f0e8;
-  --surface-3: #e6e1d5;
+  /* Paper (light). Design pass 2026-12-05: a softer, cooler 'cloud' off-white (close to Pantone's 2026
+     Cloud Dancer) instead of yellow cream; dark is a warm charcoal instead of blue-black. */
+  --bg: #f4f2ed;
+  --surface: #fcfbf8;
+  --surface-2: #ece9e2;
+  --surface-3: #e1ddd3;
   --text: #1b1a17;
   --muted: #5a564d;
   --accent: #1e3a8a;
   --accent-hover: #172e6e;
   --accent-fg: #ffffff;
   --accent-soft: #e6ebf6;
-  --border: #e6e1d5;
-  --border-strong: #cfc8b8;
-  --paper: #fffdf8;
-  --paper-rule: #e9e2d0;
+  --border: #e3dfd6;
+  --border-strong: #ccc6b9;
+  --paper: #fdfcf9;
+  --paper-rule: #e6e0d3;
   --hit-bg: #dde5f5;
   /* Brand (owner's brand pass 2026-12-01): ink blue, marker yellow, paper cream, graphite text.
      Flat colours only, no glass. The marker is translucent so it reads like ink on paper. */
   --ink: #1e3a8a;
   --marker: rgb(255 224 102 / 0.7);
   --marker-solid: #ffe066;
-  --cream: #faf8f3;
+  --cream: #f4f2ed;
   --graphite: #1b1a17;
   --quote-bg: var(--marker);
   --found-bg: #dcf2e3;
@@ -43,17 +44,27 @@
   --shadow-lg: 0 2px 4px rgb(40 32 16 / 0.05), 0 18px 40px rgb(40 32 16 / 0.08);
   --glow: rgb(30 58 138 / 0.08);
 
-  /* Type: serif for headlines, sans for UI and body, system mono only for keys and ids. */
+  /* Type system (typography pass 2026-12-04): three self-hosted families on every page.
+     Serif (Source Serif 4) = editorial headings: every h1 and h2, big numbers, quotes.
+     Sans (Inter) = body, UI, buttons, h3 and smaller panel titles (.ui-title).
+     Mono (IBM Plex Mono) = citations, page tags, status labels, keys and ids. */
   --font-serif: 'Source Serif 4', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
   --font-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  /* Self-hosted mono, only for citations, page tags and status labels. */
-  --font-cite: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-cite: var(--font-mono);
+  /* One scale for every page (fluid between 390 and 1280 px). */
+  --text-xs: 13px;
   --text-sm: 14px;
   --text-md: 16px;
   --text-lg: 20px;
+  --text-h3: 1.125rem;
+  --text-h2-page: clamp(1.375rem, 2.2vw, 1.625rem);
+  --text-h2: clamp(1.625rem, 3vw, 2.125rem);
+  --text-h1: clamp(2rem, 4.6vw, 3.25rem);
   --text-display: clamp(2.5rem, 5.2vw, 4.25rem);
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
 
   /* Spacing (4 px base), layout, radius */
   --space-1: 4px;
@@ -88,32 +99,32 @@
 }
 
 :root.dark {
-  --bg: #131417;
-  --surface: #1a1b1f;
-  --surface-2: #212328;
-  --surface-3: #2c2e34;
+  --bg: #141413;
+  --surface: #1b1b19;
+  --surface-2: #232320;
+  --surface-3: #2e2e2a;
   --text: #edebe6;
   --muted: #a8a59d;
   --accent: #9fb5ef;
   --accent-hover: #bccbf4;
   --accent-fg: #0e1220;
   --accent-soft: #1d2642;
-  --border: #2a2c32;
-  --border-strong: #3c3f47;
-  --paper: #1c1d21;
-  --paper-rule: #2e3037;
+  --border: #2c2c28;
+  --border-strong: #403f3a;
+  --paper: #1e1e1b;
+  --paper-rule: #32312c;
   --hit-bg: #28365f;
   --ink: #9fb5ef;
   --marker: rgb(230 194 0 / 0.45);
   --marker-solid: #e6c200;
-  --cream: #131417;
+  --cream: #141413;
   --graphite: #edebe6;
   --quote-bg: var(--marker);
   --found-bg: #173f27;
   --found-fg: #d7f5e1;
   --partial-bg: #4f3410;
   --partial-fg: #fbefc9;
-  --notfound-bg: #34363c;
+  --notfound-bg: #363632;
   --notfound-fg: #f1f0ec;
   --conflict-bg: #5c1d1d;
   --conflict-fg: #fde2df;
@@ -128,32 +139,32 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --bg: #131417;
-    --surface: #1a1b1f;
-    --surface-2: #212328;
-    --surface-3: #2c2e34;
+    --bg: #141413;
+    --surface: #1b1b19;
+    --surface-2: #232320;
+    --surface-3: #2e2e2a;
     --text: #edebe6;
     --muted: #a8a59d;
     --accent: #9fb5ef;
     --accent-hover: #bccbf4;
     --accent-fg: #0e1220;
     --accent-soft: #1d2642;
-    --border: #2a2c32;
-    --border-strong: #3c3f47;
-    --paper: #1c1d21;
-    --paper-rule: #2e3037;
+    --border: #2c2c28;
+    --border-strong: #403f3a;
+    --paper: #1e1e1b;
+    --paper-rule: #32312c;
     --hit-bg: #28365f;
     --ink: #9fb5ef;
     --marker: rgb(230 194 0 / 0.45);
     --marker-solid: #e6c200;
-    --cream: #131417;
+    --cream: #141413;
     --graphite: #edebe6;
     --quote-bg: var(--marker);
     --found-bg: #173f27;
     --found-fg: #d7f5e1;
     --partial-bg: #4f3410;
     --partial-fg: #fbefc9;
-    --notfound-bg: #34363c;
+    --notfound-bg: #363632;
     --notfound-fg: #f1f0ec;
     --conflict-bg: #5c1d1d;
     --conflict-fg: #fde2df;

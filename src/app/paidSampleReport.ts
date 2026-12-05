@@ -35,5 +35,6 @@ export function paidSampleReport(
     },
     reviewedBy: AUTHOR.name,
     pageLabel: 'report.syntheticLabel',
+    webFonts: variant === 'page',
   })
 }
