@@ -1,5 +1,6 @@
 import { AUTHOR } from '../app/config.ts'
 import { BrandMark } from '../components/BrandMark.tsx'
+import { ThemeToggle } from '../components/ThemeToggle.tsx'
 import type { ReactNode } from 'react'
 import { t } from '../i18n/t.ts'
 import { BASE, href, PAGE_PATH, SAMPLE_REPORT_PATH } from './paths.ts'
@@ -60,14 +61,17 @@ export function Layout({ children }: { children: ReactNode }) {
           <BrandMark size={28} />
           {t('app.name')}
         </a>
-        {AUTHOR.email ? (
-          <a
-            href={`mailto:${AUTHOR.email}`}
-            className="ml-auto inline-flex min-h-11 items-center text-[14px] text-[var(--muted)] hover:text-[var(--text)]"
-          >
-            {t('nav.email')}
-          </a>
-        ) : null}
+        <div className="ml-auto flex items-center gap-3 min-[420px]:gap-4">
+          {AUTHOR.email ? (
+            <a
+              href={`mailto:${AUTHOR.email}`}
+              className="inline-flex min-h-11 items-center text-[14px] text-[var(--muted)] hover:text-[var(--text)]"
+            >
+              {t('nav.email')}
+            </a>
+          ) : null}
+          <ThemeToggle />
+        </div>
       </header>
       <main id="main" className="flex-1">
         <article className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-6 py-12 leading-relaxed">

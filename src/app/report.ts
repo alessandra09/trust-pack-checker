@@ -200,16 +200,16 @@ const FONT_FACES =
     face('IBM Plex Mono', REPORT_FONT_FILES[2], '400'),
   ].join('\n') + '\n'
 
-const STYLE = `body{font:14px/1.55 ${SANS};font-feature-settings:'cv11','ss01';color:#1b1a17;background:#faf8f3;max-width:900px;margin:24px auto;padding:0 20px;-webkit-font-smoothing:antialiased}
+const STYLE = `body{font:14px/1.55 ${SANS};font-feature-settings:'cv11','ss01';color:#1b1a17;background:#f4f2ed;max-width:900px;margin:24px auto;padding:0 20px;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:${SERIF};font-weight:600;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:28px;line-height:1.15;margin:0 0 4px;display:flex;align-items:center;gap:10px}h2{font-size:21px;margin:28px 0 8px;border-bottom:1px solid #e6e1d5;padding-bottom:4px}
 h3{font-size:16px;margin:16px 0 4px}h4{font-size:12px;text-transform:uppercase;color:#5a564d;margin:4px 0}
-header p{margin:2px 0}.muted{color:#5a564d}.note{background:#f3f0e8;padding:8px 12px;border-radius:8px;margin-top:8px}
+header p{margin:2px 0}.muted{color:#5a564d}.note{background:#ece9e2;padding:8px 12px;border-radius:8px;margin-top:8px}
 .banner{background:#fff6d1;border:1px solid #e6c200;padding:8px 12px;border-radius:8px;font-weight:500}
 a{color:#1e3a8a}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #e6e1d5}
 th{font-size:12px;color:#5a564d}td:first-child{width:30%}td:nth-child(2){width:16%;white-space:nowrap}
-blockquote{margin:4px 0;padding:6px 10px;border-left:3px solid #1e3a8a;background:#fffdf8;font-family:${SERIF};font-size:15px}
+blockquote{margin:4px 0;padding:6px 10px;border-left:3px solid #1e3a8a;background:#fdfcf9;font-family:${SERIF};font-size:15px}
 .hl{background:linear-gradient(rgb(255 224 102/.7),rgb(255 224 102/.7)) 0 88%/100% 72% no-repeat}
 cite{display:block;margin-top:2px;font:12px/1.5 ${MONO};color:#5a564d;font-style:normal}cite b{color:#1e3a8a;font-weight:600}
 .chip{display:inline-block;font:12px/1.6 ${MONO};padding:1px 8px;border-radius:10px;background:#e7e5e0}

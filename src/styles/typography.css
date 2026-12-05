@@ -45,3 +45,25 @@
     letter-spacing: normal;
   }
 }
+
+/* Theme button: show the icon for the theme you would switch to (moon in light, sun in dark). */
+@layer components {
+  .theme-toggle .theme-icon-sun,
+  :root.dark .theme-toggle .theme-icon-moon {
+    display: none;
+  }
+  :root.dark .theme-toggle .theme-icon-sun {
+    display: inline-flex;
+  }
+  .theme-toggle .theme-icon-moon {
+    display: inline-flex;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) .theme-toggle .theme-icon-moon {
+      display: none;
+    }
+    :root:not(.light) .theme-toggle .theme-icon-sun {
+      display: inline-flex;
+    }
+  }
+}

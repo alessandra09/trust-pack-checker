@@ -5,6 +5,10 @@ import { App } from './app/App.tsx'
 import './styles/fonts.css'
 import './index.css'
 
+// The reader's saved theme (src/components/ThemeToggle.tsx), applied before the first render.
+const theme = localStorage.getItem('theme')
+if (theme === 'dark' || theme === 'light') document.documentElement.classList.add(theme)
+
 const root = document.getElementById('root')
 if (!root) throw new Error('Root element missing')
 
