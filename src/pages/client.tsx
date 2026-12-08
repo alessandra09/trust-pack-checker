@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import '../styles/fonts.css'
 import '../index.css'
+import { registerServiceWorker } from '../app/registerServiceWorker.ts'
 import { Layout } from './Layout.tsx'
 import { STATIC_PAGES } from './registry.tsx'
 
@@ -18,3 +19,5 @@ if (root && page)
       <Layout>{page.render()}</Layout>
     </StrictMode>,
   )
+
+registerServiceWorker()

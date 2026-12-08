@@ -24,7 +24,9 @@ export function BatchResults({ rows, ms }: { rows: BatchRow[]; ms: number }) {
   const [cell, setCell] = useState<{ row: number; ruleId: string } | null>(null)
   const [exportFailed, setExportFailed] = useState(false)
   const readable = rows.filter((r) => r.result)
-  const errors = rows.filter((r) => r.error)
+  // Files the tool failed on because its own parts did not load are not blamed on the file.
+  const engineFailed = rows.some((r) => r.error === 'engine')
+  const fileErrors = rows.filter((r) => r.error && r.error !== 'engine')
   const selected = checks.length ? checks : IDS
   const shown = useMemo(
     () => sortRows(only ? onlyIssues(readable, selected) : readable, sort, selected),
@@ -34,18 +36,29 @@ export function BatchResults({ rows, ms }: { rows: BatchRow[]; ms: number }) {
   const measured = measuredText(rows, ms)
   const open = cell ? rows.find((r) => r.index === cell.row) : undefined
 
-  return (
-    <section aria-labelledby="batch-results" className="flex flex-col gap-4">
+  const head = (
+    <>
       <h2 id="batch-results" className="h2">
         {t('batch.table')}
       </h2>
-      <p className="font-medium">{measured}</p>
-      <p className="text-[14px] text-[var(--muted)]">{t('batch.noAi')}</p>
-      {errors.length ? (
+      {readable.length ? (
+        <>
+          <p className="font-medium">{measured}</p>
+          <p className="text-[14px] text-[var(--muted)]">{t('batch.noAi')}</p>
+        </>
+      ) : (
+        <p className="font-medium">{t('batch.none')}</p>
+      )}
+      {engineFailed ? (
+        <p role="alert" className="panel p-4 text-[14px]">
+          {t('ingest.error.engine')}
+        </p>
+      ) : null}
+      {fileErrors.length ? (
         <div role="alert" className="panel p-4 text-[14px]">
           <h3 className="font-semibold">{t('batch.errors')}</h3>
           <ul className="mt-1 list-disc pl-5">
-            {errors.map((r) => (
+            {fileErrors.map((r) => (
               <li key={r.index}>
                 {r.error === 'scanned_pdf'
                   ? `${r.name}: ${t('ingest.error.scanned_pdf')}`
@@ -55,6 +68,19 @@ export function BatchResults({ rows, ms }: { rows: BatchRow[]; ms: number }) {
           </ul>
         </div>
       ) : null}
+    </>
+  )
+  // Never report "Analysed 0 documents" as a normal result: with nothing readable, only the reasons show.
+  if (!readable.length)
+    return (
+      <section aria-labelledby="batch-results" className="flex flex-col gap-4">
+        {head}
+      </section>
+    )
+
+  return (
+    <section aria-labelledby="batch-results" className="flex flex-col gap-4">
+      {head}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]">
         <label className="flex items-center gap-2">
           {t('batch.sort')}

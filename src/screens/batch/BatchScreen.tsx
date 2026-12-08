@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { MAX_FILES, runBatch, type BatchRun, type FileProgress } from '../../app/batchRun.ts'
 import type { BatchRow } from '../../core/batch/batch.ts'
+import { useEngineState } from '../../app/engine.ts'
+import { EngineStatus } from '../../components/EngineStatus.tsx'
 import { Icon } from '../../components/Icon.tsx'
 import { t, tf, type MessageKey } from '../../i18n/t.ts'
 import { BatchResults } from './BatchResults.tsx'
@@ -15,6 +17,7 @@ export function BatchScreen({ onBack }: { onBack: () => void }) {
   const [running, setRunning] = useState(false)
   const run = useRef<BatchRun | null>(null)
   const input = useRef<HTMLInputElement>(null)
+  const engine = useEngineState()
 
   const add = (list: FileList | null) => {
     if (!list) return
@@ -107,9 +110,15 @@ export function BatchScreen({ onBack }: { onBack: () => void }) {
               </>
             ) : (
               <>
-                <button type="button" className="btn-primary" onClick={start}>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  disabled={engine !== 'ready'}
+                  onClick={start}
+                >
                   {tf('batch.run', { n: String(files.length) })}
                 </button>
+                <EngineStatus />
                 <button
                   type="button"
                   className="btn-link"
@@ -141,7 +150,11 @@ export function BatchScreen({ onBack }: { onBack: () => void }) {
                   <span
                     className={`shrink-0 ${phase === 'error' ? 'text-[var(--conflict-fg)]' : 'text-[var(--muted)]'}`}
                   >
-                    {t(`batch.phase.${phase}` as MessageKey)}
+                    {t(
+                      p?.error === 'engine'
+                        ? 'batch.phase.engine'
+                        : (`batch.phase.${phase}` as MessageKey),
+                    )}
                   </span>
                 </li>
               )

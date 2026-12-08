@@ -1,5 +1,22 @@
 # Changelog
 
+## Tool works offline after the first visit (2026-12-08, not deployed)
+
+Report: first external tester, "It calls several scripts that can't work offline". Results in [TEST_REPORT.md](TEST_REPORT.md).
+
+**Cause.** The parsers, ExcelJS and the batch worker were downloaded only when the first file was added. With no network at that moment (offline, a dropped connection, a filter, or a new deploy that renamed the files) the download failed, every file was reported as "could not be read", and the result said "Analysed 0 documents".
+
+**Fix.**
+
+- The tool's parts (document readers, PDF engine and its worker, ExcelJS, batch workers) load when the page starts, not on the first file (`src/app/engine.ts`). A small status says "Loading tool components..." or "Ready", and "Check documents" stays disabled until ready.
+- A service worker (`dist/sw.js`, written by `scripts/service-worker.ts`) keeps a copy of every script, worker, font and page, so after the first visit the tool starts and checks documents with no network. Hero videos are not kept. Everything is self-hosted; no CDN, no external fonts.
+- If the parts cannot load, the page says "The tool components could not be loaded. Reload the page. If it keeps happening, tell the author." and no file is blamed. "Could not be read" is shown only when the file itself fails.
+- A PDF with no text layer says "This PDF has no readable text (probably a scan). Use a text PDF or DOCX."
+- A run where no file could be read says "No document could be checked." instead of "Analysed 0 documents".
+- "Nothing is uploaded" is replaced by "The tool code loads from this site. Your documents are never sent anywhere." A browser test checks that no request carries document content.
+- Privacy page: one sentence added about the browser keeping a copy of the site's code (never documents).
+- Not added: the "Works offline after first load" note, because the page still does not run from a saved file (`file://`).
+
 ## Hardening and answer statuses (2026-12-08, not deployed)
 
 Brief: owner's improvement brief of 2026-12-08. Acceptance results in [TEST_REPORT.md](TEST_REPORT.md).

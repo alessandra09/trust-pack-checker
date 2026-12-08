@@ -15,7 +15,7 @@ type Props = {
 
 function errorText(f: LoadedFile): string {
   const key = `ingest.error.${f.error ?? 'unknown'}` as MessageKey
-  return f.error === 'scanned_pdf' ? t(key) : `${f.name} ${t(key)}`
+  return f.error === 'scanned_pdf' || f.error === 'engine' ? t(key) : `${f.name} ${t(key)}`
 }
 
 export function DropZone({ label, hint, required, accept, file, onFile, onRemove }: Props) {

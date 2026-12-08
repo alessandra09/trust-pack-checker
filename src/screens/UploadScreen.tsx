@@ -4,7 +4,9 @@ import { detectTable, extractQuestions, type ColumnMapping } from '../core/qa/de
 import { t, tf } from '../i18n/t.ts'
 import { DropZone } from '../components/DropZone.tsx'
 import { Icon } from '../components/Icon.tsx'
+import { useEngineState } from '../app/engine.ts'
 import { loadDocFile, loadTableFile } from '../app/files.ts'
+import { EngineStatus } from '../components/EngineStatus.tsx'
 import type { Action } from '../app/store.ts'
 import { DOC_SLOTS, type AppState } from '../app/types.ts'
 
@@ -113,7 +115,8 @@ function ready(state: AppState): boolean {
 }
 
 export function UploadScreen({ state, dispatch, onRun, running, aiPanel, progress }: Props) {
-  const canRun = ready(state) && !running
+  const engine = useEngineState()
+  const canRun = ready(state) && !running && engine === 'ready'
   const client = state.mode === 'client'
   const slots = client ? DOC_SLOTS.filter((s) => s.id === 'dpa') : DOC_SLOTS
   return (
@@ -175,6 +178,7 @@ export function UploadScreen({ state, dispatch, onRun, running, aiPanel, progres
         >
           {running ? t('upload.running') : t('upload.run')}
         </button>
+        <EngineStatus />
         {progress}
       </div>
     </div>
