@@ -37,7 +37,10 @@ export type Action =
   | { type: 'review'; id: string; reviewed: Reviewed; draft?: string }
   | { type: 'followUp'; id: string }
   | { type: 'evidence'; id: string; status: Status; evidence: Evidence[] }
-  | { type: 'library'; notes: Record<string, { answer: string; date: string; supported: boolean }> }
+  | {
+      type: 'library'
+      notes: Record<string, { answer: string; date: string; supported: boolean; owner?: string }>
+    }
   | { type: 'draft'; id: string; draft: string }
 
 function patchAnswer(
@@ -122,7 +125,7 @@ export function reducer(s: AppState, action: Action): AppState {
     case 'select':
       return { ...s, selected: action.id }
     case 'tab':
-      return { ...s, tab: action.tab, selected: null }
+      return { ...s, tab: action.tab, selected: null, statusFilter: 'all' }
     case 'filter':
       return {
         ...s,
@@ -170,6 +173,7 @@ export function reducer(s: AppState, action: Action): AppState {
           ...a,
           libraryAnswer: n.answer,
           libraryDate: n.date,
+          libraryOwner: n.owner ?? '',
           libraryNote: n.supported ? 'supported' : 'outdated',
         }))
       }

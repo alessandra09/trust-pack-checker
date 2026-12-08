@@ -1,7 +1,8 @@
 import ExcelJS from 'exceljs'
 import type { Question } from '../qa/detect.ts'
 import type { Answer } from '../types.ts'
-import { DISCLAIMER, REVIEW_LABEL, STATUS_LABEL } from './labels.ts'
+import { placeholder, type AnswerVerdict } from '../qa/status.ts'
+import { ANSWER_LABEL, DISCLAIMER, REVIEW_LABEL, STATUS_LABEL } from './labels.ts'
 
 // SPEC 8.1: output is a COPY with new columns to the right. Existing cells, including dropdowns, are never written.
 export const NEW_COLUMNS = [
@@ -10,16 +11,29 @@ export const NEW_COLUMNS = [
   'Evidence (quote)',
   'Source (document, page)',
   'Reviewer note',
+  'Answer status',
+  'Suggested owner',
 ] as const
 
-export type ExportRow = { question: Question; answer: Answer }
+export type ExportRow = { question: Question; answer: Answer; verdict?: AnswerVerdict }
 
-function rowValues(a: Answer): string[] {
-  const draft = a.reviewed === 'rejected' ? '' : (a.draft ?? '')
+function rowValues(a: Answer, v: AnswerVerdict | undefined): string[] {
+  // No supporting quote and nothing typed by the user: the placeholder, never an invented answer.
+  const open = v && v.status !== 'supported' && !a.draft ? placeholder(v) : ''
+  const draft = a.reviewed === 'rejected' ? '' : a.draft || open
   const status = `${STATUS_LABEL[a.status]} (${REVIEW_LABEL[a.reviewed]})`
   const quotes = a.evidence.filter((e) => e.verified).map((e) => `"${e.quote}"`)
   const sources = a.evidence.filter((e) => e.verified).map((e) => `${e.docName}, p. ${e.page}`)
-  return [draft, status, quotes.join('\n'), sources.join('\n'), a.note ?? '']
+  const owner = v && v.status !== 'supported' ? v.owner : ''
+  return [
+    draft,
+    status,
+    quotes.join('\n'),
+    sources.join('\n'),
+    a.note ?? '',
+    v ? ANSWER_LABEL[v.status] : '',
+    owner,
+  ]
 }
 
 async function loadOrCreate(
@@ -64,7 +78,7 @@ export async function exportXlsx(
       cell.font = { bold: true }
     })
     for (const r of sheetRows) {
-      const values = rowValues(r.answer)
+      const values = rowValues(r.answer, r.verdict)
       const row = ws.getRow(r.question.row)
       values.forEach((v, i) => {
         const cell = row.getCell(first + i)

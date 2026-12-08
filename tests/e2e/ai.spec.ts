@@ -2,6 +2,9 @@ import { expect, test, type Page } from '@playwright/test'
 
 // AI path with a mocked Anthropic API (SPEC 13.1): consent first, key only in the provider request.
 const KEY = 'sk-ant-test-0000'
+// AI drafting is hidden by default (owner, 2026-12-08). CI builds with AI_DRAFTING_VISIBLE=true and
+// runs this file again, so the AI path stays tested for the day it is switched back on.
+test.skip(process.env.AI_DRAFTING_VISIBLE !== 'true', 'AI drafting is switched off in this build')
 const PACK = 'eval/packs/pack-c'
 
 async function upload(page: Page) {
@@ -112,7 +115,8 @@ test('model replies are gated: a quote copied from a passage is shown as found',
   consented = true
   await page.getByRole('button', { name: 'Send to Anthropic' }).click()
   await expect(page.locator('[data-item-id]').first()).toBeVisible({ timeout: 20_000 })
-  await expect(page.getByRole('button', { name: /Found in text/ }).first()).toBeVisible()
+  // Questions show answer statuses since 2026-12-08: a verified FOUND answer is "Supported".
+  await expect(page.locator('[data-item-id] [data-answer="supported"]').first()).toBeVisible()
   expect(early).toEqual([])
   expect(elsewhere).toEqual([])
 })

@@ -13,6 +13,7 @@ import { initialState, reducer } from './store.ts'
 import { useAiRun } from './useAiRun.ts'
 import { useApiKey } from './useApiKey.ts'
 import { AiPanel } from '../components/AiPanel.tsx'
+import { AI_DRAFTING_VISIBLE } from './flags.ts'
 import { BatchScreen } from '../screens/batch/BatchScreen.tsx'
 import { AUTHOR } from './config.ts'
 import { timed } from '../core/timing/timing.ts'
@@ -159,7 +160,7 @@ export function App() {
             onRun={run}
             running={running}
             aiPanel={
-              state.mode === 'client' ? null : (
+              state.mode === 'client' || !AI_DRAFTING_VISIBLE ? null : (
                 <AiPanel
                   enabled={ai.enabled}
                   onEnabled={ai.setEnabled}

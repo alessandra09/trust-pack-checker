@@ -1,0 +1,104 @@
+{
+  "owner": "Oleksandra Hordieieva",
+  "source": "Improvement brief of 2026-12-08, Feature B",
+  "lastVerified": "2026-12-08",
+  "claims": [
+    {
+      "id": "hipaa-compliant",
+      "terms": ["hipaa compliant", "hipaa compliance", "compliant with hipaa"],
+      "check": "always",
+      "reason": "A HIPAA claim needs US legal review. The documents cannot show it.",
+      "safer": "HIPAA questions are with our legal adviser. We will reply separately."
+    },
+    {
+      "id": "fully-compliant",
+      "terms": ["fully compliant", "full compliance", "completely compliant"],
+      "check": "always",
+      "reason": "No document can show full compliance with a law.",
+      "safer": "We have [measures, for example a DPA and a named privacy contact] in place. Details are in [document]."
+    },
+    {
+      "id": "law-compliant",
+      "terms": [
+        "gdpr compliant",
+        "uk gdpr compliant",
+        "compliant with gdpr",
+        "compliant with the gdpr",
+        "ccpa compliant"
+      ],
+      "check": "always",
+      "reason": "A compliance claim that a questionnaire answer cannot prove.",
+      "safer": "We are working towards GDPR compliance and have [measure, for example an external DPO]."
+    },
+    {
+      "id": "fully-secure",
+      "terms": [
+        "100% secure",
+        "100 percent secure",
+        "completely secure",
+        "fully secure",
+        "totally secure",
+        "unhackable"
+      ],
+      "check": "always",
+      "reason": "No system is fully secure. One incident makes this answer untrue.",
+      "safer": "We protect data with [measures, for example encryption in transit and at rest]."
+    },
+    {
+      "id": "certified",
+      "terms": ["certified"],
+      "check": "evidence",
+      "evidence": ["certificate", "certified by", "certification body", "registration number"],
+      "reason": "Certification claim, but no certificate is in the documents.",
+      "safer": "[Name the certificate, who issued it and its date], or remove the claim."
+    },
+    {
+      "id": "iso27001",
+      "terms": ["iso 27001", "iso/iec 27001", "iso27001", "iso 27001:2022", "iso 27001:2013"],
+      "check": "evidence",
+      "evidence": [
+        "certificate",
+        "statement of applicability",
+        "certification body",
+        "registration number"
+      ],
+      "reason": "ISO 27001 is named, but no certificate is in the documents.",
+      "safer": "[Attach the ISO 27001 certificate and its scope], or say: we follow parts of ISO 27001 but hold no certificate."
+    },
+    {
+      "id": "soc2",
+      "terms": ["soc 2", "soc2", "soc ii", "soc 2 type ii", "soc 2 type 2"],
+      "check": "evidence",
+      "evidence": [
+        "soc 2 report",
+        "soc 2 type",
+        "attestation report",
+        "independent auditor",
+        "service auditor"
+      ],
+      "reason": "SOC 2 is named, but no SOC 2 report is in the documents.",
+      "safer": "[Attach the SOC 2 report and its period], or remove the claim."
+    },
+    {
+      "id": "never",
+      "terms": ["never"],
+      "check": "quote",
+      "reason": "Absolute word. One exception makes the answer untrue.",
+      "safer": "Describe the actual rule, for example: under our policy we do not [action]."
+    },
+    {
+      "id": "always",
+      "terms": ["always"],
+      "check": "quote",
+      "reason": "Absolute word. One exception makes the answer untrue.",
+      "safer": "Describe the actual rule, for example: by default we [action]."
+    },
+    {
+      "id": "guarantee",
+      "terms": ["guarantee", "guarantees", "guaranteed"],
+      "check": "quote",
+      "reason": "A guarantee can be read as a contract promise.",
+      "safer": "Our policy is to [action]. Details are in [document]."
+    }
+  ]
+}

@@ -60,7 +60,7 @@ export function detectColumns(sheet: Sheet): ColumnMapping | null {
   for (let c = 0; c < cols; c++) {
     const cells = sheet.rows.map((r) => r.cells[c] ?? '').filter((v) => v !== '')
     if (cells.length === 0) continue
-    const count = cells.filter(isQuestionLike).length
+    const count = cells.filter((v) => isQuestionLike(v) || v.trim().endsWith('?')).length
     const share = count / cells.length
     if (share > best.share) best = { col: c, share, count }
   }
@@ -99,6 +99,13 @@ export function detectTable(table: Table): ColumnMapping | null {
   return best?.m ?? null
 }
 
+/** A row in the question column that must not be lost as a section title (P0 audit 2026-12-08):
+ *  short questions ("SSO supported?"), very long questions, and numbered requirement sentences. */
+function isQuestionRow(text: string, id: string): boolean {
+  if (isQuestionLike(text) || text.endsWith('?') || text.length > 300) return true
+  return id !== '' && text.length >= 20 && /[.:;]$/.test(text)
+}
+
 /** Rows with a question become questions; rows with only a short label become the current section. */
 export function extractQuestions(table: Table, m: ColumnMapping): Question[] {
   const sheet = table.sheets.find((s) => s.name === m.sheet)
@@ -109,11 +116,11 @@ export function extractQuestions(table: Table, m: ColumnMapping): Question[] {
     if (m.headerRow !== null && row.index <= m.headerRow) continue
     const text = (row.cells[m.questionCol] ?? '').trim()
     if (text === '') continue
-    if (!isQuestionLike(text)) {
+    const id = m.idCol !== null ? (row.cells[m.idCol] ?? '').trim() : ''
+    if (!isQuestionRow(text, id)) {
       section = text
       continue
     }
-    const id = m.idCol !== null ? (row.cells[m.idCol] ?? '').trim() : ''
     out.push({
       qid: id || `${sheet.name}!${row.index}`,
       sheet: sheet.name,

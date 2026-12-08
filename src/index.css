@@ -357,6 +357,11 @@ body {
   .chip-filter[aria-pressed='true'] {
     border-color: var(--accent);
   }
+  /* The whole question, never cut off (brief 2026-12-08, test 9). */
+  .row-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   .row {
     display: grid;
     grid-template-columns: 4rem minmax(0, 1fr) auto auto auto;

@@ -16,7 +16,10 @@ test('production build carries a strict CSP', async ({ page }) => {
   const csp = await page
     .locator('meta[http-equiv="Content-Security-Policy"]')
     .getAttribute('content')
-  expect(csp).toContain("connect-src 'self' https://api.anthropic.com")
+  // Owner's decision 2026-12-08: AI drafting off by default, so only this origin is allowed.
+  if (process.env.AI_DRAFTING_VISIBLE === 'true')
+    expect(csp).toContain("connect-src 'self' https://api.anthropic.com")
+  else expect(csp).toContain("connect-src 'self';")
 })
 
 test('no network requests leave the origin', async ({ page, baseURL }) => {

@@ -15,8 +15,8 @@ describe('data files', () => {
     for (const r of art28.rules) expect(topicIds.has(r.topic)).toBe(true)
   })
 
-  it('has the 19 topics of SPEC 9.5 and the 10 AI questions of SPEC 10.2', () => {
-    expect(topics.topics).toHaveLength(19)
+  it('has the 19 topics of SPEC 9.5 plus 3 from the 2026-12-08 brief and the 10 AI questions of SPEC 10.2', () => {
+    expect(topics.topics).toHaveLength(22)
     expect(aiQuestions.questions).toHaveLength(10)
   })
 

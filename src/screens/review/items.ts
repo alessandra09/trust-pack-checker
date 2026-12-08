@@ -1,6 +1,8 @@
 import type { Status } from '../../core/types.ts'
 import { art28, consistency, topics } from '../../data/load.ts'
 import type { AppState } from '../../app/types.ts'
+import { verdictFor } from '../../app/answerStatus.ts'
+import type { AnswerStatus } from '../../core/qa/status.ts'
 
 export type Item = {
   id: string
@@ -12,6 +14,8 @@ export type Item = {
   followUp: boolean
   /** Questionnaire answer from the no-AI path: a keyword match, shown as "Best passage found". */
   best?: boolean
+  /** Questionnaire answers only: Supported, Missing or Needs owner (brief 2026-12-08). */
+  answer?: AnswerStatus
 }
 
 const topicName = (id: string) => topics.topics.find((t) => t.id === id)?.name ?? id
@@ -63,6 +67,7 @@ export function itemsFor(state: AppState): Item[] {
             text: q.text,
             status: ans.status,
             best: ans.note === 'possible-passage',
+            answer: verdictFor(a, q.qid)?.status ?? 'missing',
             topic: topicName(ans.topic),
             reviewed: ans.reviewed,
             followUp: !!ans.followUp,
@@ -76,7 +81,7 @@ export function filterItems(items: Item[], status: string, search: string): Item
   const s = search.trim().toLowerCase()
   return items.filter(
     (i) =>
-      (status === 'all' || i.status === status) &&
+      (status === 'all' || i.status === status || i.answer === status) &&
       (s === '' || `${i.label} ${i.text}`.toLowerCase().includes(s)),
   )
 }
@@ -90,5 +95,11 @@ export function statusCounts(items: Item[]): Record<Status, number> {
     NEEDS_HUMAN: 0,
   }
   for (const i of items) c[i.status]++
+  return c
+}
+
+export function answerCounts(items: Item[]): Record<AnswerStatus, number> {
+  const c: Record<AnswerStatus, number> = { supported: 0, missing: 0, owner: 0 }
+  for (const i of items) if (i.answer) c[i.answer]++
   return c
 }

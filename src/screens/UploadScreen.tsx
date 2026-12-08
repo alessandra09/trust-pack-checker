@@ -1,3 +1,4 @@
+import { AI_DRAFTING_VISIBLE } from '../app/flags.ts'
 import { useId, type ReactNode } from 'react'
 import { detectTable, extractQuestions, type ColumnMapping } from '../core/qa/detect.ts'
 import { t, tf } from '../i18n/t.ts'
@@ -154,7 +155,9 @@ export function UploadScreen({ state, dispatch, onRun, running, aiPanel, progres
             {t('privacy.title')}
           </h2>
           <p className="mt-1">{t('privacy.note')}</p>
-          <p className="mt-1 text-[var(--muted)]">{t('privacy.body')}</p>
+          <p className="mt-1 text-[var(--muted)]">
+            {t(AI_DRAFTING_VISIBLE ? 'privacy.body' : 'privacy.bodyNoAi')}
+          </p>
         </aside>
       </div>
       <Mapping state={state} dispatch={dispatch} />

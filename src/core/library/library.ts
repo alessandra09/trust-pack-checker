@@ -13,6 +13,12 @@ export const libraryEntrySchema = z.object({
   sourceDocument: z.string(),
   dateApproved: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   reviewer: z.string(),
+  /** Added 2026-12-08, optional so older library files still load. */
+  lastVerified: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
+  owner: z.string().optional(),
 })
 export const libraryFileSchema = z.object({
   format: z.literal('trust-library'),

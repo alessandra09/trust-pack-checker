@@ -1,6 +1,6 @@
 import { copyLabel, useCopy } from '../../app/useCopy.ts'
 import { art28 } from '../../data/load.ts'
-import { t } from '../../i18n/t.ts'
+import { t, tf } from '../../i18n/t.ts'
 import type { Analysis } from '../../app/types.ts'
 
 export function GapsView({ analysis }: { analysis: Analysis }) {
@@ -13,7 +13,7 @@ export function GapsView({ analysis }: { analysis: Analysis }) {
     .flatMap((f) => art28.rules.filter((r) => r.id === f.ruleId))
   const text = [
     ...questions.map((q) => `${q.qid}: ${q.text}`),
-    ...missing.map((r) => `${r.article} ${r.title}`),
+    ...missing.map((r) => `${tf('rule.result.NOT_FOUND', { article: r.article })} (${r.title})`),
   ].join('\n')
   return (
     <div className="flex flex-col gap-6">

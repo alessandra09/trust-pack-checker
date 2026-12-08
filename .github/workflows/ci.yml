@@ -38,6 +38,12 @@ jobs:
         env:
           BASE_PATH: /
           PAID_OFFERS_VISIBLE: 'true'
+      # AI drafting is off on the site (owner, 2026-12-08); its tests still run on a build with it on.
+      - name: AI drafting on (build, e2e)
+        run: npm run build && npx playwright test ai.spec.ts --project=chromium && npx playwright test smoke.spec.ts -g "strict CSP" --project=chromium
+        env:
+          BASE_PATH: /
+          AI_DRAFTING_VISIBLE: 'true'
       - name: Build for GitHub Pages
         run: npm run build
         env:

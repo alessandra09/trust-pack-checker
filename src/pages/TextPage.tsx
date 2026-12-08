@@ -1,4 +1,5 @@
 import { AUTHOR } from '../app/config.ts'
+import { AI_DRAFTING_VISIBLE } from '../app/flags.ts'
 import { EmailLine } from '../components/EmailLine.tsx'
 import { t, type MessageKey } from '../i18n/t.ts'
 import { H2, PageTitle } from './Layout.tsx'
@@ -10,7 +11,7 @@ import { href, PAGE_PATH } from './paths.ts'
 export const TEXT_PAGES = {
   privacy: {
     title: 'trust.privacy.title',
-    updated: '2026-11-29',
+    updated: AI_DRAFTING_VISIBLE ? '2026-11-29' : '2026-12-08',
     parts: [
       'trust.privacy.p1',
       'trust.privacy.provider',
@@ -29,7 +30,7 @@ export const TEXT_PAGES = {
   },
   terms: {
     title: 'trust.terms.title',
-    updated: '2026-11-29',
+    updated: AI_DRAFTING_VISIBLE ? '2026-11-29' : '2026-12-08',
     parts: [
       'trust.terms.p1',
       'trust.terms.p2',
@@ -51,6 +52,15 @@ export const TEXT_PAGES = {
     ],
   },
 } satisfies Record<string, { title: MessageKey; updated: string; parts: MessageKey[] }>
+
+/** With AI drafting off (owner, 2026-12-08) the AI paragraphs give way to their "NoAi" versions. */
+const NO_AI: Partial<Record<MessageKey, MessageKey>> = {
+  'trust.privacy.p3': 'trust.privacy.p3NoAi',
+  'trust.privacy.p4': 'trust.privacy.p4NoAi',
+  'trust.terms.p3': 'trust.terms.p3NoAi',
+}
+export const aiText = (k: MessageKey, ai: boolean = AI_DRAFTING_VISIBLE): MessageKey =>
+  ai ? k : (NO_AI[k] ?? k)
 
 function Para({ text }: { text: string }) {
   const [before, after] = text.split('{about}')
@@ -75,7 +85,7 @@ export function TextPage({ id }: { id: keyof typeof TEXT_PAGES }) {
         {t('trust.updated')}: {page.updated}
       </p>
       {page.parts.map((k: MessageKey) =>
-        k.includes('.h.') ? <H2 key={k}>{t(k)}</H2> : <Para key={k} text={t(k)} />,
+        k.includes('.h.') ? <H2 key={k}>{t(k)}</H2> : <Para key={k} text={t(aiText(k))} />,
       )}
       {id === 'about' ? (
         <>

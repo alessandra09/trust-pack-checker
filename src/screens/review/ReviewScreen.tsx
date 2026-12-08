@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Status } from '../../core/types.ts'
 import { t, tf } from '../../i18n/t.ts'
 import { seconds } from '../../core/timing/timing.ts'
-import { ScoreRing } from '../../components/ScoreRing.tsx'
 import { StatusChip } from '../../components/StatusChip.tsx'
 import type { Action } from '../../app/store.ts'
 import type { AppState, Tab } from '../../app/types.ts'
@@ -13,7 +11,11 @@ import { AiActView } from './AiActView.tsx'
 import { AiVendorView } from './AiVendorView.tsx'
 import type { RuleResult } from '../../core/rules/engine.ts'
 import { EMPTY_ANSWERS, type AiAnswers } from '../../core/aiact/flags.ts'
-import { filterItems, itemsFor, statusCounts } from './items.ts'
+import { filterItems, itemsFor } from './items.ts'
+import { FilterBar } from './FilterBar.tsx'
+import { Overview } from './Overview.tsx'
+import { OpenItemsView } from './OpenItemsView.tsx'
+import { AnswerChip } from '../../components/AnswerChip.tsx'
 import { RulePanel } from './RulePanel.tsx'
 import { ShortcutsDialog } from './ShortcutsDialog.tsx'
 import { useReviewKeys } from './useReviewKeys.ts'
@@ -21,23 +23,12 @@ import { VendorAsksView } from './VendorAsksView.tsx'
 import { VendorPanel } from './VendorPanel.tsx'
 import { staggerStyle, useFirstShow } from '../../app/useReveal.ts'
 
-const STATUSES: Status[] = ['FOUND', 'PARTIAL', 'NOT_FOUND', 'CONFLICT', 'NEEDS_HUMAN']
 const TABS: Record<'company' | 'client', Tab[]> = {
-  company: ['questions', 'rules', 'gaps', 'ai'],
+  company: ['questions', 'rules', 'gaps', 'open', 'ai'],
   client: ['vendor', 'rules', 'gaps', 'aivendor'],
 }
-// Decorative segment colours; the labelled filter chips below carry the meaning (SPEC 11.4).
-const SEGMENT: Record<Status, string> = {
-  FOUND: '#22c55e',
-  PARTIAL: '#f59e0b',
-  NOT_FOUND: '#71717a',
-  CONFLICT: '#ef4444',
-  NEEDS_HUMAN: '#8b5cf6',
-}
-/** "Best passage found" is a keyword match: blue like search hits, not the amber of a partial match. */
-const BEST_SEGMENT = '#6b8fd6'
-const segment = (s: Status, allBest: boolean) =>
-  s === 'PARTIAL' && allBest ? BEST_SEGMENT : SEGMENT[s]
+/** Tabs without the item list, the overview and the progress count. */
+const VIEW_TABS = ['gaps', 'open', 'ai', 'aivendor']
 
 export function ReviewScreen({
   state,
@@ -59,10 +50,6 @@ export function ReviewScreen({
     () => filterItems(all, state.statusFilter, state.search),
     [all, state.statusFilter, state.search],
   )
-  const counts = statusCounts(all)
-  // Without AI every partly found answer is a keyword match: the filter then says so too.
-  const partial = all.filter((i) => i.status === 'PARTIAL')
-  const allBest = partial.length > 0 && partial.every((i) => i.best)
   const reviewed = all.filter((i) => i.reviewed !== 'pending').length
   useReviewKeys({
     items,
@@ -90,52 +77,8 @@ export function ReviewScreen({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      {!['gaps', 'ai', 'aivendor'].includes(state.tab) ? (
-        <section
-          className="enter grid gap-4 border-b border-[var(--border)] px-6 py-4 md:grid-cols-[auto_auto_1fr]"
-          aria-label={t('overview.distribution')}
-        >
-          <div className="glass stat">
-            <ScoreRing value={reviewed} total={all.length} label={t('overview.reviewed')} />
-          </div>
-          <div className="glass stat">
-            <ScoreRing
-              value={counts.FOUND + counts.PARTIAL + counts.CONFLICT}
-              total={all.length}
-              label={t('overview.found')}
-              hint={t('overview.foundHint')}
-            />
-          </div>
-          <div className="glass stat flex flex-col justify-center gap-3">
-            <span className="text-[14px] text-[var(--muted)]">{t('overview.distribution')}</span>
-            <div className="dist" aria-hidden="true">
-              {STATUSES.map((s) =>
-                counts[s] > 0 ? (
-                  <span
-                    key={s}
-                    style={{
-                      width: `${(100 * counts[s]) / Math.max(all.length, 1)}%`,
-                      background: segment(s, allBest),
-                    }}
-                  />
-                ) : null,
-              )}
-            </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-[var(--muted)]">
-              {STATUSES.map((s) => (
-                <span key={s} className="inline-flex items-center gap-1.5">
-                  <span
-                    className="inline-block h-2 w-2 rounded-full"
-                    style={{ background: segment(s, allBest) }}
-                    aria-hidden="true"
-                  />
-                  {s === 'PARTIAL' && allBest ? t('status.BEST_PASSAGE') : t(`status.${s}`)}{' '}
-                  <span className="tabular-nums">{counts[s]}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
+      {!VIEW_TABS.includes(state.tab) ? (
+        <Overview all={all} answers={state.tab === 'questions'} />
       ) : null}
       {analysis.runMs !== undefined ? (
         <p className="px-6 pt-3 text-[13px] text-[var(--muted)]">
@@ -158,7 +101,7 @@ export function ReviewScreen({
           ))}
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          {!['gaps', 'ai', 'aivendor'].includes(state.tab) ? (
+          {!VIEW_TABS.includes(state.tab) ? (
             <span className="text-[14px] text-[var(--muted)]" aria-live="polite">
               {reviewed} / {all.length} {t('review.progress')}
             </span>
@@ -179,6 +122,10 @@ export function ReviewScreen({
         <div className="px-6 py-6">
           <AiActView answers={aiAnswers} onChange={setAiAnswers} />
         </div>
+      ) : state.tab === 'open' ? (
+        <div className="px-6 py-6">
+          <OpenItemsView analysis={analysis} />
+        </div>
       ) : state.tab === 'gaps' ? (
         <div className="px-6 py-6">
           {client ? <VendorAsksView analysis={analysis} /> : <GapsView analysis={analysis} />}
@@ -189,36 +136,14 @@ export function ReviewScreen({
             className="flex min-h-0 flex-col border-r border-[var(--border)]"
             aria-label={tabLabel(state.tab)}
           >
-            <div className="sticky top-0 flex flex-wrap items-center gap-2 border-b border-[var(--border)] bg-[var(--bg)] px-6 py-3">
-              <button
-                type="button"
-                className="chip-filter"
-                aria-pressed={state.statusFilter === 'all'}
-                onClick={() => dispatch({ type: 'filter', status: 'all' })}
-              >
-                {t('review.filter.all')} · {all.length}
-              </button>
-              {STATUSES.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  className="chip-filter"
-                  aria-pressed={state.statusFilter === s}
-                  onClick={() => dispatch({ type: 'filter', status: s })}
-                >
-                  <StatusChip status={s} count={counts[s]} best={s === 'PARTIAL' && allBest} />
-                </button>
-              ))}
-              <input
-                ref={searchRef}
-                type="search"
-                className="input ml-auto w-56"
-                placeholder={t('review.filter.search')}
-                aria-label={t('review.filter.search')}
-                value={state.search}
-                onChange={(e) => dispatch({ type: 'filter', search: e.target.value })}
-              />
-            </div>
+            <FilterBar
+              all={all}
+              answers={state.tab === 'questions'}
+              filter={state.statusFilter}
+              search={state.search}
+              searchRef={searchRef}
+              dispatch={dispatch}
+            />
             <ul className="min-h-0 flex-1 overflow-y-auto" aria-label={tabLabel(state.tab)}>
               {items.map((i, n) => (
                 <li
@@ -234,8 +159,12 @@ export function ReviewScreen({
                     onClick={() => dispatch({ type: 'select', id: i.id })}
                   >
                     <span className="font-mono text-[14px] text-[var(--muted)]">{i.label}</span>
-                    <span className="truncate">{i.text}</span>
-                    <StatusChip status={i.status} best={!!i.best} />
+                    <span className="row-text">{i.text}</span>
+                    {i.answer ? (
+                      <AnswerChip status={i.answer} />
+                    ) : (
+                      <StatusChip status={i.status} best={!!i.best} />
+                    )}
                     <span
                       className="hidden max-w-[11rem] truncate text-[14px] text-[var(--muted)] xl:inline-block"
                       title={i.topic}

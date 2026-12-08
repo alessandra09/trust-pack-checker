@@ -25,6 +25,7 @@ export type ReviewAnswer = DraftedAnswer & {
   libraryNote?: 'supported' | 'outdated'
   libraryAnswer?: string
   libraryDate?: string
+  libraryOwner?: string
 }
 export type ReviewFinding = RuleResult & {
   reviewed: 'pending' | 'accepted' | 'edited' | 'rejected'
@@ -51,7 +52,7 @@ export type Analysis = {
   runMs?: number
 }
 
-export type Tab = 'questions' | 'vendor' | 'rules' | 'gaps' | 'ai' | 'aivendor'
+export type Tab = 'questions' | 'vendor' | 'rules' | 'gaps' | 'open' | 'ai' | 'aivendor'
 
 export type AppState = {
   step: Step

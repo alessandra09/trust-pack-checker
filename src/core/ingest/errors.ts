@@ -8,7 +8,7 @@ export type IngestErrorCode =
   | 'unsupported_type'
   | 'empty'
 
-export type IngestWarningCode = 'not_english'
+export type IngestWarningCode = 'not_english' | 'encoding_guessed'
 
 // Thrown by parsers; the UI maps `code` to a message in en.json and names the file.
 export class IngestError extends Error {

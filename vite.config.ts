@@ -54,7 +54,7 @@ function fontPreloadPlugin(): Plugin {
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   // PAID_OFFERS_VISIBLE (SPRINT4 safety switch, src/app/flags.ts) reaches import.meta.env.
-  envPrefix: ['VITE_', 'PAID_OFFERS_VISIBLE'],
+  envPrefix: ['VITE_', 'PAID_OFFERS_VISIBLE', 'AI_DRAFTING_VISIBLE'],
   plugins: [react(), tailwindcss(), cspPlugin(), landingHeadPlugin(), fontPreloadPlugin()],
   build: {
     // pages.html is the template for the prerendered static pages (scripts/prerender.tsx).
