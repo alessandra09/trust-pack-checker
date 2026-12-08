@@ -1,7 +1,7 @@
 {
   "owner": "Oleksandra Hordieieva",
-  "lastVerified": "2026-11-24",
-  "source": "SPEC.md section 9.5",
+  "lastVerified": "2026-12-08",
+  "source": "SPEC.md section 9.5, extended by the improvement brief of 2026-12-08",
   "topics": [
     {
       "id": "T01",
@@ -58,7 +58,12 @@
         "sccs",
         "adequacy",
         "data privacy framework",
-        "transfer impact assessment"
+        "transfer impact assessment",
+        "uk addendum",
+        "international data transfer addendum",
+        "idta",
+        "dpf",
+        "eu-us data privacy framework"
       ],
       "answerableFrom": ["dpa", "privacy"]
     },
@@ -73,7 +78,13 @@
         "data location",
         "region",
         "where is data stored",
-        "stored"
+        "stored",
+        "data residency",
+        "choose the region",
+        "choice of location",
+        "choose where",
+        "storage location",
+        "country"
       ],
       "answerableFrom": ["dpa", "security"]
     },
@@ -120,7 +131,11 @@
         "destroy",
         "certificate of deletion",
         "end of the contract",
-        "backups retained"
+        "backups retained",
+        "end of contract",
+        "deletion on request",
+        "delete on request",
+        "erase"
       ],
       "answerableFrom": ["dpa", "privacy"]
     },
@@ -177,7 +192,11 @@
         "accounts",
         "leavers",
         "shared accounts",
-        "authentication"
+        "authentication",
+        "sso",
+        "single sign-on",
+        "access history",
+        "privileged access"
       ],
       "answerableFrom": ["security"]
     },
@@ -193,7 +212,11 @@
         "security operations centre",
         "security operations center",
         "24/7 monitoring",
-        "security logs"
+        "security logs",
+        "audit log",
+        "audit logs",
+        "access logs",
+        "access history"
       ],
       "answerableFrom": ["security"]
     },
@@ -262,6 +285,56 @@
       "id": "T19",
       "name": "Other (unclassified)",
       "hints": [],
+      "answerableFrom": []
+    },
+    {
+      "id": "T20",
+      "name": "Regulatory scope (GDPR, UK GDPR, other privacy laws, DPA)",
+      "hints": [
+        "gdpr",
+        "uk gdpr",
+        "data protection act",
+        "ccpa",
+        "cpra",
+        "privacy laws",
+        "privacy law",
+        "applicable data protection law",
+        "data processing agreement",
+        "data processing addendum",
+        "dpa"
+      ],
+      "answerableFrom": ["dpa", "privacy"]
+    },
+    {
+      "id": "T21",
+      "name": "Scope of services (calls, recordings, voicemail, call logs, transcription)",
+      "hints": [
+        "call recording",
+        "call recordings",
+        "voicemail",
+        "call logs",
+        "call log",
+        "call detail records",
+        "cdr",
+        "transcription",
+        "transcribe",
+        "transcripts",
+        "phone calls",
+        "calls"
+      ],
+      "answerableFrom": ["dpa", "privacy", "ropa"]
+    },
+    {
+      "id": "T22",
+      "name": "HIPAA and BAA (US health data)",
+      "hints": [
+        "hipaa",
+        "baa",
+        "business associate",
+        "business associate agreement",
+        "protected health information",
+        "phi"
+      ],
       "answerableFrom": []
     }
   ]

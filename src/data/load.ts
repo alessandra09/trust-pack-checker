@@ -1,3 +1,6 @@
+import { overclaimsFileSchema, ownersFileSchema } from './answerSchemas.ts'
+import overclaimsRaw from './overclaims.json'
+import ownersRaw from './owners.json'
 import aiRaw from './ai.questions.json'
 import aiVendorRaw from './aivendor.rules.json'
 import onWebRaw from './onweb.json'
@@ -55,3 +58,7 @@ export const approvedCases = (list: Case[] = cases): Case[] => list.filter((c) =
 
 /** The "What to ask for" entry for an Art. 28 rule, if there is one. */
 export const askFor = (ruleId: string) => art28Asks.asks.find((a) => a.id === ruleId)
+
+/** Who answers what, and the overclaim list (improvement brief, 2026-12-08). */
+export const owners = ownersFileSchema.parse(ownersRaw)
+export const overclaims = overclaimsFileSchema.parse(overclaimsRaw)

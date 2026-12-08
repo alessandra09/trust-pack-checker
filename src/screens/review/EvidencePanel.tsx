@@ -3,12 +3,16 @@ import { verifyQuote } from '../../core/llm/verifyQuote.ts'
 import type { Evidence } from '../../core/types.ts'
 import { t } from '../../i18n/t.ts'
 import { StatusChip } from '../../components/StatusChip.tsx'
+import { AnswerChip } from '../../components/AnswerChip.tsx'
 import { chunkById } from '../../app/analyze.ts'
 import type { Action } from '../../app/store.ts'
 import type { Analysis, ReviewAnswer } from '../../app/types.ts'
 import { Passage, readSelection } from './Passage.tsx'
 import { bestPassageIndex, bestSentence } from '../../core/qa/best.ts'
 import { ReviewActions } from './ReviewActions.tsx'
+import { overclaimsIn, verdictFor } from '../../app/answerStatus.ts'
+import { AnswerStatusBox } from './AnswerStatusBox.tsx'
+import { OverclaimList } from './OverclaimList.tsx'
 
 type Props = { analysis: Analysis; qid: string; dispatch: (a: Action) => void; editRequest: number }
 
@@ -40,6 +44,7 @@ export function EvidencePanel({ analysis, qid, dispatch, editRequest }: Props) {
     dispatch({ type: 'evidence', id: qid, status: 'FOUND', evidence: [ev] })
   }
   const verified = a.evidence.filter((e) => e.verified)
+  const verdict = verdictFor(analysis, qid)
   const best = a.note === 'possible-passage' && a.status === 'PARTIAL'
   // Without AI: the passage whose closest sentence shares the most question words goes first.
   const plain = (text: string) => text.replace(/^#{1,6}\s+/gm, '')
@@ -58,15 +63,22 @@ export function EvidencePanel({ analysis, qid, dispatch, editRequest }: Props) {
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <span className="font-mono text-[14px] text-[var(--muted)]">{q.qid}</span>
-          <StatusChip status={a.status} best={best} />
+          {/* One status per question (brief 2026-12-08): the answer status, not the evidence status. */}
+          {verdict ? (
+            <AnswerChip status={verdict.status} />
+          ) : (
+            <StatusChip status={a.status} best={best} />
+          )}
         </div>
         <h2 className="ui-title text-[18px] font-semibold">{q.text}</h2>
       </div>
+      {verdict ? <AnswerStatusBox verdict={verdict} /> : null}
 
       {a.libraryAnswer ? (
         <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface-2)] p-3 text-[14px]">
           <p className="font-semibold">
             {t('evidence.library')} {a.libraryDate}
+            {a.libraryOwner ? ` · ${t('evidence.libraryOwner')} ${a.libraryOwner}` : ''}
           </p>
           <p className="mt-1">{a.libraryAnswer}</p>
           {a.libraryNote === 'outdated' ? (
@@ -92,6 +104,7 @@ export function EvidencePanel({ analysis, qid, dispatch, editRequest }: Props) {
           onChange={(e) => dispatch({ type: 'draft', id: qid, draft: e.target.value })}
         />
       </label>
+      <OverclaimList claims={overclaimsIn(a.draft ?? '', analysis)} />
       {a.warnings?.includes('draft-details-not-in-evidence') ? (
         <p className="text-[14px] text-[var(--partial-fg)]">{t('evidence.detailsNotInEvidence')}</p>
       ) : null}

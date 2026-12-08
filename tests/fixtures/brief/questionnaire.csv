@@ -1,0 +1,7 @@
+ID,Question,Answer
+1,Do you encrypt customer data at rest and in transit?,
+2,How quickly do you notify customers of a personal data breach?,
+3,Will you sign a HIPAA Business Associate Agreement (BAA)?,
+4,SSO supported?,
+5,"Where is customer data stored, and can the customer choose the region? Please list every country, data centre and backup location used for production data, disaster recovery copies, support access and any analytics or logging service, including those of sub-processors, and say for each one whether the customer can choose it and how much notice the customer receives before any change.",
+6,Do you keep audit logs of access to call recordings?,

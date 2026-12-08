@@ -1,4 +1,5 @@
 import type { Doc, DocKind, Table } from '../types.ts'
+import { decodeText } from './decode.ts'
 import { docxToDoc, type DocxToHtml } from './docx.ts'
 import { assertSize, IngestError, type IngestWarningCode } from './errors.ts'
 import { looksEnglish } from './language.ts'
@@ -14,8 +15,6 @@ export function extensionOf(name: string): string {
   const m = /\.([a-z0-9]+)$/i.exec(name)
   return m?.[1]?.toLowerCase() ?? ''
 }
-
-const decoder = new TextDecoder('utf-8')
 
 function withWarnings(doc: Doc): DocResult {
   return { type: 'doc', doc, warnings: looksEnglish(doc.text) ? [] : ['not_english'] }
@@ -34,8 +33,11 @@ export async function ingestDocument(
   if (ext === 'pdf') return withWarnings(await pdfToDoc(id, name, kind, bytes, adapters.loadPdf))
   if (ext === 'docx')
     return withWarnings(await docxToDoc(id, name, kind, bytes, adapters.docxToHtml))
-  if (ext === 'txt' || ext === 'md')
-    return withWarnings(makeDoc(id, name, kind, [decoder.decode(bytes)]))
+  if (ext === 'txt' || ext === 'md') {
+    const { text, guessed } = decodeText(bytes)
+    const r = withWarnings(makeDoc(id, name, kind, [text]))
+    return guessed ? { ...r, warnings: [...r.warnings, 'encoding_guessed'] } : r
+  }
   throw new IngestError('unsupported_type', name)
 }
 
@@ -54,7 +56,10 @@ export async function ingestTable(
   const ext = extensionOf(name)
   if (ext === 'xlsx')
     return { type: 'table', table: await xlsxToTable(id, name, bytes), warnings: [] }
-  if (ext === 'csv')
-    return { type: 'table', table: csvToTable(id, name, decoder.decode(bytes)), warnings: [] }
+  if (ext === 'csv') {
+    const { text, guessed } = decodeText(bytes)
+    const warnings: IngestWarningCode[] = guessed ? ['encoding_guessed'] : []
+    return { type: 'table', table: csvToTable(id, name, text), warnings }
+  }
   throw new IngestError('unsupported_type', name)
 }

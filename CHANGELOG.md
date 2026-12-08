@@ -1,5 +1,48 @@
 # Changelog
 
+## Hardening and answer statuses (2026-12-08, not deployed)
+
+Brief: owner's improvement brief of 2026-12-08. Acceptance results in [TEST_REPORT.md](TEST_REPORT.md).
+
+### P0 audit: bugs found and fixed
+
+| Area                  | Before                                                                                                                                                                                                                | After                                                                                                                                                                                                                                                                                                                                              |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Network               | The optional AI mode could send selected passages to api.anthropic.com (with consent and the user's own key), and the security policy allowed that host.                                                              | Owner's decision: AI drafting is behind a build switch `AI_DRAFTING_VISIBLE`, off by default. Off, the AI panel is gone and the security policy allows connections to this site only (`connect-src 'self'`). Privacy and Terms paragraphs about AI mode give way to versions without it. CI still tests the AI path on a build with the switch on. |
+| Questionnaire reading | A question under 20 characters ("SSO supported?"), a question over 300 characters, or a numbered requirement sentence ("The supplier must encrypt data at rest.") was taken as a section title and silently left out. | Rows ending in "?", rows over 300 characters and numbered rows ending in a full stop are read as questions. Short labels without "?" are still section titles.                                                                                                                                                                                     |
+| File encodings        | A TXT saved as "Unicode" by Windows Notepad (UTF-16) came out as garbage. A CSV saved by Excel on a Cyrillic Windows (windows-1251) turned Ukrainian letters into replacement marks.                                  | Encoding read from the byte order mark, then strict UTF-8, then windows-1251 or windows-1252. A guessed encoding shows a warning with the file name.                                                                                                                                                                                               |
+| Question text         | The question list cut long questions with "..."                                                                                                                                                                       | The whole question is shown and wraps; it is never shortened in the list, the panel or any export.                                                                                                                                                                                                                                                 |
+| Art. 28 results       | The result showed a status chip only.                                                                                                                                                                                 | Each rule shows "Art. 28(3)(x): clause found / possible clause found, read it to confirm / clause not found". The gaps list uses the same wording.                                                                                                                                                                                                 |
+| Filters               | A status filter stayed on after switching tabs, so the next tab could look empty.                                                                                                                                     | Switching tabs resets the filter.                                                                                                                                                                                                                                                                                                                  |
+
+Checked and left as they were:
+
+- Art. 28 rules: all of Art. 28(2), 28(3)(a) to (h), the last subparagraph of 28(3) and 28(4) have a rule with the article number; the requirement texts match the GDPR wording. No check was missing. Weak hints that can give a "possible clause" on an unrelated sentence are listed under remaining risks in TEST_REPORT.md; they were not changed, because a hint change has to be measured on a new unseen pack.
+- External requests at run time: none. Fonts, images and the hero video are served from the site. Links (LinkedIn, EDPB guidance) are only followed when clicked.
+- Ukrainian and other non-English documents: read without errors, quotes with apostrophes and guillemets verify; the existing "English only" warning stays because the keyword matching is English.
+- Limits (25 MB, 300 pages, 2,000 rows) and unsupported file types already gave clear messages.
+
+### New: answer status per question (Feature A)
+
+- Every question shows Supported, Missing or Needs owner, in the list, the filters, the overview and the panel (`src/core/qa/status.ts`).
+- Supported only with a quote that `verifyQuote` confirmed: an AI answer marked found, a passage the user selected, or (without AI) the passage sentence that shares the question's words and matches a topic keyword. The panel shows the exact quote, file name and page.
+- Missing: no answer is drafted; the panel and the Excel export show `[Needs input: ...]` and a suggested owner.
+- Needs owner: HIPAA, BAA and PHI questions (Legal (US counsel), with "HIPAA and BAA questions need legal review."), insurance (Management), requests for a new commitment such as "will you sign" (Legal), passages that disagree, and AI answers that are only partly quoted.
+- Topics added: regulatory scope (GDPR, UK GDPR, other laws, DPA), scope of services (calls, recordings, voicemail, call logs, transcription), HIPAA and BAA. More keywords for UK Addendum, data residency, SSO, audit logs and deletion on request. Topic owners and missing-fact texts in `src/data/owners.json`.
+- Excel export: new columns "Answer status" and "Suggested owner".
+
+### New: overclaim warning (Feature B)
+
+- Under the draft answer: each risky phrase highlighted, with a one-line reason and safer wording (`src/core/qa/overclaim.ts`, list in `src/data/overclaims.json`). "Certified", "ISO 27001" and "SOC 2" are flagged only when no certificate or report is in the documents; "never", "always" and "guarantee" are not flagged in a sentence copied from the documents.
+
+### New: open items (Feature C)
+
+- "Open items" tab: every Missing and Needs owner question grouped by IT, Legal, DPO, Management and Other, with "Copy as text" and "Download .csv" (UTF-8 with byte order mark for Excel). Each line: owner, question number, original question text, status, what is missing. Cells that a spreadsheet would run as a formula get a leading apostrophe.
+
+### Polish (P2)
+
+- Answer library entries now carry `lastVerified` and `owner` (optional, so older library files still load); the panel shows them with a suggestion.
+
 ## Sprint 4, task 8: Procurement Readiness Pack (2026-12-04, not deployed)
 
 - `/eu-deals` (flag on only): offer for non-EU SaaS and IT outsourcing teams whose EU clients ask for a DPA, a sub-processor list or a security questionnaire. Problem sentence, fixed four-part scope, "from USD 250 for the first pilot clients, then from USD 400" (`src/data/eudeals.json`), 3 to 5 working days, what it is not, how it works, what I need from you, one primary button "Request a pilot" (prefilled email). Linked from `/review`.

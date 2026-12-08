@@ -13,17 +13,24 @@
   "ignoreRegExpList": ["Email", "Urls", "/[a-z0-9.+-]+@[a-z0-9.-]+/gi"],
   "words": [
     "BYOK",
+    "ccpa",
+    "cpra",
     "deployers",
     "DPIA",
     "DSAR",
     "EDPB",
     "Hordieieva",
+    "idta",
     "Oleksandra",
+    "Overclaim",
+    "overclaim",
+    "overclaims",
     "pentest",
     "prerendered",
     "ROPA",
     "SIEM",
-    "subprocessor"
+    "subprocessor",
+    "unhackable"
   ],
   "ignoreWords": [
     "aiact",

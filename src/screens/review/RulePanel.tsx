@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { confirmBySelection } from '../../core/rules/engine.ts'
 import { art28 } from '../../data/load.ts'
-import { t } from '../../i18n/t.ts'
+import { t, tf } from '../../i18n/t.ts'
 import { StatusChip } from '../../components/StatusChip.tsx'
 import { chunkById } from '../../app/analyze.ts'
 import type { Action } from '../../app/store.ts'
@@ -46,6 +46,9 @@ export function RulePanel({
         ) : null}
       </div>
       <h2 className="ui-title text-[18px] font-semibold">{rule.title}</h2>
+      <p className="font-medium" data-testid="rule-result">
+        {tf(`rule.result.${f.status}`, { article: rule.article })}
+      </p>
       <dl className="flex flex-col gap-2 text-[14px]">
         <dt className="font-semibold">{t('evidence.requirement')}</dt>
         <dd>{rule.requirement}</dd>

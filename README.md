@@ -2,15 +2,42 @@
 
 Check a DPA against GDPR Article 28 and draft security questionnaire answers, each backed by a verbatim quote that code has verified in your own documents. Runs entirely in the browser. Not legal advice.
 
-> Status: company mode (questionnaire answers, Art. 28 check, exports), client mode (vendor DPA vs vendor answers), batch review of up to 50 DPAs and the optional AI vendor addendum check work without AI. AI drafting uses your own Anthropic key. See [SPEC.md](SPEC.md) for the plan.
+> Status: company mode (questionnaire answers, Art. 28 check, exports), client mode (vendor DPA vs vendor answers), batch review of up to 50 DPAs and the optional AI vendor addendum check all work without AI. The AI drafting mode is switched off on the site (owner's decision, 2026-12-08). See [SPEC.md](SPEC.md) for the plan.
+
+## What it does
+
+- Checks a DPA for the clauses GDPR Art. 28(2), 28(3)(a) to (h) and 28(4) require, plus 8 good practice checks. Each result reads "Art. 28(3)(x): clause found" or "clause not found", with the passage.
+- Drafts nothing it cannot quote. Every questionnaire question gets one answer status:
+  - **Supported**: a sentence in your documents supports the answer. The tool shows the exact quote and the file name. Check that it really answers the question.
+  - **Missing**: no supporting passage. No answer is written; you get `[Needs input: ...]` and a suggested owner.
+  - **Needs owner**: the fact has to come from a person (for example HIPAA or BAA questions go to Legal (US counsel), insurance to Management).
+- Warns about risky wording in any draft or pasted answer ("fully compliant", "GDPR compliant", "100% secure", "never", "always", "guarantee", and "certified", "ISO 27001" or "SOC 2" when no certificate or report is in your documents), with a reason and safer wording.
+- Exports open items (every Missing and Needs owner question, grouped by IT, Legal, DPO, Management and Other) as text to paste into a message and as a .csv file.
+
+## What it does not do
+
+- It is not legal advice and gives no "compliant" verdict. It says what is and is not found in the text you provide. A person must review every result.
+- It does not answer HIPAA or BAA questions, read scanned PDFs, check documents incorporated by reference, or check that controls exist in practice.
+- Text matching without AI can miss a clause written in unusual words, or point to a sentence that only looks relevant. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
+## Privacy
+
+Everything runs in your browser tab. Files are read locally and never uploaded: there is no backend, no account, no analytics and no cookies. The page's security policy only allows connections to its own website, so document text cannot be sent anywhere else (checked by the browser tests on every build). Fonts are served from the same site. The optional AI mode, which sent selected passages to Anthropic with your own key, is switched off; it can only come back with a new build (`AI_DRAFTING_VISIBLE=true`).
+
+## How to use it in 5 steps
+
+1. Open the site and choose "answering a questionnaire".
+2. Add your DPA, and your security or privacy policy if you have them (PDF, DOCX, TXT, MD).
+3. Add the customer's questionnaire (XLSX or CSV) and check the detected question column.
+4. Click "Check documents". Go through the questions: read each Supported quote, fill in or reject drafts, and fix any risky wording the tool flags.
+5. Open "Open items", copy the list or download the .csv, and send each group to the colleague who owns it. Export the filled questionnaire when the answers are in.
 
 ## How it works
 
-1. Upload your DPA and policies (PDF, DOCX, TXT) and a questionnaire (XLSX, CSV).
-2. The tool splits documents into clauses and finds candidate passages for each question and each Art. 28 rule.
-3. Optionally, an AI model (your own Anthropic key) drafts an answer and must quote the passage it relied on.
-4. Code checks that the quote exists verbatim. No verified quote, no "Found in text".
-5. You review, accept or edit, and export a filled copy of the questionnaire.
+1. The tool splits documents into clauses and finds candidate passages for each question and each Art. 28 rule (keyword search, no AI).
+2. Each question is mapped to a topic (storage location, encryption, retention, access control and logs, sub-processors, breach notification, end of contract, regulatory scope, transfers, certifications, scope of services, and more) and to an owner.
+3. Code checks that every quote exists word for word in the cited passage. No verified quote, no "Supported".
+4. You review, accept or edit, and export a filled copy of the questionnaire.
 
 Reviewing a vendor (client mode): upload the vendor's DPA and the vendor's answers (XLSX or CSV). Code compares them (breach notice and deletion periods, sub-processor names, EU/EEA claims, audit rights, AI training, security claims), shows both quotes side by side, and drafts questions to send the vendor. No AI is used in client mode.
 

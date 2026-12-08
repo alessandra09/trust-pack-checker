@@ -14,4 +14,9 @@ export const REVIEW_LABEL: Record<Answer['reviewed'], string> = {
   edited: 'edited',
   rejected: 'rejected',
 }
+export const ANSWER_LABEL = {
+  supported: 'Supported',
+  missing: 'Missing',
+  owner: 'Needs owner',
+} as const
 export const DISCLAIMER = 'Draft for human review. Not legal advice.'

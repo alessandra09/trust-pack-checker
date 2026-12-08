@@ -5,9 +5,12 @@ import {
   importLibrary,
   type LibraryEntry,
 } from '../core/library/library.ts'
+import { verdictFor } from './answerStatus.ts'
 import { download } from './files.ts'
 import { buildReport } from './report.ts'
 import type { AppState } from './types.ts'
+
+export type LibraryNote = { answer: string; date: string; supported: boolean; owner: string }
 
 const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 const today = () => new Date().toISOString().slice(0, 10)
@@ -17,7 +20,7 @@ export async function exportQuestionnaire(s: AppState): Promise<void> {
   if (!a) return
   const rows = a.questions.flatMap((q) => {
     const answer = a.answers[q.qid]
-    return answer ? [{ question: q, answer }] : []
+    return answer ? [{ question: q, answer, verdict: verdictFor(a, q.qid) }] : []
   })
   const { exportXlsx } = await import('../core/export/xlsx.ts')
   const bytes = await exportXlsx(
@@ -61,6 +64,8 @@ export function exportAcceptedLibrary(s: AppState, reviewer: string): number {
         sourceDocument: ev?.docName ?? '',
         dateApproved: today(),
         reviewer,
+        lastVerified: today(),
+        owner: verdictFor(a, q.qid)?.owner ?? '',
       },
     ]
   })
@@ -69,22 +74,20 @@ export function exportAcceptedLibrary(s: AppState, reviewer: string): number {
   return entries.length
 }
 
-export function matchLibrary(
-  s: AppState,
-  json: string,
-): Record<string, { answer: string; date: string; supported: boolean }> | null {
+export function matchLibrary(s: AppState, json: string): Record<string, LibraryNote> | null {
   const lib = importLibrary(json)
   const a = s.analysis
   if (!lib || !a) return null
   const match = buildLibraryMatcher(lib.entries)
-  const notes: Record<string, { answer: string; date: string; supported: boolean }> = {}
+  const notes: Record<string, LibraryNote> = {}
   for (const q of a.questions) {
     const ans = a.answers[q.qid]
     const sug = ans ? match(q.text, ans.topic, a.chunks) : null
     if (sug)
       notes[q.qid] = {
         answer: sug.entry.answer,
-        date: sug.entry.dateApproved,
+        date: sug.entry.lastVerified ?? sug.entry.dateApproved,
+        owner: sug.entry.owner ?? '',
         supported: sug.stillSupported,
       }
   }

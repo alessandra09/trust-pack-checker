@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { PAID_OFFERS_VISIBLE } from '../app/flags.ts'
+import { AI_DRAFTING_VISIBLE, PAID_OFFERS_VISIBLE } from '../app/flags.ts'
 import { approvedCases } from '../data/load.ts'
 import type { Case } from '../data/schemas.ts'
 import { t, type MessageKey } from '../i18n/t.ts'
@@ -33,9 +33,12 @@ export function staticPages(
 ): StaticPage[] {
   return [
     page('pilot', 'page.pilot.title', 'page.pilot.description', () => <PilotPage />),
-    page('privacy', 'trust.privacy.title', 'page.privacy.description', () => (
-      <TextPage id="privacy" />
-    )),
+    page(
+      'privacy',
+      'trust.privacy.title',
+      AI_DRAFTING_VISIBLE ? 'page.privacy.description' : 'page.privacy.descriptionNoAi',
+      () => <TextPage id="privacy" />,
+    ),
     page('terms', 'trust.terms.title', 'page.terms.description', () => <TextPage id="terms" />),
     page('about', 'page.about.title', 'page.about.description', () => <TextPage id="about" />),
     page('art28', 'page.art28.title', 'page.art28.description', () => <Art28Page />),

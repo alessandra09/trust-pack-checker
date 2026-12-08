@@ -1,0 +1,73 @@
+{
+  "owner": "Oleksandra Hordieieva",
+  "source": "Improvement brief of 2026-12-08, sections 2 and 3",
+  "lastVerified": "2026-12-08",
+  "topics": {
+    "T01": { "group": "DPO", "need": "roles of each party, DPO or privacy contact" },
+    "T02": { "group": "DPO", "need": "purposes, data categories and data subjects" },
+    "T03": { "group": "Legal", "need": "sub-processor list and the agreements with them" },
+    "T04": {
+      "group": "Legal",
+      "need": "transfer mechanism (SCCs, UK Addendum or Data Privacy Framework)"
+    },
+    "T05": {
+      "group": "IT",
+      "need": "storage country or region, and whether the customer can choose it"
+    },
+    "T06": { "group": "IT", "need": "breach notification process and timeline" },
+    "T07": { "group": "DPO", "need": "how data subject requests are handled" },
+    "T08": {
+      "group": "IT",
+      "need": "retention periods and deletion on request or at end of contract"
+    },
+    "T09": { "group": "Legal", "need": "audit and information rights" },
+    "T10": { "group": "Management", "need": "staff confidentiality commitments and training" },
+    "T11": { "group": "IT", "need": "encryption in transit and at rest (method and scope)" },
+    "T12": { "group": "IT", "need": "access controls (SSO, MFA, role-based access)" },
+    "T13": { "group": "IT", "need": "logging, audit logs and monitoring" },
+    "T14": { "group": "IT", "need": "backup and recovery arrangements" },
+    "T15": { "group": "IT", "need": "vulnerability scanning and penetration testing" },
+    "T16": { "group": "Management", "need": "certificates or audit reports held (with dates)" },
+    "T17": { "group": "DPO", "need": "privacy governance records (ROPA, DPIA, policies)" },
+    "T18": { "group": "IT", "need": "use of AI features and AI training on customer data" },
+    "T19": { "group": "Other", "need": "an answer from the right colleague" },
+    "T20": {
+      "group": "DPO",
+      "need": "privacy laws in scope (GDPR, UK GDPR, others) and DPA availability"
+    },
+    "T21": {
+      "group": "Management",
+      "need": "services in scope (calls, recordings, voicemail, call logs, transcription)"
+    },
+    "T22": { "group": "Legal", "need": "a reply from US legal counsel" }
+  },
+  "personFacts": [
+    {
+      "id": "hipaa",
+      "patterns": ["hipaa", "baa", "business associate", "protected health information", "phi"],
+      "owner": "Legal (US counsel)",
+      "group": "Legal",
+      "note": "HIPAA and BAA questions need legal review."
+    },
+    {
+      "id": "insurance",
+      "patterns": ["insurance", "insured"],
+      "owner": "Management",
+      "group": "Management",
+      "note": "Insurance details come from the policy holder, not from privacy documents."
+    },
+    {
+      "id": "commitment",
+      "patterns": [
+        "will you sign",
+        "are you willing",
+        "would you agree",
+        "do you agree to",
+        "will you accept"
+      ],
+      "owner": "Legal",
+      "group": "Legal",
+      "note": "This asks for a new commitment. A person with authority must decide."
+    }
+  ]
+}
