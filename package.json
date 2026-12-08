@@ -12,7 +12,7 @@
     "e2e": "playwright test --trace off",
     "eval": "tsx eval/verify-key.ts && tsx eval/run-eval.ts",
     "check-synthetic": "tsx scripts/check-synthetic.ts",
-    "build": "vite build && tsx --tsconfig tsconfig.prerender.json scripts/prerender.tsx",
+    "build": "vite build && tsx --tsconfig tsconfig.prerender.json scripts/prerender.tsx && tsx scripts/service-worker.ts",
     "preview": "vite preview",
     "verify": "npm run lint && npm run spellcheck && npm run typecheck && npm run test && npm run check-synthetic && npm run eval && npm run build && npm run check-links",
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",

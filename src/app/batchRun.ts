@@ -1,5 +1,6 @@
 import type { BatchResult, BatchRow } from '../core/batch/batch.ts'
 import type { Doc } from '../core/types.ts'
+import { returnBatchWorkers, takeBatchWorkers } from './engine.ts'
 import { loadDocFile } from './files.ts'
 
 // Batch runner (SPRINT3 task 2): a pool of 2 to 4 workers, one file per worker at a time.
@@ -32,27 +33,27 @@ export function runBatch(
   onProgress: (index: number, p: FileProgress) => void,
 ): BatchRun {
   const size = Math.min(poolSize(), Math.max(1, files.length))
-  const workers = Array.from(
-    { length: size },
-    () => new Worker(new URL('./batch.worker.ts', import.meta.url), { type: 'module' }),
-  )
+  let workers: Worker[] = []
   const rows: BatchRow[] = files.map((f, index) => ({ index, name: f.name }))
   let next = 0
   let stopped = false
   const pending = new Set<() => void>()
+  const crashed = new Set<Worker>()
 
+  // 'crashed': the worker died (out of memory, failed load); the file itself is not to blame.
   const check = (w: Worker, doc: Doc) =>
-    new Promise<BatchResult | null>((resolve) => {
+    new Promise<BatchResult | null | 'crashed'>((resolve) => {
       const stop = () => resolve(null)
       pending.add(stop)
       w.onmessage = (e: MessageEvent<{ result?: BatchResult }>) => {
         pending.delete(stop)
         resolve(e.data.result ?? null)
       }
-      // A crashed worker (out of memory, failed load) must not leave the run waiting forever.
+      // A crashed worker must not leave the run waiting forever.
       w.onerror = () => {
         pending.delete(stop)
-        resolve(null)
+        crashed.add(w)
+        resolve('crashed')
       }
       w.postMessage({ id: 0, doc })
     })
@@ -76,23 +77,45 @@ export function runBatch(
       onProgress(i, { phase: 'checking' })
       const result = await check(w, loaded.doc)
       if (stopped) break
-      rows[i] = result
-        ? { index: i, name: file.name, result }
-        : { index: i, name: file.name, error: 'unknown' }
-      onProgress(i, result ? { phase: 'done' } : { phase: 'error', error: 'unknown' })
+      if (result && result !== 'crashed') {
+        rows[i] = { index: i, name: file.name, result }
+        onProgress(i, { phase: 'done' })
+      } else {
+        const error = result === 'crashed' ? 'engine' : 'unknown'
+        rows[i] = { index: i, name: file.name, error }
+        onProgress(i, { phase: 'error', error })
+        if (result === 'crashed') break
+      }
     }
   }
 
+  const failAll = () => {
+    // The batch workers could not load: no file was read, so none is blamed.
+    for (let i = 0; i < files.length; i++) {
+      rows[i] = { index: i, name: files[i]?.name ?? '', error: 'engine' }
+      onProgress(i, { phase: 'error', error: 'engine' })
+    }
+  }
   const start = performance.now()
-  const done = Promise.all(workers.map((w, n) => slot(w, n))).then(() => {
-    workers.forEach((w) => w.terminate())
-    for (let i = 0; i < files.length; i++)
-      if (!rows[i]?.result && !rows[i]?.error) onProgress(i, { phase: 'stopped' })
-    return { rows: rows.filter((r) => r.result || r.error), ms: performance.now() - start }
-  })
+  const done = takeBatchWorkers(size)
+    .then(async (ws) => {
+      if (stopped) return returnBatchWorkers(ws)
+      workers = ws
+      await Promise.all(workers.map((w, n) => slot(w, n)))
+      if (!stopped) {
+        crashed.forEach((w) => w.terminate())
+        returnBatchWorkers(workers.filter((w) => !crashed.has(w)))
+      }
+    }, failAll)
+    .then(() => {
+      for (let i = 0; i < files.length; i++)
+        if (!rows[i]?.result && !rows[i]?.error) onProgress(i, { phase: 'stopped' })
+      return { rows: rows.filter((r) => r.result || r.error), ms: performance.now() - start }
+    })
   return {
     cancel: () => {
       stopped = true
+      // Cancelling stops work mid-file, so these workers are dropped; the next run starts new ones.
       workers.forEach((w) => w.terminate())
       pending.forEach((stop) => stop())
     },

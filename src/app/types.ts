@@ -5,6 +5,9 @@ import type { RuleResult } from '../core/rules/engine.ts'
 import type { ConsistencyFinding } from '../core/consistency/types.ts'
 import type { Chunk, Doc, DocKind, Table } from '../core/types.ts'
 
+/** 'engine': the tool's own parts failed to load; the file itself was never read. */
+export type FileErrorCode = IngestErrorCode | 'unknown' | 'engine'
+
 export type Mode = 'company' | 'client'
 export type Step = 'mode' | 'upload' | 'review' | 'batch'
 export type DocSlotId = 'dpa' | 'privacy' | 'security' | 'ropa'
@@ -13,7 +16,7 @@ export type SlotId = DocSlotId | 'questionnaire'
 export type LoadedFile = {
   name: string
   warnings: IngestWarningCode[]
-  error?: IngestErrorCode | 'unknown'
+  error?: FileErrorCode
   doc?: Doc
   table?: Table
   bytes?: Uint8Array
